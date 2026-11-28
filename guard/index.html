@@ -233,43 +233,43 @@
   </header>
 
   <main class="container">
-    <h1>Ship Fast Without 3 AM Key-Leak Panic &mdash; <code>monaa-guard</code></h1>
+    <h1>Slash Your AI Coding Bill up to 17.8x While Blocking <code>.env</code> Leaks in 27 &micro;s &mdash; <code>monaa-guard</code></h1>
     <p class="lead">
-      Start building in 10 seconds with 50 free guarded calls/day (email + GitHub ID)&mdash;or unlock unlimited Pro BYOK &amp; 17.8x KV-cache savings for &#8377;9 (India, strictly NO AutoPay) / $3.90 (Global) through Dec 31, 2026. Guarded by a 27 &micro;s Pure-Rust MCP <code>2026-07-28</code> firewall (<code>#![forbid(unsafe_code)]</code>) with zero outbound LLM API keys.
+      Run the Apache-2.0 local token compactor (<code>40%&ndash;65%</code> bloat/loop reduction) + 27 &micro;s firewall <strong>100% unlimited forever</strong>&mdash;or claim your <strong>7-Day Activation-Stamped Cloud <code>M-PrefixLock</code> Trial</strong> (<code>$0.1172 -&gt; $0.0066/1M</code>) + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>. Day 8 steps cleanly back to unlimited local or upgrades at &#8377;9 (India No-AutoPay) / $3.90 (Global) through Dec 31, 2026.
     </p>
 
     <div class="byok-banner">
       <strong>100% BYOK &amp; Zero-Retention RAM:</strong>
-      <span>Zero LLM API keys leave your machine. Pro requests send only tool metadata/SHA-256 digests over TLS using signed <code>Ed25519</code> certificates (<code>tier: ProByok</code>).</span>
+      <span>Zero LLM API keys leave your machine. Cloud verification sends only tool metadata/SHA-256 digests over TLS using signed <code>Ed25519</code> certificates.</span>
       <a href="/assets/handbook.pdf" download="handbook.pdf" class="enclave-badge pill-sky" style="text-decoration:none;margin-left:auto;">handbook.pdf &darr;</a>
     </div>
 
     <div class="byok-banner promo-banner" id="promo-banner">
-      <strong id="promo-badge" style="color:var(--brand-sky);">Launch Bonus: 50 Free Guarded Calls/Day + &#8377;9 / $3.90 Pro Intro Until Dec 31, 2026 &mdash; Standard 12 Calls/Day Jan 1, 2027</strong>
-      <span id="promo-copy">Cutoff 2026-12-31T23:59:59Z (<code>1798761599000</code> ms UTC); switches automatically to 12 Free calls/day &amp; standard &#8377;999/mo | $30/mo ($306/yr Save 15% year-round).</span>
+      <strong id="promo-badge" style="color:var(--brand-sky);">Unlimited Local Forever + 7-Day Cloud M-PrefixLock Trial (Starts on 1st Hit) + Day-1 MONAA Native AI Model Priority</strong>
+      <span id="promo-copy">Idle time after claiming burns 0 trial days. Paid promo cutoff 2026-12-31T23:59:59Z: &#8377;9 India No-AutoPay / $3.90 Global -> transitions to &#8377;999/mo | $30/mo ($306/yr Save 15%).</span>
     </div>
 
     <div class="card featured">
       <div>
         <div class="form-row">
           <div>
-            <label for="github-id">GitHub Username or Numeric User ID (1-time pass deduplication)</label>
+            <label for="github-id">GitHub Username or Numeric User ID (1-time trial deduplication)</label>
             <input id="github-id" type="text" placeholder="e.g. octocat or 583231" autocomplete="username">
           </div>
           <div>
-            <label for="user-email">Work / Developer Email (Required for License &amp; 50/day Free Pass)</label>
+            <label for="user-email">Work / Developer Email (Required for Cert &amp; Day-1 Model Priority)</label>
             <input id="user-email" type="email" required placeholder="dev@company.com" autocomplete="email">
           </div>
         </div>
-        <label for="plan-select">Tier Selector (Free Launch Pass or Pro BYOK Regional Checkout)</label>
+        <label for="plan-select">Tier Selector (7-Day Cloud Trial or Pro BYOK Regional Checkout)</label>
         <select id="plan-select">
-          <option id="opt-free" value="free_launch">Option 1: Free Launch Pass ($0 / &#8377;0 &mdash; Email Required &middot; 50 calls/day through Dec 31, 2026 -&gt; 12/day Jan 1, 2027)</option>
+          <option id="opt-free" value="free_launch">Option 1: 7-Day Cloud Trial ($0 / &#8377;0 &mdash; Email Required &middot; Starts on 1st Cloud Hit + Day-1 MONAA Native Model Priority)</option>
           <option id="opt-monthly" value="monthly">Option 2/3: Pro Month-1 Promo ($3.90 / &#8377;9 Intro -&gt; $30/mo Global | &#8377;999/mo India No-AutoPay)</option>
           <option value="annual">Global Annual $306.00/yr (15% off $360, +366d &mdash; Year-Round)</option>
         </select>
-        <button class="btn" id="btn-checkout" type="button">Start Building in 10s &mdash; Claim Free 50/Day or Pro BYOK</button>
+        <button class="btn" id="btn-checkout" type="button">Claim 7-Day Cloud Trial or Upgrade to Pro BYOK</button>
         <p style="margin-top:0.75rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">
-          <strong>DPDP Act 2023 &sect; 6 / GDPR Art. 7:</strong> Email and GitHub ID are hashed immediately via <code>SHA-256</code> in Volatile RAM and never stored in plaintext.
+          <strong>DPDP Act 2023 &sect; 6 / GDPR Art. 7:</strong> Email and GitHub ID are hashed immediately via <code>SHA-256</code> in Volatile RAM and never stored in plaintext. Or run <code>monaa-guard trial &lt;email&gt; --github &lt;id&gt;</code> in your terminal.
         </p>
         <div class="status-box" id="checkout-status"></div>
       </div>
@@ -278,13 +278,13 @@
     <div class="grid">
       <div class="card">
         <div>
-          <span class="enclave-badge pill-ok">Free Launch Pass ($0 / &#8377;0 &mdash; Email Required)</span>
-          <div class="price" id="free-price">$0 / &#8377;0 <span style="font-size:0.9rem;color:var(--text-secondary);font-weight:400;">50/day until Dec 31, 2026</span></div>
-          <div class="subprice" id="free-subprice">Auto-regulates to 12 free calls/day starting Jan 1, 2027</div>
+          <span class="enclave-badge pill-ok">Unlimited Local + 7-Day Cloud Trial ($0)</span>
+          <div class="price" id="free-price">$0 / &#8377;0 <span style="font-size:0.9rem;color:var(--text-secondary);font-weight:400;">7d cloud from 1st hit</span></div>
+          <div class="subprice" id="free-subprice">Local compactor + 27 &micro;s wire guard remain 100% unlimited forever</div>
           <ul>
-            <li>&bull; 50 free guarded calls/day through Dec 31, 2026 (<code>1798761599000</code> ms UTC), then 12/day starting Jan 1, 2027</li>
-            <li>&bull; Instant Ed25519 <code>MONAA_LICENSE_CERT</code> (<code>tier: FreePromo50</code>)</li>
-            <li>&bull; DPDP &sect; 6 / GDPR Art. 7: email hashed via <code>SHA-256</code> only (0 plaintext stored)</li>
+            <li>&bull; 7 full days (<code>604,800,000</code> ms) of closed-cloud <code>17.8x</code> <code>M-PrefixLock</code> + <code>-32021</code> + <code>M-ReceiptWORM</code> starting on 1st cloud hit</li>
+            <li>&bull; <strong>Day-1 Priority</strong> on Coming Soon MONAA Native AI Model + <code>FreePromo50</code> <code>Ed25519</code> cert</li>
+            <li>&bull; Day 8 steps cleanly back to unlimited free local compactor (<code>monaa-guard savings</code>) &mdash; 0 lockouts</li>
           </ul>
         </div>
       </div>
@@ -372,6 +372,7 @@
           <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;margin-bottom:0.65rem;">Proprietary MONAA Capabilities</h2>
           <ul>
             <li>&bull; <strong style="color:var(--text-primary);">MONAA Spec-Lock:</strong> Deterministic prototype scaffolder (<code>0</code> quota)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">MONAA Token-Compactor:</strong> Unlimited local <code>stdio</code> <code>40%&ndash;65%</code> bloat &amp; loop-echo reducer + <code>monaa-guard savings</code></li>
             <li>&bull; <strong style="color:var(--text-primary);">MONAA Drift-Zero:</strong> Self-watching anti-hallucination gate</li>
             <li>&bull; <strong style="color:var(--text-primary);">MONAA Wire-Shield:</strong> &lt;50 &micro;s MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall</li>
             <li>&bull; <strong style="color:var(--text-primary);">M-PrefixLock:</strong> <code>ProByok</code> closed-cloud <code>17.8x</code> KV-cache canonicalizer</li>
@@ -437,12 +438,12 @@
       const regionPill = document.getElementById('region-pill');
 
       if (Date.now() > PROMO_EXPIRES_AT_MS) {
-        document.getElementById('promo-badge').textContent = 'Standard Plan Active (12 Free Guarded Calls/Day Starting Jan 1, 2027)';
-        document.getElementById('promo-copy').textContent = 'Free tier: 12 calls/day · India manual top-up: ₹999/mo (No AutoPay) · Global MoR: $30/mo or $306/yr (Save 15%).';
-        document.getElementById('opt-free').textContent = 'Option 1: Free Standard Pass ($0 / ₹0 — Email Required · 12 calls/day Starting Jan 1, 2027)';
+        document.getElementById('promo-badge').textContent = 'Unlimited Local Forever + 7-Day Cloud M-PrefixLock Trial + Standard Pro Tiers';
+        document.getElementById('promo-copy').textContent = 'Local compactor remains 100% unlimited; India manual top-up: ₹999/mo (No AutoPay) · Global MoR: $30/mo or $306/yr (Save 15%).';
+        document.getElementById('opt-free').textContent = 'Option 1: 7-Day Cloud Trial ($0 / ₹0 — Email Required · Starts on 1st Cloud Hit + Day-1 MONAA Native Model Priority)';
         document.getElementById('opt-monthly').textContent = 'Option 2/3: Standard Monthly ($30.00/mo Global | ₹999/mo India No-AutoPay)';
-        document.getElementById('free-price').textContent = '$0 / ₹0 · 12/day';
-        document.getElementById('free-subprice').textContent = 'Standard post-Dec 31, 2026 free quota active';
+        document.getElementById('free-price').textContent = '$0 / ₹0 · 7d Trial';
+        document.getElementById('free-subprice').textContent = 'Unlimited free local compactor + 7-day cloud trial from 1st hit';
         document.getElementById('in-price').textContent = '₹999 / mo';
         document.getElementById('in-subprice').textContent = 'Manual 30-day renewal — Strictly NO AutoPay';
         document.getElementById('global-price').textContent = '$30 / mo';
@@ -477,7 +478,7 @@
         }
         statusBox.style.display = 'block';
         statusBox.textContent = planSelect.value === 'free_launch'
-          ? 'Hashing email/GitHub via SHA-256 in Volatile RAM & minting Ed25519 Free Launch Pass...'
+          ? 'Hashing email/GitHub via SHA-256 in Volatile RAM & minting Ed25519 7-Day Cloud Trial...'
           : 'Checking CF-IPCountry geo route and GitHub trial eligibility...';
 
         try {
@@ -505,7 +506,7 @@
           }
 
           if (data.plan === 'free_launch' && data.redirect_url) {
-            regionPill.textContent = `Free Launch Pass (${data.daily_cap || 50}/day) · 100% BYOK`;
+            regionPill.textContent = `7-Day Cloud Trial (Starts on 1st Hit · Day-1 Model Priority) · 100% BYOK`;
             window.location.assign(data.redirect_url);
             return;
           }
