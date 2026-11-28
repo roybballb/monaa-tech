@@ -510,8 +510,10 @@
             return;
           }
 
-          if (data.plan === 'free_launch' && data.redirect_url) {
-            regionPill.textContent = `7-Day Cloud Trial (${data.tier || 'Trial7dPro'} · Starts on 1st Hit · Day-1 Model Priority) · 100% BYOK`;
+          if (data.redirect_url && (data.plan === 'free_launch' || data.kyc_waitlist_locked)) {
+            regionPill.textContent = data.kyc_waitlist_locked
+              ? `Rate Locked (${data.locked_promo_plan || '₹9 / $3.90'}) + 7-Day Cloud Trial · 100% BYOK`
+              : `7-Day Cloud Trial (${data.tier || 'Trial7dPro'} · Starts on 1st Hit · Day-1 Model Priority) · 100% BYOK`;
             window.location.assign(data.redirect_url);
             return;
           }

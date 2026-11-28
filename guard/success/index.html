@@ -225,7 +225,12 @@
         } catch (_err) {
           // Keep URL-derived display labels if claims JSON contains non-ASCII or malformed padding.
         }
-        if (tierLabel === 'Trial7dPro' || tierLabel === 'FreePromo50' || tierParam === 'free') {
+        if (tierParam === 'trial_locked') {
+          pollState.textContent = `✅ ₹9 / $3.90 Launch Rate Reserved! Gateways open shortly — enjoy 100% Full Cloud Pro (${tierLabel}) for $0 right now.`;
+          certBox.textContent = directCert;
+          cmdBox.textContent = `monaa-guard activate ${directCert}`;
+          copyBtn.textContent = 'Copy Trial & Rate-Lock Activation Command';
+        } else if (tierLabel === 'Trial7dPro' || tierLabel === 'FreePromo50' || tierParam === 'free') {
           pollState.textContent = `7-Day Cloud Trial Ready (${tierLabel} · ${trialNote} · DPDP § 6 SHA-256 Zero-Retention)`;
           certBox.textContent = directCert;
           cmdBox.textContent = `monaa-guard activate ${directCert}`;
