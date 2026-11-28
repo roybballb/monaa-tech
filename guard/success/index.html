@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>License Delivery — monaa-guard Pro Ed25519 Certificate | MONAA</title>
+  <link rel="canonical" href="https://monaa.tech/guard/success/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="apple-touch-icon" href="/assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #191918;
+      --bg-surface: #232220;
+      --bg-elevated: #2C2B28;
+      --border-hairline: rgba(234, 231, 223, 0.10);
+      --border-focus: rgba(203, 23, 30, 0.50);
+      --text-primary: #EAE7DF;
+      --text-secondary: #9E9B93;
+      --text-tertiary: #6E6B64;
+      --brand-cardinal: #CB171E;
+      --brand-burgundy: #741822;
+      --brand-sky: #8AB4F2;
+      --brand-emerald: #10B981;
+      --sky-soft: rgba(138, 180, 242, 0.14);
+      --sage-soft: rgba(16, 185, 129, 0.15);
+      --font-serif: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(116, 24, 34, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 86% 85%, rgba(138, 180, 242, 0.08) 0%, transparent 48%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      padding: 0.75rem 1.75rem; border-bottom: 1px solid var(--border-hairline);
+      background: rgba(35, 34, 32, 0.85); backdrop-filter: blur(24px);
+    }
+
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: inherit; }
+    .monaa-brand-logo { height: 32px; width: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .brand-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; letter-spacing: -0.02em; }
+    .enclave-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.22rem 0.65rem; border-radius: 9999px;
+      font-family: var(--font-mono); font-size: 0.72rem; background: var(--bg-elevated);
+      color: var(--text-secondary); border: 1px solid var(--border-hairline);
+    }
+    .pill-ok { border-color: rgba(16, 185, 129, 0.35); color: var(--brand-emerald); background: var(--sage-soft); }
+    .pill-sky { border-color: rgba(138, 180, 242, 0.35); color: var(--brand-sky); background: var(--sky-soft); }
+
+    .container { max-width: 940px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3.4vw, 2.35rem); font-weight: 500; margin-bottom: 0.65rem; letter-spacing: -0.02em; }
+    .muted { color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 1.15rem; }
+
+    pre {
+      background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.9rem 1rem;
+      font-family: var(--font-mono); font-size: 0.82rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+      color: var(--brand-sky);
+    }
+
+    .row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; margin-top: 0.85rem; }
+
+    .btn {
+      padding: 0.58rem 1rem; border-radius: 8px; border: 1px solid var(--brand-burgundy); cursor: pointer;
+      font-weight: 600; font-size: 0.84rem; background: var(--brand-cardinal); color: #FFFFFF;
+      transition: background var(--transition-smooth);
+    }
+    .btn:hover { background: var(--brand-burgundy); }
+
+    .tab-btn {
+      padding: 0.5rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-hairline); cursor: pointer;
+      background: var(--bg-canvas); color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem;
+    }
+    .tab-btn.active { border-color: var(--brand-sky); color: var(--text-primary); background: var(--sky-soft); }
+
+    .footer-note {
+      border-top: 1px solid var(--border-hairline); padding-top: 1.15rem;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-tertiary);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .footer-note a { color: var(--brand-sky); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-left">
+      <a href="/guard/" class="brand-link">
+        <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo">
+        <span class="brand-title">MONAA / LICENSE DELIVERY</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <span class="enclave-badge pill-ok">Zero-Retention Volatile RAM</span>
+      <span class="enclave-badge pill-sky">100% BYOK</span>
+      <a href="/guard/" class="enclave-badge" style="text-decoration:none;color:var(--brand-sky);">&larr; Back to /guard</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Offline <code>Ed25519</code> Certificate Delivery</h1>
+    <p class="muted"><strong>100% BYOK:</strong> 0 LLM API keys leave your machine. Single-use claim nonce exchanges automatically upon webhook confirmation.</p>
+
+    <div class="card">
+      <div id="poll-state" style="font-family:var(--font-mono);font-size:0.84rem;margin-bottom:0.75rem;color:var(--brand-sky);">Waiting for claim nonce...</div>
+      <label style="display:block;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-secondary);margin-bottom:0.4rem;">MONAA_LICENSE_CERT (&lt;claims_b64url&gt;.&lt;ed25519_sig_b64url&gt;)</label>
+      <pre id="cert-box">Pending webhook settlement...</pre>
+      <div class="row">
+        <button class="btn" id="btn-copy-cmd" type="button">Copy `monaa-guard activate` Command</button>
+        <span id="copy-feedback" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-secondary);"></span>
+      </div>
+      <pre id="activate-cmd" style="margin-top:0.85rem;">monaa-guard activate &lt;MONAA_LICENSE_CERT&gt;</pre>
+    </div>
+
+    <div class="card">
+      <h2 style="font-family:var(--font-serif);font-size:1.3rem;font-weight:500;margin-bottom:0.5rem;">Works With Any CLI + Antigravity / Cursor / Claude Code</h2>
+      <p class="muted"><strong>100% BYOK:</strong> <code>0</code> LLM keys leave local host; every client routes transparently through <code>monaa-guard proxy</code>.</p>
+      <div class="row" style="margin-bottom:0.85rem;margin-top:0;">
+        <button class="tab-btn active" data-ide="antigravity" type="button">1. Antigravity</button>
+        <button class="tab-btn" data-ide="claude" type="button">2. Claude Code CLI</button>
+        <button class="tab-btn" data-ide="cursor" type="button">3. Cursor / VS Code</button>
+        <button class="tab-btn" data-ide="gemini" type="button">4. Gemini / Hermes CLI</button>
+      </div>
+      <pre id="ide-snippet"></pre>
+      <div class="row">
+        <button class="btn" id="btn-copy-ide" type="button">Copy Pairing Snippet</button>
+        <span id="pair-copy-feedback" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--brand-emerald);"></span>
+      </div>
+      <ul style="margin-top:1rem;padding-left:1.1rem;font-size:0.82rem;color:var(--text-secondary);display:grid;gap:0.4rem;">
+        <li><strong style="color:var(--text-primary);">Simultaneous Dual-Agent Sync:</strong> Run Antigravity IDE + terminal CLI (<code>Claude Code</code> / <code>Gemini CLI</code> / <code>Hermes</code>) against the same <code>SPEC.md</code> and <code>monaa-guard proxy</code>.</li>
+        <li><strong style="color:var(--text-primary);">Shared &lt;50 &micro;s (27 &micro;s p99 M2) Wire Guard:</strong> Both agents inherit identical <code>-32020</code>/<code>-32022</code> checks, <code>W3C traceparent</code> telemetry, and <code>ProByok</code> <code>17.8x</code> KV-prefix canonicalization.</li>
+      </ul>
+    </div>
+
+    <footer class="footer-note">
+      <span>Subject to <a href="/legal.html">No Reverse Engineering / No Competitive Benchmarking / No Model Distillation</a> terms.</span>
+      <span><a href="/legal.html">Legal &amp; DPDP &sect; 6 Notice</a> &middot; <a href="mailto:contact@monaa.tech">contact@monaa.tech</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const SNIPPETS = {
+        antigravity: JSON.stringify({
+          mcpServers: {
+            "guarded-tools": {
+              command: "monaa-guard",
+              args: ["proxy", "--upstream", "npx -y @modelcontextprotocol/server-filesystem ."]
+            }
+          }
+        }),
+        claude: 'claude mcp add guarded-tools -- monaa-guard proxy --upstream "npx -y @modelcontextprotocol/server-filesystem ."',
+        cursor: JSON.stringify({
+          mcpServers: {
+            "guarded-tools": {
+              command: "monaa-guard",
+              args: ["proxy", "--upstream", "<your-mcp-server-cmd>"]
+            }
+          }
+        }),
+        gemini: 'monaa-guard init "My App Idea" && monaa-guard proxy --upstream "<your-mcp-server-cmd>"'
+      };
+
+      const idePre = document.getElementById('ide-snippet');
+      const pairCopyFeedback = document.getElementById('pair-copy-feedback');
+      idePre.textContent = SNIPPETS.antigravity;
+      document.querySelectorAll('.tab-btn').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          idePre.textContent = SNIPPETS[tab.dataset.ide] || SNIPPETS.antigravity;
+          if (pairCopyFeedback) pairCopyFeedback.textContent = '';
+        });
+      });
+
+      const pollState = document.getElementById('poll-state');
+      const certBox = document.getElementById('cert-box');
+      const cmdBox = document.getElementById('activate-cmd');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      document.getElementById('btn-copy-cmd').addEventListener('click', function () {
+        navigator.clipboard.writeText(cmdBox.textContent).then(function () {
+          copyFeedback.textContent = 'Copied activate command!';
+        });
+      });
+      document.getElementById('btn-copy-ide').addEventListener('click', function () {
+        navigator.clipboard.writeText(idePre.textContent).then(function () {
+          copyFeedback.textContent = 'Copied pairing snippet!';
+          if (pairCopyFeedback) pairCopyFeedback.textContent = 'Copied to clipboard!';
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const nonce = (params.get('nonce') || sessionStorage.getItem('monaa_claim_nonce') || '').trim();
+      if (!nonce) {
+        pollState.textContent = 'No claim nonce supplied. Start checkout at /guard/ first.';
+        return;
+      }
+
+      let attempts = 0;
+      async function pollClaim() {
+        attempts += 1;
+        pollState.textContent = `Polling single-use claim nonce (attempt ${attempts})...`;
+        try {
+          const resp = await fetch(`/v1/entitlement/claim?nonce=${encodeURIComponent(nonce)}`, {
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await resp.json();
+          if (resp.status === 202 && data.status === 'pending') {
+            setTimeout(pollClaim, data.retry_after_ms || 1500);
+            return;
+          }
+          if (resp.ok && data.status === 'ready' && data.certificate) {
+            pollState.textContent = `Verified ProByok Certificate Ready (${data.gateway || 'ed25519'})`;
+            certBox.textContent = data.certificate;
+            cmdBox.textContent = data.activate_command || `monaa-guard activate ${data.certificate}`;
+            sessionStorage.removeItem('monaa_claim_nonce');
+            return;
+          }
+          pollState.textContent = `Claim status (${resp.status}): ${data.reason || data.error || data.status}`;
+        } catch (err) {
+          pollState.textContent = 'Polling error: ' + (err && err.message ? err.message : String(err));
+        }
+      }
+      pollClaim();
+    })();
+  </script>
+</body>
+</html>

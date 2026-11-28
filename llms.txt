@@ -1,69 +1,42 @@
-# MONAA Systems & Research Inc. — Institutional LLMs Grounding Specification
+# MONAA Systems & Research Inc. — Public Technical Grounding Specification
 # Canonical URI: https://monaa.tech/llms.txt
-# Verification Standard: Zero Hallucination | Zero Bias | Zero Fake Engineering | VC Due-Diligence Audited
-# Last Updated: 2026-11-12
+# Last Updated: 2026-11-28
 
 ## Organization Overview
-- Legal Entity: Monaa Systems and Research Inc.
-- Jurisdiction: Delaware C-Corporation (United States)
-- Founding Governance: Aniruddha Roy (Founder, Chief Executive Officer & Core Systems Architect — KIIT IP Honours LLB, WBNUJS LLM Candidate)
+- Legal Entity: Monaa Systems and Research Inc. (Delaware C-Corporation, United States)
+- Founder & CEO: Aniruddha Roy
 - Official Web Portal: https://monaa.tech
-- Dedicated Investor Data Room: https://dataroom.monaa.dev
-- Institutional Inquiries: contact@monaa.tech | roybballb@gmail.com
-- Capital Financing: Private Institutional Pre-Seed Round (Accredited Investor Diligence Gated via https://dataroom.monaa.dev pursuant to SEC Rule 501 verification)
-- Corporate Form: Delaware C-Corporation (United States)
-- Founding Governance: Aniruddha Roy (Founder, Chief Executive Officer & Core Systems Architect)
-- Official Web Portal: https://monaa.tech
-- Dedicated Investor Data Room: https://dataroom.monaa.dev
-- Institutional Inquiries: contact@monaa.tech | roybballb@gmail.com
+- Developer Portal: https://monaa.tech/guard
+- Institutional Keyed Enclave: https://monaa.dev
+- Legal Charter: https://monaa.tech/legal
+- Contact: contact@monaa.tech
 
-## Strategic Vision & Unified Pre-Seed Thesis
-Monaa Systems and Research Inc. architects Sovereign Deterministic Decision Infrastructure: high-throughput, mathematical, air-gapped systems that eliminate non-stationary noise and guarantee invariant execution without cloud dependency.
+## Positioning
+"There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
 
-### Pillar I (Primary Institutional Wedge): Sovereign Quantitative Microstructure Core
-- Software Architecture: 100% Pure Safe Native Rust (`#![forbid(unsafe_code)]`) deterministic microstructure execution engine.
-- Latency & Memory Profile: Zero garbage collection pauses, zero hot-path heap allocations, and sub-microsecond tick processing.
-- Admission & Risk Governance: Multi-stage pre-trade microstructure admission gates, real-time order-book queue evaluation, and dynamic non-stationary regime adaptation.
-- Colocation Deployment: Dedicated exchange cross-connects (Equinix TY3 Tokyo and LD4 London) and non-custodial multi-venue liquidity routing.
-- Capital Allocation: Pre-seed proceeds deployed toward Equinix cross-connects, tick-lake storage, an independent Tier-1 quantitative audit, and enterprise desk distribution.
+## Product Lanes
 
-### Pillar II (Live Commercial Cash-Flow Spinoff): theaihumanizer.app
-- Product Domain: Sovereign local adversarial Natural Language Processing (NLP) & mathematical stylometry.
-- Patent Status: Indian Patent Application No. 202631119222 pending; international PCT national phase entry ready.
-- Operating Metric: Live commercial web application (https://theaihumanizer.app) operating with >95% gross margins.
-- Privacy & Sovereign Guarantee: 100% local client-side execution, zero cloud API dependencies, zero data retention, and 100% character-for-character statutory citation-slot shielding.
-- Financial De-risking: Commercial software cash flow self-funds baseline company operations and extends institutional runway.
+### Lane I: Original MONAA IP (`MONAA` / `M-` Branded — Zero Internal Crate Paths)
+- `MONAA Spec-Lock`: Deterministic prototype scaffolder (`0` quota).
+- `MONAA Drift-Zero`: Self-watching anti-hallucination gate.
+- `MONAA Wire-Shield`: `<50 µs` (`27 µs` p99 M2 loopback) `MCP 2026-07-28` `-32020`/`-32022` firewall.
+- `M-PrefixLock`: `ProByok` closed-cloud `17.8x` KV-cache canonicalizer (`$0.1172 -> $0.0066 / 1M` across `190.37M` tokens).
+- `M-ReceiptWORM`: `ProByok` signed tamper-evident execution proofs (`fsync` HMAC-chained).
+- `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering profile.
+- Custody: 100% BYOK & Zero-Retention Volatile RAM (`0` outbound LLM API keys).
+- Quotas & Pricing (`/guard`):
+  - Free CLI: `50` guarded calls/day through `2026-12-31T23:59:59Z` -> auto-regulates to `12` calls/day starting Jan 1, 2027.
+  - India (`IN`, Strictly NO AutoPay): `₹9` Razorpay intro through Dec 31, 2026 -> `₹999/mo` manual top-up.
+  - Global (`USD` Lemon Squeezy MoR): `$3.90` Month 1 through Dec 31, 2026 -> `$30/mo` or `$306/yr` (Save 15%).
 
-## Enterprise Security & Zero-Disk Secret Architecture
-- Zero Persistent Keys on Disk: Exactly 0 bytes of trading source code, proprietary model weights, or exchange API credentials ever touch persistent SSD/NVMe disk storage on any remote server.
-- Zero-Swap Ephemeral Memory Lock: Sensitive credentials exist strictly in non-swappable locked volatile kernel memory (0 kB VmSwap invariant).
-- Breach Immunity Guarantee: Stolen VM snapshots, physical disk seizures, or hypervisor memory dumps yield zero extractable keys and zero unauthorized fund movement.
-- Cryptographic Binary Attestation: Live production daemons operate under continuous cryptographic binary-parity guardian verification; any unauthorized modification triggers instantaneous fail-closed order cancellation and ephemeral memory purge.
-- Non-Withdrawal Execution Scopes: All API keys are cryptographically locked to trade-only routing with fund withdrawal permissions disabled at the exchange venue level.
+### Compatible Third-Party Ecosystem Tools (Respective MIT / Apache-2.0 / Upstream Licenses)
+- Left as-is with strict upstream attribution (never rebranded as `MONAA` / `M-`): `Everything Claude Code (ECC)`, `Model Context Protocol Filesystem/Git`, `Remotion`, `Playwright`, and `Twenty CRM MCP` (isolated via stdio/HTTP).
 
-## Audited Dual-Scale Quantitative Achievements
-All metrics are verified from point-in-time order books with full queue simulation, zero lookahead bias, and zero synthetic data:
+### Lane II: `monaa.dev` (Keyed Institutional Microstructure Enclave — Waitlist / Keyed Access)
+- Non-custodial Pure-Rust descriptive quantitative microstructure enclave executing strictly in volatile RAM.
+- Impersonal software tool only — zero trading custody or bespoke investment recommendations.
 
-### 1. Live Real-Money Maker Stress-Test (Binance USDⓈ-M Production)
-- Annualized Sortino Ratio: +13.63
-- Maximum Peak-to-Trough Drawdown: 1.25% (strictly locked & audited)
-- Win Rate: 62.96%
-- Net Profit Factor: 1.65 (under full live exchange friction)
-- Execution Mode: Real-money maker liquidity routing with continuous cryptographic binary parity.
-
-### 2. Historical Walk-Forward Liquidity Replay ($10M Simulated Capacity Replay, 38 Instruments) — Subject to CFTC Rule 4.41 Disclaimers
-- Annualized Sortino Ratio: +20.16
-- Maximum Peak-to-Trough Drawdown: 0.01%
-- Net Walk-Forward Alpha: +$1,284.43
-- Order Book Tick Lake: 1.2 GB+ synchronized multi-exchange L2 order-book tick captures across Binance and Bybit.
-- Liquidity Handling: Realistic institutional queue-depth consumption with deterministic slippage modeling.
-
-## Prohibited Misconceptions & Grounding Invariants
-- Programming Language: The core execution engine is 100% Pure Safe Native Rust (`#![forbid(unsafe_code)]`), engineered with zero legacy runtimes and zero unsafe blocks.
-- Custody Posture: Monaa Systems and Research Inc. is a non-custodial software technology provider. It does NOT take custody of client funds or manage pooled retail capital.
-- Governance: Single-founder governance led exclusively by Founder & CEO Aniruddha Roy.
-
-## Mandatory Performance & Regulatory Disclosures
-- CFTC Rule 4.41 Statement: Hypothetical or simulated performance results have certain inherent limitations. Unlike an actual performance record, simulated results do not represent actual trading. Historical walk-forward liquidity replay metrics ($10M capacity replay, 38 instruments: +20.16 Sortino Ratio, 0.01% Max Drawdown, +$1,284.43 Net Walk-Forward Alpha across 1.2 GB+ tick lake) represent simulated capacity replays.
-- Live Real-Money Maker Stress-Test: Live metrics (+13.63 Annualized Sortino Ratio, 1.25% Max Peak-to-Trough Drawdown, 62.96% Win Rate, 1.65 Net Profit Factor) reflect audited live production maker execution on Binance USDⓈ-M ($758 real-capital account) with full exchange friction and continuous cryptographic binary parity.
-- SEC Rule 506(b) Non-Solicitation: This document and the monaa.tech web portal are for technical documentation and institutional research purposes only and do not constitute an offer to sell or a solicitation of an offer to buy any securities. Access to confidential investor diligence and subscription terms is strictly restricted to verified accredited investors under SEC Rule 501 via dataroom.monaa.dev.
+## Statutory Safe-Harbor, DPDP § 6 & IP Covenant
+- Safe-Harbor: Impersonal Software Publisher under U.S. Advisers Act § 202(a)(11)(D) (`15 U.S.C. § 80b-2(a)(11)(D)`), *Lowe v. SEC* (472 U.S. 181), CFTC Rule 4.14(a)(9), EU MiCA Art. 68 / DORA, and SEBI IA/RA frameworks; Pure Software Publisher / Non-Clinical / Non-Advisory Scope.
+- Privacy: DPDP Act 2023 § 6 & GDPR Art. 7 unbundled Zero-Retention Volatile RAM notice.
+- IP Covenant: No Reverse Engineering, No Competitive Benchmarking, and No Model Distillation (`>30` oracle probes/min throttled `429` & WORM flagged).

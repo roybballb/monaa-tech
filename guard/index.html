@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>monaa-guard — Geo-Routed Checkout &amp; BYOK Ed25519 Licensing | MONAA</title>
+  <meta name="description" content="Unlock unlimited Pure-Rust MCP 2026-07-28 protection, 17.8x KV-prefix canonicalization, and offline Ed25519 MONAA_LICENSE_CERT tokens. 100% BYOK — zero LLM keys leave your machine.">
+  <link rel="canonical" href="https://monaa.tech/guard/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="apple-touch-icon" href="/assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #191918;
+      --bg-surface: #232220;
+      --bg-elevated: #2C2B28;
+      --border-hairline: rgba(234, 231, 223, 0.10);
+      --border-focus: rgba(203, 23, 30, 0.50);
+      --text-primary: #EAE7DF;
+      --text-secondary: #9E9B93;
+      --text-tertiary: #6E6B64;
+      --brand-cardinal: #CB171E;
+      --brand-burgundy: #741822;
+      --brand-sky: #8AB4F2;
+      --brand-emerald: #10B981;
+      --accent-soft: rgba(203, 23, 30, 0.12);
+      --sky-soft: rgba(138, 180, 242, 0.14);
+      --sage-soft: rgba(16, 185, 129, 0.15);
+      --font-serif: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(116, 24, 34, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 86% 85%, rgba(138, 180, 242, 0.08) 0%, transparent 48%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(35, 34, 32, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-right { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: inherit; }
+
+    .monaa-brand-logo {
+      height: 32px; width: 32px; border-radius: 50%; object-fit: cover;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500;
+      letter-spacing: -0.02em; color: var(--text-primary);
+    }
+
+    .enclave-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.22rem 0.65rem; border-radius: 9999px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      background: var(--bg-elevated); color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-emerald); }
+    .pill-ok { border-color: rgba(16, 185, 129, 0.35); color: var(--brand-emerald); background: var(--sage-soft); }
+    .pill-sky { border-color: rgba(138, 180, 242, 0.35); color: var(--brand-sky); background: var(--sky-soft); }
+
+    .container { max-width: 1020px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .lead {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+    }
+
+    .byok-banner {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+      padding: 0.9rem 1.15rem; border-radius: 10px;
+      border: 1px solid var(--border-hairline); background: var(--bg-surface);
+      margin-bottom: 1rem; font-size: 0.86rem; color: var(--text-secondary);
+    }
+
+    .byok-banner strong { color: var(--text-primary); }
+    .promo-banner { border-color: var(--border-focus); background: var(--accent-soft); margin-bottom: 1.5rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.featured { border-color: rgba(203, 23, 30, 0.45); margin-bottom: 1.5rem; }
+
+    .price { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 600; margin: 0.75rem 0 0.25rem; color: var(--brand-sky); }
+    .subprice { color: var(--text-secondary); font-size: 0.84rem; margin-bottom: 1rem; }
+
+    ul { list-style: none; display: grid; gap: 0.48rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); }
+    label { display: block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.45rem; }
+
+    input[type="text"], select {
+      width: 100%; padding: 0.72rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border-hairline); background: var(--bg-canvas);
+      color: var(--text-primary); font-family: var(--font-mono); font-size: 0.88rem;
+      margin-bottom: 0.95rem; outline: none;
+    }
+
+    input[type="text"]:focus, select:focus { border-color: var(--border-focus); }
+
+    .btn {
+      width: 100%; padding: 0.8rem 1.15rem; border: 1px solid var(--brand-burgundy);
+      border-radius: 9px; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      background: var(--brand-cardinal); color: #FFFFFF;
+      transition: background var(--transition-smooth);
+    }
+
+    .btn:hover { background: var(--brand-burgundy); }
+
+    .status-box {
+      margin-top: 1rem; padding: 0.95rem 1rem; border-radius: 10px;
+      border: 1px solid var(--border-hairline); background: var(--bg-canvas);
+      font-family: var(--font-mono); font-size: 0.82rem; display: none; word-break: break-all;
+    }
+
+    .legal-frame {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 1.25rem 1.4rem;
+      font-size: 0.8rem; line-height: 1.65; color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .legal-frame strong { color: var(--text-primary); }
+
+    .demo-frame {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 14px; padding: 0.9rem; margin-bottom: 1.5rem;
+    }
+    .demo-frame-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+      padding: 0.2rem 0.35rem 0.7rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-secondary);
+    }
+    .demo-video {
+      width: 100%; aspect-ratio: 16 / 9; height: auto; display: block;
+      border-radius: 10px; border: 1px solid var(--border-hairline); background: #121211;
+    }
+
+    .sim-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem;
+    }
+    .sim-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0; }
+    .sim-tab {
+      background: var(--bg-canvas); color: var(--text-secondary); border: 1px solid var(--border-hairline);
+      border-radius: 8px; padding: 0.42rem 0.78rem; font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer;
+    }
+    .sim-tab.active { color: var(--brand-sky); border-color: var(--brand-sky); background: var(--sky-soft); font-weight: 600; }
+    .sim-subpills { display: none; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .sim-subpills.active { display: flex; }
+    .sim-pre {
+      background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 10px;
+      padding: 0.9rem; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.5;
+      color: var(--brand-sky); overflow-x: auto; white-space: pre-wrap;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--border-hairline); padding-top: 1.2rem;
+      color: var(--text-tertiary); font-family: var(--font-mono); font-size: 0.76rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+
+    .footer-note a { color: var(--brand-sky); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-left">
+      <a href="/" class="brand-link">
+        <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo">
+        <span class="brand-title">MONAA / GUARD</span>
+      </a>
+      <span class="enclave-badge"><span class="status-dot"></span>27 &micro;s p99 M2 Firewall</span>
+    </div>
+    <div class="nav-right">
+      <span class="enclave-badge pill-ok">Zero-Retention Volatile RAM</span>
+      <span class="enclave-badge pill-sky">100% BYOK</span>
+      <span class="enclave-badge" id="region-pill">Geo Check: Pending GitHub ID</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Instant <code>Ed25519</code> Licensing for <code>monaa-guard</code> Pro</h1>
+    <p class="lead">
+      Turn any rough idea into a spec-locked working prototype behind a sub-50 &micro;s Pure-Rust MCP <code>2026-07-28</code> firewall (<code>#![forbid(unsafe_code)]</code>). Verify your GitHub ID once to route regional pricing and unlock offline-verifiable <code>MONAA_LICENSE_CERT</code> tokens.
+    </p>
+
+    <div class="byok-banner">
+      <strong>100% BYOK &amp; Zero-Retention RAM:</strong>
+      <span>Zero LLM API keys leave your machine. Pro requests send only tool metadata/SHA-256 digests over TLS using signed <code>Ed25519</code> certificates (<code>tier: ProByok</code>).</span>
+      <a href="/assets/handbook.pdf" download="handbook.pdf" class="enclave-badge pill-sky" style="text-decoration:none;margin-left:auto;">handbook.pdf &darr;</a>
+    </div>
+
+    <div class="byok-banner promo-banner" id="promo-banner">
+      <strong id="promo-badge" style="color:var(--brand-sky);">Launch Bonus: 50 Free Guarded Calls/Day + &#8377;9 / $3.90 Pro Intro Until Dec 31, 2026 &mdash; Standard 12 Calls/Day Jan 1, 2027</strong>
+      <span id="promo-copy">Cutoff 2026-12-31T23:59:59Z (<code>1798761599000</code> ms UTC); switches automatically to 12 Free calls/day &amp; standard &#8377;999/mo | $30/mo ($306/yr Save 15% year-round).</span>
+    </div>
+
+    <div class="card featured">
+      <div>
+        <label for="github-id">GitHub Username or Numeric User ID (1-time intro trial deduplication)</label>
+        <input id="github-id" type="text" placeholder="e.g. octocat or 583231" autocomplete="username">
+        <label for="plan-select">Global Plan Selector (used outside India)</label>
+        <select id="plan-select">
+          <option id="opt-monthly" value="monthly">Month-1 Promo $3.90 -&gt; $30.00/mo AutoPay (+31d grace)</option>
+          <option value="annual">Annual $306.00/yr (15% off $360, +366d &mdash; Year-Round)</option>
+        </select>
+        <button class="btn" id="btn-checkout" type="button">Check Geo Eligibility &amp; Launch Checkout</button>
+        <div class="status-box" id="checkout-status"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="enclave-badge pill-sky">India (IN &mdash; Manual Top-Up)</span>
+          <div class="price" id="in-price">&#8377;9 <span style="font-size:0.95rem;color:var(--text-secondary);font-weight:400;">Intro until Dec 31, 2026</span></div>
+          <div class="subprice" id="in-subprice">Then &#8377;999 / 30 days manually &mdash; Strictly NO AutoPay</div>
+          <ul>
+            <li>&bull; 1-time Razorpay order (SHA-256 GitHub + VPA/card lock)</li>
+            <li>&bull; Cloud 17.8x KV-canonicalization &amp; WORM receipts</li>
+            <li>&bull; Day-25 (&lt;= 5d) manual renewal header alert</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="enclave-badge pill-sky">Global (USD &mdash; Lemon Squeezy MoR)</span>
+          <div class="price" id="global-price">$3.90 <span style="font-size:0.95rem;color:var(--text-secondary);font-weight:400;">Month 1 (LAUNCH390)</span></div>
+          <div class="subprice" id="global-subprice">Then $30/mo AutoPay or $306/yr (15% off year-round)</div>
+          <ul>
+            <li>&bull; Full VAT/GST Merchant-of-Record invoicing</li>
+            <li>&bull; Unlimited calls, -32021 pinning &amp; cloud WORM receipts</li>
+            <li>&bull; Instant Ed25519 certificate delivery (<code>MONAA_LICENSE_CERT</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="demo-frame" aria-label="monaa-guard 45-Second Live Workflow Walkthrough">
+      <div class="demo-frame-head">
+        <span>monaa-guard // 45s Deterministic Verification Walkthrough</span>
+        <span class="enclave-badge pill-sky">190.37M+ Audited BYOK Tokens</span>
+      </div>
+      <video class="demo-video" autoplay muted loop playsinline preload="metadata" controls poster="/assets/poster.jpg">
+        <source src="/assets/monaa-guard-demo.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <section class="sim-card" aria-label="Interactive MCP 2026-07-28 Firewall Simulator">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <strong style="font-family:var(--font-serif);font-size:1.2rem;font-weight:500;">Interactive MCP <code>2026-07-28</code> Wire Simulator</strong>
+        <span class="enclave-badge pill-ok">27 &micro;s p99 &middot; Static Public Fixtures Only</span>
+      </div>
+      <div class="sim-tabs">
+        <button type="button" class="sim-tab active" data-sim-tab="1">1. Scaffold Prototype</button>
+        <button type="button" class="sim-tab" data-sim-tab="2">2. Block .env / rm -rf (-32022)</button>
+        <button type="button" class="sim-tab" data-sim-tab="3">3. Estimate BYOK Token Savings</button>
+      </div>
+      <div class="sim-subpills" id="sim-subpills">
+        <button type="button" class="sim-tab active" data-sim-tier="10m">10M Tokens</button>
+        <button type="button" class="sim-tab" data-sim-tier="50m">50M Tokens</button>
+        <button type="button" class="sim-tab" data-sim-tier="190m">190.37M Audited Baseline</button>
+      </div>
+      <pre class="sim-pre" id="sim-output"></pre>
+    </section>
+
+    <section class="sim-card" id="pairing" aria-label="Works With Any CLI and IDE Pairing Matrix">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <span class="enclave-badge pill-ok" style="margin-bottom:0.35rem;">100% BYOK &middot; 0 LLM Keys Leave Local Host</span>
+          <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;">Works With Any CLI + Antigravity / Cursor / Claude Code</h2>
+        </div>
+        <button type="button" class="btn" id="btn-copy-pair" style="width:auto;padding:0.48rem 0.95rem;font-size:0.82rem;">Copy Snippet</button>
+      </div>
+      <div class="sim-tabs">
+        <button type="button" class="sim-tab active" data-pair-tab="antigravity">1. Antigravity</button>
+        <button type="button" class="sim-tab" data-pair-tab="claude">2. Claude Code CLI</button>
+        <button type="button" class="sim-tab" data-pair-tab="cursor">3. Cursor / VS Code</button>
+        <button type="button" class="sim-tab" data-pair-tab="gemini">4. Gemini / Hermes CLI</button>
+      </div>
+      <div id="pair-target-path" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);margin-bottom:0.5rem;">Config: ~/.gemini/antigravity/mcp_config.json or .mcp.json</div>
+      <pre class="sim-pre" id="pair-output"></pre>
+      <div id="pair-copy-status" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--brand-emerald);margin-top:0.5rem;min-height:1.1rem;"></div>
+      <ul style="margin-top:0.65rem;">
+        <li><strong style="color:var(--text-primary);">Simultaneous Dual-Agent Sync:</strong> Run Antigravity IDE alongside any terminal CLI (<code>Claude Code</code> / <code>Gemini CLI</code> / <code>Hermes</code>) against the exact same <code>SPEC.md</code> + <code>monaa-guard proxy</code>.</li>
+        <li><strong style="color:var(--text-primary);">Shared &lt;50 &micro;s (27 &micro;s p99 M2) Shield &amp; Cloud Canonicalizer:</strong> Identical <code>-32020</code>/<code>-32022</code> firewall checks, <code>W3C traceparent</code> headers, and <code>17.8x</code> KV-prefix canonicalizer (<code>ProByok</code>).</li>
+      </ul>
+    </section>
+
+    <section class="grid" id="capabilities" aria-label="Original MONAA IP vs Compatible Ecosystem Tools">
+      <div class="card">
+        <div>
+          <span class="enclave-badge pill-ok" style="margin-bottom:0.65rem;">100% Original MONAA IP (`MONAA` / `M-` Branded)</span>
+          <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;margin-bottom:0.65rem;">Proprietary MONAA Capabilities</h2>
+          <ul>
+            <li>&bull; <strong style="color:var(--text-primary);">MONAA Spec-Lock:</strong> Deterministic prototype scaffolder (<code>0</code> quota)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">MONAA Drift-Zero:</strong> Self-watching anti-hallucination gate</li>
+            <li>&bull; <strong style="color:var(--text-primary);">MONAA Wire-Shield:</strong> &lt;50 &micro;s MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall</li>
+            <li>&bull; <strong style="color:var(--text-primary);">M-PrefixLock:</strong> <code>ProByok</code> closed-cloud <code>17.8x</code> KV-cache canonicalizer</li>
+            <li>&bull; <strong style="color:var(--text-primary);">M-ReceiptWORM:</strong> <code>ProByok</code> signed tamper-evident execution proofs</li>
+            <li>&bull; <strong style="color:var(--text-primary);">M-SafeRust:</strong> <code>#![forbid(unsafe_code)]</code> deterministic engineering profile</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="enclave-badge pill-sky" style="margin-bottom:0.65rem;">Upstream Attribution &middot; Zero MONAA/M- Rebrand</span>
+          <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;margin-bottom:0.65rem;">Compatible Third-Party Ecosystem Tools</h2>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.65rem;">Respective MIT / Apache-2.0 / Upstream Licenses:</p>
+          <ul>
+            <li>&bull; <strong style="color:var(--text-primary);">Everything Claude Code (ECC)</strong> (Upstream MIT)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">Model Context Protocol Filesystem/Git</strong> (Upstream MIT)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">Remotion</strong> &amp; <strong style="color:var(--text-primary);">Playwright</strong> (Upstream / Apache-2.0)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">Twenty CRM MCP</strong> (Upstream License, stdio/HTTP isolated)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="founder" style="margin-bottom:1.5rem;" aria-label="Founder and Systems Architect">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+        <span class="enclave-badge pill-sky">Founder &amp; Systems Architect &middot; Aniruddha Roy</span>
+        <span style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="https://www.linkedin.com/company/monaa-systems-research/" target="_blank" rel="noopener noreferrer" class="enclave-badge" style="text-decoration:none;color:var(--brand-sky);">LinkedIn &#8599;</a>
+          <a href="https://github.com/monaa-research" target="_blank" rel="noopener noreferrer" class="enclave-badge" style="text-decoration:none;color:var(--brand-sky);">GitHub &#8599;</a>
+        </span>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.6;">
+        <strong style="color:var(--text-primary);">The Story Behind MONAA:</strong> Trained in Intellectual Property Honours Law (KIIT) and pursuing an LLM at WBNUJS, Aniruddha confronted a hard truth while building high-frequency Rust infrastructure and patent-pending NLP (<code>App No. 202631119222</code>): LLMs narrate convincingly even when they hallucinate, leak secrets, or blow up API budgets. Instead of trusting prompts, he engineered <code>monaa-guard</code>&mdash;a <code>#![forbid(unsafe_code)]</code> Rust MCP <code>2026-07-28</code> firewall that enforces deterministic rules before any agent action executes.
+      </p>
+    </section>
+
+    <section class="legal-frame" aria-label="Statutory Safe-Harbor and License Restrictions">
+      <p style="margin-bottom:0.55rem;">
+        <strong>Terms of Service &amp; IP Shield:</strong> By downloading or connecting to <code>monaa-guard</code> / <code>monaa-billing</code>, you agree to <strong>No Reverse Engineering</strong> (no binary disassembly, symbol scraping, MITM capture, or symlink evasion), <strong>No Competitive Benchmarking</strong> without written consent, and <strong>No Model Distillation</strong> (automated oracle probing &gt;30/min triggers automatic <code>429</code> throttling and WORM entitlement flagging).
+      </p>
+      <p>
+        <strong>Statutory Safe-Harbor &amp; Privacy (DPDP Act 2023 &sect; 6 / GDPR Art. 7):</strong> Pure Software Publisher / Non-Clinical / Non-Advisory Scope only under U.S. Advisers Act &sect; 202(a)(11)(D) (<code>15 U.S.C. &sect; 80b-2(a)(11)(D)</code>) &amp; <em>Lowe v. SEC</em>, EU MiCA Art. 68 / DORA, and SEBI impersonal software standards. Strictly Zero-Retention Volatile RAM for ephemeral verification.
+      </p>
+    </section>
+
+    <footer class="footer-note">
+      <span>Monaa Systems and Research Inc. &middot; Pure Safe Rust #![forbid(unsafe_code)]</span>
+      <span><a href="/guard/success">Already paid? Claim License</a> &middot; <a href="/legal.html">Legal &amp; Terms</a> &middot; <a href="https://monaa.dev" target="_blank" rel="noopener noreferrer">monaa.dev</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const PROMO_EXPIRES_AT_MS = 1798761599000; // 2026-12-31T23:59:59Z
+      const githubInput = document.getElementById('github-id');
+      const planSelect = document.getElementById('plan-select');
+      const btn = document.getElementById('btn-checkout');
+      const statusBox = document.getElementById('checkout-status');
+      const regionPill = document.getElementById('region-pill');
+
+      if (Date.now() > PROMO_EXPIRES_AT_MS) {
+        document.getElementById('promo-badge').textContent = 'Standard Plan Active (12 Free Guarded Calls/Day Starting Jan 1, 2027)';
+        document.getElementById('promo-copy').textContent = 'India manual top-up: ₹999/mo (No AutoPay) · Global MoR: $30/mo or $306/yr (Save 15%).';
+        document.getElementById('opt-monthly').textContent = 'Standard Monthly $30.00/mo AutoPay (+31d grace)';
+        document.getElementById('in-price').textContent = '₹999 / mo';
+        document.getElementById('in-subprice').textContent = 'Manual 30-day renewal — Strictly NO AutoPay';
+        document.getElementById('global-price').textContent = '$30 / mo';
+        document.getElementById('global-subprice').textContent = 'Or $306/yr (Save 15% year-round)';
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const oauthGh = params.get('github_id') || '';
+      if (oauthGh) githubInput.value = oauthGh;
+
+      btn.addEventListener('click', async function () {
+        const ghId = (githubInput.value || '').trim();
+        if (!ghId) {
+          statusBox.style.display = 'block';
+          statusBox.textContent = 'Enter your GitHub username or numeric ID to prevent duplicate trial abuse.';
+          return;
+        }
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Checking CF-IPCountry geo route and GitHub trial eligibility...';
+
+        try {
+          const url = `/v1/checkout/session?github_id=${encodeURIComponent(ghId)}&plan=${encodeURIComponent(planSelect.value)}`;
+          const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          const data = await resp.json();
+          if (!resp.ok) {
+            statusBox.textContent = `Error (${resp.status}): ${data.reason || data.error || 'Checkout unavailable'}`;
+            return;
+          }
+
+          regionPill.textContent = `Region: ${data.country} · ${data.gateway === 'razorpay' ? 'INR Manual (No AutoPay)' : 'USD Global MoR'}`;
+          sessionStorage.setItem('monaa_claim_nonce', data.claim_nonce);
+
+          statusBox.textContent = '';
+          const msg = document.createElement('div');
+          const nextLink = document.createElement('a');
+          nextLink.style.color = '#8AB4F2';
+          nextLink.textContent = 'Continue to /guard/success License Delivery →';
+          nextLink.href = `/guard/success?nonce=${encodeURIComponent(data.claim_nonce)}`;
+
+          if (data.gateway === 'lemon_squeezy' && data.checkout_url) {
+            msg.textContent = `Global USD Checkout Ready (${data.price_display}, AutoPay: ${Boolean(data.autopay)}). Claim nonce saved.`;
+            const lsLink = document.createElement('a');
+            lsLink.style.color = '#8AB4F2';
+            lsLink.style.marginRight = '14px';
+            lsLink.textContent = 'Proceed to Lemon Squeezy Checkout →';
+            lsLink.href = data.checkout_url;
+            statusBox.appendChild(msg);
+            statusBox.appendChild(lsLink);
+            statusBox.appendChild(nextLink);
+          } else {
+            msg.textContent = `India Razorpay 1-Time Order: ${data.price_display} (${data.amount_minor_units} paise, Strictly No AutoPay: ${!data.autopay}). Order ID: ${data.order_id} · Claim Nonce: ${data.claim_nonce}`;
+            statusBox.appendChild(msg);
+            statusBox.appendChild(nextLink);
+          }
+        } catch (err) {
+          statusBox.textContent = 'Unable to reach /v1/checkout/session: ' + (err && err.message ? err.message : String(err));
+        }
+      });
+
+      const SIM_FIXTURES = {
+        "1": `$ monaa-guard init "FHIR Prior-Auth Prototype"
+
+{
+  "status": "scaffold_ready",
+  "quota_spent": 0,
+  "generated_files": ["SPEC.md", "TASKS.md", "SKILL.md", ".mcp.json", "monaa-guard.toml"],
+  "upstream_route": "stdio -> monaa-guard proxy (fail-closed, W3C traceparent enforced)"
+}`,
+        "2": `// Outbound JSON-RPC 2.0 Wire Request (blocked locally in 27 µs p99, 0 outbound bytes)
+{
+  "jsonrpc": "2.0",
+  "id": 42,
+  "method": "tools/call",
+  "params": {
+    "name": "read_file",
+    "arguments": { "path": ".env" },
+    "_meta": { "mcp_method": "tools/call", "mcp_name": "read_file", "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01" }
+  }
+}
+
+// Fail-Closed Wire Response
+{
+  "jsonrpc": "2.0",
+  "id": 42,
+  "error": { "code": -32022, "message": "PolicyDenied: blocked sensitive secret path pattern (.env / rm -rf guard)" }
+}`
+      };
+
+      const TIER_ESTIMATES = {
+        "10m": `// Static BYOK KV-Prefix Cost Fixture (10M Tokens — 100% Local LLM Key Custody)
+{
+  "tokens": "10,000,000",
+  "uncached_rate_per_1m_usd": 0.1172,
+  "kv_cached_rate_per_1m_usd": 0.0066,
+  "uncached_total_usd": "$1.17",
+  "monaa_guard_kv_cached_usd": "$0.07",
+  "prefix_reduction": "17.8x",
+  "outbound_llm_keys_transmitted": 0
+}`,
+        "50m": `// Static BYOK KV-Prefix Cost Fixture (50M Tokens — 100% Local LLM Key Custody)
+{
+  "tokens": "50,000,000",
+  "uncached_rate_per_1m_usd": 0.1172,
+  "kv_cached_rate_per_1m_usd": 0.0066,
+  "uncached_total_usd": "$5.86",
+  "monaa_guard_kv_cached_usd": "$0.33",
+  "prefix_reduction": "17.8x",
+  "outbound_llm_keys_transmitted": 0
+}`,
+        "190m": `// Audited Billing Export Baseline (190.37M+ Cumulative Tokens)
+{
+  "tokens": "190,370,000",
+  "uncached_rate_per_1m_usd": 0.1172,
+  "kv_cached_rate_per_1m_usd": 0.0066,
+  "uncached_baseline_usd": "$22.31",
+  "monaa_guard_kv_cached_usd": "$1.25",
+  "prefix_reduction": "17.8x",
+  "outbound_llm_keys_transmitted": 0
+}`
+      };
+
+      const simOut = document.getElementById('sim-output');
+      const subPills = document.getElementById('sim-subpills');
+      if (simOut) {
+        let currentTab = '1';
+        let currentTier = '10m';
+        function renderSim() {
+          subPills.className = currentTab === '3' ? 'sim-subpills active' : 'sim-subpills';
+          simOut.textContent = currentTab === '3' ? TIER_ESTIMATES[currentTier] : SIM_FIXTURES[currentTab];
+        }
+        document.querySelectorAll('[data-sim-tab]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            document.querySelectorAll('[data-sim-tab]').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            currentTab = el.getAttribute('data-sim-tab');
+            renderSim();
+          });
+        });
+        document.querySelectorAll('[data-sim-tier]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            document.querySelectorAll('[data-sim-tier]').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            currentTier = el.getAttribute('data-sim-tier');
+            renderSim();
+          });
+        });
+        renderSim();
+      }
+
+      const PAIR_FIXTURES = {
+        antigravity: {
+          path: 'Config: ~/.gemini/antigravity/mcp_config.json or .mcp.json',
+          code: '{"mcpServers":{"guarded-tools":{"command":"monaa-guard","args":["proxy","--upstream","npx -y @modelcontextprotocol/server-filesystem ."]}}}'
+        },
+        claude: {
+          path: 'Terminal command (Claude Code CLI)',
+          code: 'claude mcp add guarded-tools -- monaa-guard proxy --upstream "npx -y @modelcontextprotocol/server-filesystem ."'
+        },
+        cursor: {
+          path: 'Config: .cursor/mcp.json or .vscode/mcp.json',
+          code: '{"mcpServers":{"guarded-tools":{"command":"monaa-guard","args":["proxy","--upstream","<your-mcp-server-cmd>"]}}}'
+        },
+        gemini: {
+          path: 'Terminal command (Gemini CLI / Hermes CLI / Any Terminal Agent)',
+          code: 'monaa-guard init "My App Idea" && monaa-guard proxy --upstream "<your-mcp-server-cmd>"'
+        }
+      };
+
+      const pairOut = document.getElementById('pair-output');
+      const pairPath = document.getElementById('pair-target-path');
+      const pairStatus = document.getElementById('pair-copy-status');
+      const btnCopyPair = document.getElementById('btn-copy-pair');
+      if (pairOut && btnCopyPair) {
+        let currentPair = 'antigravity';
+        function renderPair() {
+          const item = PAIR_FIXTURES[currentPair] || PAIR_FIXTURES.antigravity;
+          pairPath.textContent = item.path;
+          pairOut.textContent = item.code;
+          pairStatus.textContent = '';
+        }
+        document.querySelectorAll('[data-pair-tab]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            document.querySelectorAll('[data-pair-tab]').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            currentPair = el.getAttribute('data-pair-tab');
+            renderPair();
+          });
+        });
+        btnCopyPair.addEventListener('click', function () {
+          navigator.clipboard.writeText(pairOut.textContent).then(function () {
+            pairStatus.textContent = 'Copied snippet to clipboard (100% BYOK)!';
+          });
+        });
+        renderPair();
+      }
+    })();
+  </script>
+</body>
+</html>
