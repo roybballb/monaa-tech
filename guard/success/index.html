@@ -213,7 +213,7 @@
 
       if (directCert && directCert.includes('.')) {
         let trialNote = '7-day (604,800,000 ms) Cloud M-PrefixLock Trial starts on 1st hit + Day-1 MONAA Native AI Model Priority + Unlimited Local Compactor Forever';
-        let tierLabel = tierParam === 'free' ? 'FreePromo50' : 'ProByok';
+        let tierLabel = tierParam === 'free' ? 'Trial7dPro' : 'ProByok';
         try {
           const b64 = directCert.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
           const padded = b64 + '==='.slice((b64.length + 3) % 4);
@@ -225,7 +225,7 @@
         } catch (_err) {
           // Keep URL-derived display labels if claims JSON contains non-ASCII or malformed padding.
         }
-        if (tierLabel === 'FreePromo50' || tierParam === 'free') {
+        if (tierLabel === 'Trial7dPro' || tierLabel === 'FreePromo50' || tierParam === 'free') {
           pollState.textContent = `7-Day Cloud Trial Ready (${tierLabel} · ${trialNote} · DPDP § 6 SHA-256 Zero-Retention)`;
           certBox.textContent = directCert;
           cmdBox.textContent = `monaa-guard activate ${directCert}`;

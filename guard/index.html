@@ -245,8 +245,8 @@
     </div>
 
     <div class="byok-banner promo-banner" id="promo-banner">
-      <strong id="promo-badge" style="color:var(--brand-sky);">Unlimited Local Forever + 7-Day Cloud M-PrefixLock Trial (Starts on 1st Hit) + Day-1 MONAA Native AI Model Priority</strong>
-      <span id="promo-copy">Idle time after claiming burns 0 trial days. Paid promo cutoff 2026-12-31T23:59:59Z: &#8377;9 India No-AutoPay / $3.90 Global -> transitions to &#8377;999/mo | $30/mo ($306/yr Save 15%).</span>
+      <strong id="promo-badge" style="color:var(--brand-sky);">&#9989; 7-Day Cloud Trial (<code>Trial7dPro</code>) LIVE NOW ($0 &middot; No Card Required) + Day-1 MONAA Native AI Model Priority</strong>
+      <span id="promo-copy">Paid gateways opening soon pending final KYC &mdash; claim your full 7-day (<code>604,800,000</code> ms from 1st hit) cloud <code>17.8x</code> trial now (<code>0</code> lockouts; Day-6/Day-7 CLI savings cards; auto steps back to 100% unlimited free local compactor on Day 8).</span>
     </div>
 
     <div class="card featured">
@@ -283,8 +283,8 @@
           <div class="subprice" id="free-subprice">Local compactor + 27 &micro;s wire guard remain 100% unlimited forever</div>
           <ul>
             <li>&bull; 7 full days (<code>604,800,000</code> ms) of closed-cloud <code>17.8x</code> <code>M-PrefixLock</code> + <code>-32021</code> + <code>M-ReceiptWORM</code> starting on 1st cloud hit</li>
-            <li>&bull; <strong>Day-1 Priority</strong> on Coming Soon MONAA Native AI Model + <code>FreePromo50</code> <code>Ed25519</code> cert</li>
-            <li>&bull; Day 8 steps cleanly back to unlimited free local compactor (<code>monaa-guard savings</code>) &mdash; 0 lockouts</li>
+            <li>&bull; <strong>Day-1 Priority</strong> on Coming Soon MONAA Native AI Model + <code>Trial7dPro</code> <code>Ed25519</code> cert</li>
+            <li>&bull; Day-6 (~48h) &amp; Day-7 (~24h) in-CLI savings reminders; Day 8 steps cleanly back to unlimited free local compactor (<code>monaa-guard savings</code>)</li>
           </ul>
         </div>
       </div>
@@ -501,12 +501,17 @@
           }
           const data = await resp.json();
           if (!resp.ok) {
+            if (resp.status === 503 && data.error === 'kyc_pending') {
+              statusBox.textContent = data.banner || data.reason || 'Paid Pro Gateways Opening Soon — Enjoy Your Full 7-Day Cloud Trial Now';
+              planSelect.value = 'free_launch';
+              return;
+            }
             statusBox.textContent = `Error (${resp.status}): ${data.reason || data.error || 'Checkout unavailable'}`;
             return;
           }
 
           if (data.plan === 'free_launch' && data.redirect_url) {
-            regionPill.textContent = `7-Day Cloud Trial (Starts on 1st Hit · Day-1 Model Priority) · 100% BYOK`;
+            regionPill.textContent = `7-Day Cloud Trial (${data.tier || 'Trial7dPro'} · Starts on 1st Hit · Day-1 Model Priority) · 100% BYOK`;
             window.location.assign(data.redirect_url);
             return;
           }
