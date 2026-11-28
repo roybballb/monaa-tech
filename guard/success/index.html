@@ -192,11 +192,12 @@
       const pollState = document.getElementById('poll-state');
       const certBox = document.getElementById('cert-box');
       const cmdBox = document.getElementById('activate-cmd');
+      const copyBtn = document.getElementById('btn-copy-cmd');
       const copyFeedback = document.getElementById('copy-feedback');
 
-      document.getElementById('btn-copy-cmd').addEventListener('click', function () {
+      copyBtn.addEventListener('click', function () {
         navigator.clipboard.writeText(cmdBox.textContent).then(function () {
-          copyFeedback.textContent = 'Copied activate command!';
+          copyFeedback.textContent = 'Copied activation command!';
         });
       });
       document.getElementById('btn-copy-ide').addEventListener('click', function () {
@@ -207,6 +208,36 @@
       });
 
       const params = new URLSearchParams(window.location.search);
+      const directCert = (params.get('cert') || '').trim();
+      const tierParam = (params.get('tier') || '').trim().toLowerCase();
+
+      if (directCert && directCert.includes('.')) {
+        let capNote = Date.now() <= 1798761599000 ? '50 calls/day through Dec 31, 2026 -> 12/day Jan 1, 2027' : '12 calls/day Standard Free quota';
+        let tierLabel = tierParam === 'free' ? 'FreePromo50' : 'ProByok';
+        try {
+          const b64 = directCert.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+          const padded = b64 + '==='.slice((b64.length + 3) % 4);
+          const decoded = JSON.parse(atob(padded));
+          if (decoded && decoded.tier) tierLabel = String(decoded.tier);
+          if (decoded && decoded.daily_cap) {
+            capNote = `${decoded.daily_cap} calls/day through Dec 31, 2026 -> 12/day Jan 1, 2027`;
+          }
+        } catch (_err) {
+          // Keep URL-derived display labels if claims JSON contains non-ASCII or malformed padding.
+        }
+        if (tierLabel === 'FreePromo50' || tierParam === 'free') {
+          pollState.textContent = `Free Launch Pass Active (${tierLabel} · ${capNote} · DPDP § 6 SHA-256 Zero-Retention)`;
+          certBox.textContent = directCert;
+          cmdBox.textContent = `export MONAA_LICENSE_CERT="${directCert}" && monaa-guard doctor`;
+          copyBtn.textContent = 'Copy Free Launch Cert Env Command';
+        } else {
+          pollState.textContent = `Verified ${tierLabel} Certificate Ready`;
+          certBox.textContent = directCert;
+          cmdBox.textContent = `monaa-guard activate ${directCert}`;
+        }
+        return;
+      }
+
       const nonce = (params.get('nonce') || sessionStorage.getItem('monaa_claim_nonce') || '').trim();
       if (!nonce) {
         pollState.textContent = 'No claim nonce supplied. Start checkout at /guard/ first.';

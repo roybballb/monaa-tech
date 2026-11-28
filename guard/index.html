@@ -121,7 +121,8 @@
     .byok-banner strong { color: var(--text-primary); }
     .promo-banner { border-color: var(--border-focus); background: var(--accent-soft); margin-bottom: 1.5rem; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.95rem; }
 
     .card {
       background: var(--bg-surface);
@@ -141,14 +142,14 @@
     ul { list-style: none; display: grid; gap: 0.48rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); }
     label { display: block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.45rem; }
 
-    input[type="text"], select {
+    input[type="text"], input[type="email"], select {
       width: 100%; padding: 0.72rem 0.9rem; border-radius: 9px;
       border: 1px solid var(--border-hairline); background: var(--bg-canvas);
       color: var(--text-primary); font-family: var(--font-mono); font-size: 0.88rem;
       margin-bottom: 0.95rem; outline: none;
     }
 
-    input[type="text"]:focus, select:focus { border-color: var(--border-focus); }
+    input[type="text"]:focus, input[type="email"]:focus, select:focus { border-color: var(--border-focus); }
 
     .btn {
       width: 100%; padding: 0.8rem 1.15rem; border: 1px solid var(--brand-burgundy);
@@ -250,19 +251,43 @@
 
     <div class="card featured">
       <div>
-        <label for="github-id">GitHub Username or Numeric User ID (1-time intro trial deduplication)</label>
-        <input id="github-id" type="text" placeholder="e.g. octocat or 583231" autocomplete="username">
-        <label for="plan-select">Global Plan Selector (used outside India)</label>
+        <div class="form-row">
+          <div>
+            <label for="github-id">GitHub Username or Numeric User ID (1-time pass deduplication)</label>
+            <input id="github-id" type="text" placeholder="e.g. octocat or 583231" autocomplete="username">
+          </div>
+          <div>
+            <label for="user-email">Work / Developer Email (Required for License &amp; 50/day Free Pass)</label>
+            <input id="user-email" type="email" required placeholder="dev@company.com" autocomplete="email">
+          </div>
+        </div>
+        <label for="plan-select">Tier Selector (Free Launch Pass or Pro BYOK Regional Checkout)</label>
         <select id="plan-select">
-          <option id="opt-monthly" value="monthly">Month-1 Promo $3.90 -&gt; $30.00/mo AutoPay (+31d grace)</option>
-          <option value="annual">Annual $306.00/yr (15% off $360, +366d &mdash; Year-Round)</option>
+          <option id="opt-free" value="free_launch">Option 1: Free Launch Pass ($0 / &#8377;0 &mdash; Email Required &middot; 50 calls/day through Dec 31, 2026 -&gt; 12/day Jan 1, 2027)</option>
+          <option id="opt-monthly" value="monthly">Option 2/3: Pro Month-1 Promo ($3.90 / &#8377;9 Intro -&gt; $30/mo Global | &#8377;999/mo India No-AutoPay)</option>
+          <option value="annual">Global Annual $306.00/yr (15% off $360, +366d &mdash; Year-Round)</option>
         </select>
-        <button class="btn" id="btn-checkout" type="button">Check Geo Eligibility &amp; Launch Checkout</button>
+        <button class="btn" id="btn-checkout" type="button">Claim Free Pass / Launch Geo Checkout</button>
+        <p style="margin-top:0.75rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">
+          <strong>DPDP Act 2023 &sect; 6 / GDPR Art. 7:</strong> Email and GitHub ID are hashed immediately via <code>SHA-256</code> in Volatile RAM and never stored in plaintext.
+        </p>
         <div class="status-box" id="checkout-status"></div>
       </div>
     </div>
 
     <div class="grid">
+      <div class="card">
+        <div>
+          <span class="enclave-badge pill-ok">Free Launch Pass ($0 / &#8377;0 &mdash; Email Required)</span>
+          <div class="price" id="free-price">$0 / &#8377;0 <span style="font-size:0.9rem;color:var(--text-secondary);font-weight:400;">50/day until Dec 31, 2026</span></div>
+          <div class="subprice" id="free-subprice">Auto-regulates to 12 free calls/day starting Jan 1, 2027</div>
+          <ul>
+            <li>&bull; 50 free guarded calls/day through Dec 31, 2026 (<code>1798761599000</code> ms UTC), then 12/day starting Jan 1, 2027</li>
+            <li>&bull; Instant Ed25519 <code>MONAA_LICENSE_CERT</code> (<code>tier: FreePromo50</code>)</li>
+            <li>&bull; DPDP &sect; 6 / GDPR Art. 7: email hashed via <code>SHA-256</code> only (0 plaintext stored)</li>
+          </ul>
+        </div>
+      </div>
       <div class="card">
         <div>
           <span class="enclave-badge pill-sky">India (IN &mdash; Manual Top-Up)</span>
@@ -402,6 +427,7 @@
     (function () {
       const PROMO_EXPIRES_AT_MS = 1798761599000; // 2026-12-31T23:59:59Z
       const githubInput = document.getElementById('github-id');
+      const emailInput = document.getElementById('user-email');
       const planSelect = document.getElementById('plan-select');
       const btn = document.getElementById('btn-checkout');
       const statusBox = document.getElementById('checkout-status');
@@ -409,8 +435,11 @@
 
       if (Date.now() > PROMO_EXPIRES_AT_MS) {
         document.getElementById('promo-badge').textContent = 'Standard Plan Active (12 Free Guarded Calls/Day Starting Jan 1, 2027)';
-        document.getElementById('promo-copy').textContent = 'India manual top-up: ₹999/mo (No AutoPay) · Global MoR: $30/mo or $306/yr (Save 15%).';
-        document.getElementById('opt-monthly').textContent = 'Standard Monthly $30.00/mo AutoPay (+31d grace)';
+        document.getElementById('promo-copy').textContent = 'Free tier: 12 calls/day · India manual top-up: ₹999/mo (No AutoPay) · Global MoR: $30/mo or $306/yr (Save 15%).';
+        document.getElementById('opt-free').textContent = 'Option 1: Free Standard Pass ($0 / ₹0 — Email Required · 12 calls/day Starting Jan 1, 2027)';
+        document.getElementById('opt-monthly').textContent = 'Option 2/3: Standard Monthly ($30.00/mo Global | ₹999/mo India No-AutoPay)';
+        document.getElementById('free-price').textContent = '$0 / ₹0 · 12/day';
+        document.getElementById('free-subprice').textContent = 'Standard post-Dec 31, 2026 free quota active';
         document.getElementById('in-price').textContent = '₹999 / mo';
         document.getElementById('in-subprice').textContent = 'Manual 30-day renewal — Strictly NO AutoPay';
         document.getElementById('global-price').textContent = '$30 / mo';
@@ -420,23 +449,61 @@
       const params = new URLSearchParams(window.location.search);
       const oauthGh = params.get('github_id') || '';
       if (oauthGh) githubInput.value = oauthGh;
+      const presetPlan = (params.get('plan') || '').trim();
+      if (presetPlan && Array.from(planSelect.options).some(o => o.value === presetPlan)) {
+        planSelect.value = presetPlan;
+      }
+
+      function isValidEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      }
 
       btn.addEventListener('click', async function () {
         const ghId = (githubInput.value || '').trim();
+        const emailVal = (emailInput.value || '').trim().toLowerCase();
         if (!ghId) {
           statusBox.style.display = 'block';
           statusBox.textContent = 'Enter your GitHub username or numeric ID to prevent duplicate trial abuse.';
           return;
         }
+        if (!emailVal || !emailInput.checkValidity() || !isValidEmail(emailVal)) {
+          statusBox.style.display = 'block';
+          statusBox.textContent = 'Enter a valid work or developer email (user@domain.tld). It is hashed immediately via SHA-256 and never stored in plaintext.';
+          emailInput.focus();
+          return;
+        }
         statusBox.style.display = 'block';
-        statusBox.textContent = 'Checking CF-IPCountry geo route and GitHub trial eligibility...';
+        statusBox.textContent = planSelect.value === 'free_launch'
+          ? 'Hashing email/GitHub via SHA-256 in Volatile RAM & minting Ed25519 Free Launch Pass...'
+          : 'Checking CF-IPCountry geo route and GitHub trial eligibility...';
 
         try {
-          const url = `/v1/checkout/session?github_id=${encodeURIComponent(ghId)}&plan=${encodeURIComponent(planSelect.value)}`;
-          const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          const resp = await fetch('/v1/checkout/session', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              github_id: ghId,
+              email: emailVal,
+              plan: planSelect.value,
+              response_mode: 'json'
+            })
+          });
+          if (resp.redirected && resp.url) {
+            window.location.assign(resp.url);
+            return;
+          }
           const data = await resp.json();
           if (!resp.ok) {
             statusBox.textContent = `Error (${resp.status}): ${data.reason || data.error || 'Checkout unavailable'}`;
+            return;
+          }
+
+          if (data.plan === 'free_launch' && data.redirect_url) {
+            regionPill.textContent = `Free Launch Pass (${data.daily_cap || 50}/day) · 100% BYOK`;
+            window.location.assign(data.redirect_url);
             return;
           }
 
