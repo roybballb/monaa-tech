@@ -718,6 +718,8 @@
           <button type="button" class="sim-tab" data-pair-tab="claude">2. Claude Code CLI</button>
           <button type="button" class="sim-tab" data-pair-tab="cursor">3. Cursor / VS Code</button>
           <button type="button" class="sim-tab" data-pair-tab="gemini">4. Gemini / Hermes CLI</button>
+          <button type="button" class="sim-tab" data-pair-tab="windows">5. Windows (PowerShell)</button>
+          <button type="button" class="sim-tab" data-pair-tab="unix">6. macOS / Linux (sh)</button>
         </div>
         <div id="pair-target-path" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);margin-bottom:0.55rem;">Config: <code>~/.gemini/antigravity/mcp_config.json</code> or <code>.mcp.json</code></div>
         <pre class="sim-pre" id="pair-output"></pre>
@@ -726,6 +728,7 @@
           <span id="pair-copy-status" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--brand-emerald);"></span>
         </div>
         <ul class="spec-list" style="margin-top:0.65rem;">
+          <li><strong>1-Line Install (macOS/Linux &amp; Windows Native):</strong> <code>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code> &middot; Windows PowerShell (no WSL): <code>irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</code></li>
           <li><strong>Shared Contract (<code>SPEC.md</code> + <code>monaa-guard proxy</code>):</strong> Run Antigravity IDE alongside any terminal CLI (<code>Claude Code</code> / <code>Gemini CLI</code> / <code>Hermes</code>) against the exact same locked repo spec and file collars.</li>
           <li><strong>Identical &lt;50 &micro;s (27 &micro;s p99 M2) Firewall &amp; Pro Cloud Canonicalizer:</strong> Both agents share the same <code>-32020</code>/<code>-32022</code> wire gate, <code>W3C traceparent</code> telemetry, and optional <code>ProByok</code> <code>17.8x</code> KV-prefix canonicalizer + <code>-32021</code> pinning.</li>
         </ul>
@@ -1015,6 +1018,14 @@
         gemini: {
           path: 'Terminal command (Gemini CLI / Hermes CLI / Any Terminal Agent)',
           code: 'monaa-guard init "My App Idea" && monaa-guard proxy --upstream "<your-mcp-server-cmd>"'
+        },
+        windows: {
+          path: 'Windows PowerShell (Native x86_64 .exe — No WSL required)',
+          code: 'irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex'
+        },
+        unix: {
+          path: 'macOS / Linux Shell (Apple Silicon, Intel, & Linux musl)',
+          code: 'curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh'
         }
       };
 
