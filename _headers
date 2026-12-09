@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-G1me6pT4H+WaHnT9u031as5W2DMYMfRKRjTz4TZqYzY=' 'sha256-bt8LKpaTQYZ8gzHa39VNURiWQtcuy51q6cKNySKo314=' 'sha256-3gp8Y0zwXHELCkDlK1HrnGSS/I1mDqxU1ype0bQjZuI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://monaa.dev https://monaa.tech; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+hDekT2hppfQ2p+gu1nddf6NFd7loIcjRG5O7YanJn4=' 'sha256-fDvvnYodUxUcwI9ck3c8mwnvNVdYyC7NJ3J5hqFW370=' 'sha256-3gp8Y0zwXHELCkDlK1HrnGSS/I1mDqxU1ype0bQjZuI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://monaa.dev https://monaa.tech; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

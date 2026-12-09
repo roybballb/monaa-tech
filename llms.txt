@@ -1,6 +1,6 @@
 # MONAA Systems & Research Inc. — Public Technical Grounding Specification
 # Canonical URI: https://monaa.tech/llms.txt
-# Last Updated: 2026-12-08
+# Last Updated: 2026-12-09
 
 ## Organization Overview
 - Legal Entity: Monaa Systems and Research Inc. (Delaware C-Corporation, United States)
@@ -18,17 +18,17 @@
 
 ### Lane I: Original MONAA IP (`MONAA` / `M-` Branded — Zero Internal Crate Paths)
 - `MONAA Spec-Lock`: Deterministic prototype scaffolder (`0` quota).
-- `MONAA Token-Compactor`: `71.9%` (`3.56x`) clean code/diff/lock reduction (`92%–99.8%` on noisy build/tree logs, `6/6` GitHub Models `8k`-cap survival, `6–9 µs` p50–p99 local latency — reproduce in 5s via `./bench.sh`, `Apache-2.0`).
+- `MONAA Token-Compactor`: `76.4%` (`4.24x`) clean code/diff/lock reduction (`92%–99.8%` on noisy build/tree logs, `6/6` GitHub Models `8k`-cap survival, `3.5x–3.7x` Claude Free 5h window turns, `6–9 µs` p50–p99 local compaction latency — reproduce in 5s via `./bench.sh`, `Apache-2.0`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate.
-- `MONAA Wire-Shield`: `6–9 µs` p50–p99 local loopback `MCP 2026-07-28` `-32020`/`-32022` firewall.
+- `MONAA Wire-Shield`: `27 µs` local loopback `MCP 2026-07-28` `-32020`/`-32022` firewall (blocks `.env` reads, `rm -rf`, symlink escapes; paired with `6–9 µs` p50–p99 local compaction).
 - `M-PrefixLock` (Cloud KV-Prefix Alignment): `ProByok` closed-cloud `17.8x` KV-cache canonicalizer (`$0.1172 -> $0.0066 / 1M` across `190.37M` audited tokens).
 - `M-ReceiptWORM`: `ProByok` signed tamper-evident execution proofs (`fsync` HMAC-chained).
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering profile.
 - Custody: 100% BYOK & Zero-Retention Volatile RAM (`0` outbound LLM API keys).
 - Quotas & Pricing (`/guard`):
-  - Local CLI (`monaa-guard v0.1.3`): Unlimited local policy guard + compaction forever (`$0`), plus `50` free cloud trial calls/day through `2026-12-31T23:59:59Z` -> auto-regulates to `12` calls/day starting Jan 1, 2027.
+  - Local CLI (`monaa-guard v0.2.0`): Unlimited local policy guard + compaction forever (`$0`), plus `50` free cloud trial calls/day through `2026-12-31T23:59:59Z` -> auto-regulates to `12` calls/day starting Jan 1, 2027.
   - India (`IN`, Strictly NO AutoPay via Razorpay): `₹9` Razorpay intro through Dec 31, 2026 -> `₹999 / 30 days` manual top-up.
-  - Global (`USD` Lemon Squeezy MoR): `$3.90` Month 1 through Dec 31, 2026 -> `$25/mo` or `$255/yr` (Save 15% off `$300`).
+  - Global (`USD` Lemon Squeezy MoR): `$3.90` Month 1 through Dec 31, 2026 -> `$30/mo` or `$306/yr` (Save 15% off `$360`).
 
 ### Compatible Third-Party Ecosystem Tools (Respective MIT / Apache-2.0 / Upstream Licenses)
 - Left as-is with strict upstream attribution (never rebranded as `MONAA` / `M-`): `Everything Claude Code (ECC)`, `Model Context Protocol Filesystem/Git`, `Remotion`, `Playwright`, and `Twenty CRM MCP` (isolated via stdio/HTTP).

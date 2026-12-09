@@ -1,6 +1,6 @@
 # MONAA Systems & Research Inc. — Extended Public Specification
 # Canonical URI: https://monaa.tech/llms-full.txt
-# Last Updated: 2026-12-08
+# Last Updated: 2026-12-09
 
 ## Executive Summary
 Monaa Systems and Research Inc. (Delaware C-Corporation) publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning open-core AI agent security (`monaa-guard` at `https://monaa.tech/guard`) and keyed institutional quantitative infrastructure (`https://monaa.dev`).
@@ -11,10 +11,10 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 
 ### 1. Original MONAA IP (`https://monaa.tech/guard`)
 - `MONAA Spec-Lock`: `Apache-2.0` prototype scaffolder (`SPEC.md`, `TASKS.md`, `SKILL.md`, `.mcp.json`).
-- `MONAA Token-Compactor`: `Apache-2.0` local compactor achieving `71.9%` (`3.56x`) clean code/diff/lock reduction (`92%–99.8%` on noisy build/tree logs, `6/6` GitHub Models `8k`-cap survival, `6–9 µs` p50–p99 local latency — reproduce in 5s via `./bench.sh`).
+- `MONAA Token-Compactor`: `Apache-2.0` local compactor (`monaa-guard v0.2.0`) achieving `76.4%` (`4.24x`) clean code/diff/lock reduction (`92%–99.8%` on noisy build/tree logs, `6/6` GitHub Models `8k`-cap survival, `3.5x–3.7x` Claude Free 5h window turns, `6–9 µs` p50–p99 local compaction latency — reproduce in 5s via `./bench.sh`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate catching narrative drift before execution.
-- `MONAA Wire-Shield`: `6–9 µs` p50–p99 local loopback `MCP 2026-07-28` inspection with `Mcp-Method` / `Mcp-Name` `-32020` parity checks, `W3C traceparent` propagation, and `-32022` anti-RE / symlink canonicalization shield.
-- `M-PrefixLock` (Cloud KV-Prefix Alignment) & `M-ReceiptWORM`: `ProByok` closed-cloud `17.8x` KV-prefix canonicalizer (`$0.1172 -> $0.0066 / 1M` across `190.37M` audited tokens), `-32021` anti-rug-pull pinning, constant-time HMAC-SHA256 webhook verification (`Razorpay` INR `₹999 / 30 days` No-AutoPay & `Lemon Squeezy` USD MoR `$25/mo` or `$255/yr` Save 15% off `$300`), `fsync` WORM receipts, and automated `429` anti-oracle throttling (`>30/min`).
+- `MONAA Wire-Shield`: `27 µs` local loopback `MCP 2026-07-28` inspection with `Mcp-Method` / `Mcp-Name` `-32020` parity checks, `W3C traceparent` propagation, and `-32022` anti-RE / symlink canonicalization shield (paired with `6–9 µs` p50–p99 local compaction).
+- `M-PrefixLock` (Cloud KV-Prefix Alignment) & `M-ReceiptWORM`: `ProByok` closed-cloud `17.8x` KV-prefix canonicalizer (`$0.1172 -> $0.0066 / 1M` across `190.37M` audited tokens), `-32021` anti-rug-pull pinning, constant-time HMAC-SHA256 webhook verification (`Razorpay` INR `₹999 / 30 days` No-AutoPay & `Lemon Squeezy` USD MoR `$30/mo` or `$306/yr` Save 15% off `$360`), `fsync` WORM receipts, and automated `429` anti-oracle throttling (`>30/min`).
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering standard; Zero-Retention Volatile RAM & 100% BYOK (`0` outbound user LLM API keys).
 
 ### 2. Compatible Third-Party Ecosystem Tools (Respective MIT / Apache-2.0 / Upstream Licenses)

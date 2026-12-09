@@ -44,6 +44,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "monaa-guard",
+        "softwareVersion": "0.2.0",
         "operatingSystem": "macOS, Linux, Windows",
         "applicationCategory": "DeveloperApplication",
         "url": "https://monaa.tech/guard/"
@@ -659,11 +660,11 @@
         </div>
 
         <h1 class="canonical-hero-title">
-          Slash Your AI Coding Bill up to 17.8x While Blocking <code>.env</code> Leaks in 6&ndash;9 &micro;s.
+          Slash Your AI Coding Bill up to 17.8x While Blocking <code>.env</code> Leaks in 27 &micro;s.
         </h1>
 
         <p class="canonical-hero-subtitle">
-          There is NO Secret in Prompts. The Power is in YOU. Local Apache-2.0 compactor achieves <strong>71.9% (3.56x)</strong> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> on noisy build/tree logs, <code>6/6</code> GitHub Models <code>8k</code>-cap survival, <code>6&ndash;9 &micro;s</code> p50&ndash;p99 local latency &mdash; reproduce in 5s via <code>./bench.sh</code>) for $0 (<code>0</code> signup friction), plus 7 full days of <strong>Cloud KV-Prefix Alignment</strong> (<code>17.8x M-PrefixLock</code>, <code>$0.1172 -&gt; $0.0066/1M</code> across <code>190.37M</code> audited tokens) + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>.
+          There is NO Secret in Prompts. The Power is in YOU. Local Apache-2.0 compactor (<code>monaa-guard v0.2.0</code>) achieves <strong>76.4% (4.24x)</strong> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> on noisy build/tree logs, <code>6/6</code> GitHub Models <code>8k</code>-cap survival, <code>3.5x&ndash;3.7x</code> Claude Free 5h window turns, <code>6&ndash;9 &micro;s</code> p50&ndash;p99 local compaction latency &middot; <code>27 &micro;s</code> wire-shield &mdash; reproduce in 5s via <code>./bench.sh</code>) for $0 (<code>0</code> signup friction), plus 7 full days of <strong>Cloud KV-Prefix Alignment</strong> (<code>17.8x M-PrefixLock</code>, <code>$0.1172 -&gt; $0.0066/1M</code> across <code>190.37M</code> audited tokens) + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>.
         </p>
 
         <div class="hero-cta-row">
@@ -689,7 +690,7 @@
             <span class="card-eyebrow live" style="margin-bottom:0.2rem;">ZERO-LEAK WIRE SANDBOX · PUBLIC FIXTURES ONLY</span>
             <h2 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:500;">Interactive MCP <code>2026-07-28</code> Firewall Simulator</h2>
           </div>
-          <span class="enclave-badge pill-ok">6&ndash;9 &micro;s p50&ndash;p99 Local Loopback &middot; 0 Server Calls</span>
+          <span class="enclave-badge pill-ok">27 &micro;s Wire-Shield &middot; 6&ndash;9 &micro;s Compaction &middot; 0 Server Calls</span>
         </div>
         <div class="sim-tabs">
           <button type="button" class="sim-tab active" data-sim-tab="1">1. Idea -&gt; Working Spec (0 Quota Burned)</button>
@@ -729,20 +730,20 @@
         <ul class="spec-list" style="margin-top:0.65rem;">
           <li><strong>1-Line Install (macOS/Linux &amp; Windows Native):</strong> <code>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code> &middot; Windows PowerShell (no WSL): <code>irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</code></li>
           <li><strong>Shared Contract (<code>SPEC.md</code> + <code>monaa-guard proxy</code>):</strong> Run Antigravity IDE alongside any terminal CLI (<code>Claude Code</code> / <code>Gemini CLI</code> / <code>Hermes</code>) against the exact same locked repo spec and file collars.</li>
-          <li><strong>Identical 6&ndash;9 &micro;s (p50&ndash;p99) Local Shield &amp; Cloud KV-Prefix Alignment:</strong> Both agents share the same <code>-32020</code>/<code>-32022</code> wire gate, <code>W3C traceparent</code> telemetry, and optional <code>ProByok</code> <code>17.8x</code> Cloud KV-Prefix Alignment + <code>-32021</code> pinning.</li>
+          <li><strong>Identical 27 &micro;s Wire-Shield &amp; 6&ndash;9 &micro;s Compaction (p50&ndash;p99):</strong> Both agents share the same <code>-32020</code>/<code>-32022</code> wire gate, <code>W3C traceparent</code> telemetry, and optional <code>ProByok</code> <code>17.8x</code> Cloud KV-Prefix Alignment + <code>-32021</code> pinning.</li>
         </ul>
       </section>
 
       <section class="telemetry-strip" aria-label="Deterministic Runtime Guarantees">
         <div class="gauge-card">
-          <div class="gauge-label">Loopback Wire Latency</div>
-          <div class="gauge-value" style="color: var(--brand-emerald);">6&ndash;9 &micro;s</div>
-          <div class="gauge-sub">p50&ndash;p99 local MCP 2026-07-28 inspection gate</div>
+          <div class="gauge-label">Loopback Wire-Shield</div>
+          <div class="gauge-value" style="color: var(--brand-emerald);">27 &micro;s</div>
+          <div class="gauge-sub">MCP 2026-07-28 firewall &middot; 6&ndash;9 &micro;s p50&ndash;p99 compaction</div>
         </div>
         <div class="gauge-card">
           <div class="gauge-label">Cloud KV-Prefix Alignment</div>
           <div class="gauge-value" style="color: var(--brand-sky);">17.8x Savings</div>
-          <div class="gauge-sub">ProByok closed-cloud KV ordering (local: 71.9% / 3.56x via ./bench.sh)</div>
+          <div class="gauge-sub">ProByok closed-cloud KV ordering (v0.2.0 local: 76.4% / 4.24x via ./bench.sh)</div>
         </div>
         <div class="gauge-card">
           <div class="gauge-label">Runtime Custody</div>
@@ -759,25 +760,25 @@
       <section class="lanes-grid" aria-label="Sovereign Product Lanes">
         <article class="surface-card featured">
           <div>
-            <span class="card-eyebrow live">&bull; LIVE NOW · UNLIMITED FREE LOCAL COMPACTOR + 7-DAY CLOUD TRIAL</span>
+            <span class="card-eyebrow live">&bull; LIVE NOW (v0.2.0) &middot; UNLIMITED FREE LOCAL COMPACTOR + 7-DAY CLOUD TRIAL</span>
             <h2>monaa-guard &mdash; Slash Token Bills 17.8x &amp; Stop <code>.env</code> Leaks</h2>
             <p>
-              Run the Apache-2.0 local token compactor with <strong>71.9% (3.56x)</strong> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> on noisy build/tree logs, <code>6/6</code> GitHub Models <code>8k</code>-cap survival, <code>6&ndash;9 &micro;s</code> p50&ndash;p99 local latency &mdash; reproduce in 5s via <code>./bench.sh</code>) <strong>100% unlimited forever</strong>&mdash;then run <code>monaa-guard trial</code> for a <strong>7-day (<code>604_800_000</code> ms) activation-stamped</strong> Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>) trial starting on your first cloud call, plus <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>.
+              Run the Apache-2.0 local token compactor (<code>v0.2.0</code>) with <strong>76.4% (4.24x)</strong> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> on noisy build/tree logs, <code>6/6</code> GitHub Models <code>8k</code>-cap survival, <code>3.5x&ndash;3.7x</code> Claude Free 5h window turns, <code>6&ndash;9 &micro;s</code> p50&ndash;p99 local compaction latency &middot; <code>27 &micro;s</code> wire-shield &mdash; reproduce in 5s via <code>./bench.sh</code>) <strong>100% unlimited forever</strong>&mdash;then run <code>monaa-guard trial</code> for a <strong>7-day (<code>604_800_000</code> ms) activation-stamped</strong> Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>) trial starting on your first cloud call, plus <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>.
             </p>
             <div class="code-strip">monaa-guard proxy --upstream "&lt;mcp&gt;" &amp;&amp; monaa-guard savings</div>
             <div class="lane-media">
               <div class="lane-media-bar">
                 <span>monaa-guard // 35s Cloud Moat &amp; Wire-Shield</span>
-                <span style="color:var(--brand-emerald);">17.8x Cloud KV &middot; 71.9% Local &middot; -32022</span>
+                <span style="color:var(--brand-emerald);">17.8x Cloud KV &middot; 76.4% Local (v0.2.0) &middot; -32022</span>
               </div>
               <video class="demo-video" controls playsinline preload="metadata" poster="/assets/poster-guard.jpg">
                 <source src="/assets/monaa-guard-moat.mp4" type="video/mp4">
               </video>
             </div>
             <ul class="spec-list">
-              <li><strong>Unlimited Local Compactor ($0 Forever):</strong> Zero daily call caps; <code>71.9%</code> (<code>3.56x</code>) clean code/diff/lock reduction &amp; <code>92%&ndash;99.8%</code> noisy log cut via AST/diff folding + <code>monaa-guard savings</code>.</li>
+              <li><strong>Unlimited Local Compactor ($0 Forever):</strong> Zero daily call caps; <code>76.4%</code> (<code>4.24x</code>) clean code/diff/lock reduction &amp; <code>92%&ndash;99.8%</code> noisy log cut via AST/diff folding (<code>6&ndash;9 &micro;s</code> p50&ndash;p99 compaction) + <code>monaa-guard savings</code>.</li>
               <li><strong>7-Day Cloud Trial ($0 / &#8377;0 &mdash; Email Required):</strong> Clock starts ONLY on your 1st cloud call (Cloud KV-Prefix Alignment <code>M-PrefixLock</code> <code>17.8x</code> KV + <code>-32021</code> + <code>M-ReceiptWORM</code> + <strong>Day-1 MONAA Native AI Model Priority</strong>; DPDP &sect; 6 <code>SHA-256</code> only).</li>
-              <li><strong>Day-8 Smooth Stepdown:</strong> Keeps 100% unlimited free local compactor forever, or upgrade through Dec 31, 2026: <strong>&#8377;9 India No-AutoPay</strong> (then &#8377;999 / 30 days) | <strong>$3.90 Global</strong> (then $25/mo or $255/yr Save 15% off $300 via Lemon Squeezy).</li>
+              <li><strong>Day-8 Smooth Stepdown:</strong> Keeps 100% unlimited free local compactor forever, or upgrade through Dec 31, 2026: <strong>&#8377;9 India No-AutoPay</strong> (then &#8377;999 / 30 days) | <strong>$3.90 Global</strong> (then $30/mo or $306/yr Save 15% off $360 via Lemon Squeezy).</li>
               <li><strong>Offline Entitlement:</strong> Cryptographic <code>Ed25519</code> <code>MONAA_LICENSE_CERT</code> + cloud <code>WORM</code> verification receipts.</li>
             </ul>
           </div>
@@ -824,9 +825,9 @@
             <p>Exclusively architected in-house by Monaa Systems and Research Inc. (zero third-party code rebranded).</p>
             <ul class="spec-list">
               <li><strong>MONAA Spec-Lock:</strong> Deterministic prototype scaffolder (<code>0</code> quota).</li>
-              <li><strong>MONAA Token-Compactor:</strong> Unlimited local <code>stdio</code> <code>71.9% (3.56x)</code> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> noisy logs via <code>./bench.sh</code>) + <code>monaa-guard savings</code> card.</li>
+              <li><strong>MONAA Token-Compactor:</strong> Unlimited local <code>stdio</code> <code>76.4% (4.24x)</code> clean code/diff/lock reduction (<code>6&ndash;9 &micro;s</code> p50&ndash;p99 local compaction, <code>92%&ndash;99.8%</code> noisy logs via <code>./bench.sh</code>) + <code>monaa-guard savings</code> card.</li>
               <li><strong>MONAA Drift-Zero:</strong> Self-watching anti-hallucination gate.</li>
-              <li><strong>MONAA Wire-Shield:</strong> <code>6&ndash;9 &micro;s</code> p50&ndash;p99 MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall.</li>
+              <li><strong>MONAA Wire-Shield:</strong> <code>27 &micro;s</code> local MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall (blocks <code>.env</code> reads, <code>rm -rf</code>, symlink escapes).</li>
               <li><strong>M-PrefixLock:</strong> <code>ProByok</code> Cloud KV-Prefix Alignment (<code>17.8x</code> KV-cache canonicalizer).</li>
               <li><strong>M-ReceiptWORM:</strong> <code>ProByok</code> signed tamper-evident execution proofs.</li>
               <li><strong>M-SafeRust:</strong> <code>#![forbid(unsafe_code)]</code> deterministic engineering profile.</li>
@@ -919,7 +920,7 @@
   "generated_files": ["SPEC.md", "TASKS.md", "SKILL.md", ".mcp.json", "monaa-guard.toml"],
   "upstream_route": "stdio -> monaa-guard proxy (fail-closed, W3C traceparent enforced)"
 }`,
-        "2": `// Outbound JSON-RPC 2.0 Wire Request (blocked locally in 6-9 µs p50-p99, 0 outbound bytes)
+        "2": `// Outbound JSON-RPC 2.0 Wire Request (blocked locally in 27 µs wire-shield, 0 outbound bytes)
 {
   "jsonrpc": "2.0",
   "id": 42,
