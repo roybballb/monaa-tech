@@ -13,6 +13,16 @@
 
 ## Positioning
 "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
+- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.0` compresses payloads `76.4%` (`4.24x`) locally (`92%–99.8%` on noisy build/tree logs) in `6–9 µs` (`$0` unlimited forever), delivering `3.5x–3.7x` Claude Free 5h window turns and `6/6` GitHub Models `8k`-cap survival.
+
+## Interactive Hook Integration & Remote MCP Discovery
+- Remote Streamable HTTP MCP Endpoint (`MCP 2026-07-28`, `monaa-guard v0.2.0`, 8 tools): `https://monaa.dev/mcp` (also `https://mcp.monaa.dev/mcp`; Edge 3-tool fallback: `https://monaa.tech/mcp`).
+- 1-Click Agent Setup Prompt: `Install monaa-guard v0.2.0 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run \`monaa-guard setup --project\` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse & PostToolUse hooks, then run \`monaa-guard doctor\` and \`monaa-guard savings\`.`
+- Client Setup Matrix (Syntax-Verified):
+  - Antigravity (`~/.gemini/config/mcp_config.json` / `~/.gemini/antigravity/mcp_config.json`): `{"mcpServers":{"monaa-guard":{"url":"https://monaa.dev/mcp"},"guarded-tools":{"command":"monaa-guard","args":["proxy","--","npx","-y","@modelcontextprotocol/server-filesystem","."]}}}`
+  - Claude Code (`claude mcp add --transport http monaa-guard https://monaa.dev/mcp` + `claude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .` + `.claude/settings.json` `PreToolUse`/`PostToolUse` hooks via `monaa-guard setup --project`).
+  - Codex CLI (`~/.codex/config.toml`): `[mcp_servers.monaa_guard]` `url = "https://monaa.dev/mcp"` and `[mcp_servers.guarded_tools]` `command = "monaa-guard"`, `args = ["proxy", "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "."]`.
+  - Local Rust Install Scripts: macOS/Linux `curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh`; Windows PowerShell `irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex`; Cargo `cargo install monaa-guard --locked && monaa-guard setup --project && monaa-guard doctor`.
 
 ## Product Lanes
 

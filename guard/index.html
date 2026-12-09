@@ -206,6 +206,61 @@
       color: var(--brand-sky); overflow-x: auto; white-space: pre-wrap;
     }
 
+    .hero-callout {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-focus);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .hero-callout-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hero-callout-copy {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .hero-callout-copy strong { color: var(--text-primary); }
+
+    .prompt-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .prompt-copy-row code {
+      flex: 1 1 420px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--brand-sky);
+      word-break: break-word;
+    }
+
+    .prompt-copy-status {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--brand-emerald);
+      min-height: 1.05rem;
+    }
+
     .footer-note {
       border-top: 1px solid var(--border-hairline); padding-top: 1.2rem;
       color: var(--text-tertiary); font-family: var(--font-mono); font-size: 0.76rem;
@@ -237,6 +292,21 @@
     <p class="lead">
       Run the Apache-2.0 local token compactor achieving <strong>76.4% (4.24x)</strong> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> on noisy build/tree logs, <code>6/6</code> GitHub Models <code>8k</code>-cap survival, <code>3.5x&ndash;3.7x</code> Claude Free 5h window turns, <code>6&ndash;9 &micro;s</code> p50&ndash;p99 local compaction latency &middot; <code>27 &micro;s</code> wire-shield &mdash; reproduce in 5s via <code>./bench.sh</code>) <strong>100% unlimited forever</strong>&mdash;or claim your <strong>7-Day Activation-Stamped Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>) Trial</strong> (<code>17.8x</code>, <code>$0.1172 -&gt; $0.0066/1M</code>) + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>. Day 8 steps cleanly back to unlimited local or upgrades at &#8377;9 (then &#8377;999 / 30 days India No-AutoPay) / $3.90 (then $30/mo or $306/yr Save 15% off $360 Global) through Dec 31, 2026.
     </p>
+
+    <div class="hero-callout" role="region" aria-label="Upload 1 doc plus 3 follow-ups relief callout and 1-click setup prompt">
+      <div class="hero-callout-head">
+        <span class="enclave-badge pill-ok">Beat the &ldquo;Upload 1 doc + 3 follow-ups&rdquo; Cap</span>
+        <span class="enclave-badge pill-sky">Live Remote MCP: <code>https://monaa.dev/mcp</code> (8 Tools)</span>
+      </div>
+      <p class="hero-callout-copy">
+        Free AI coding sessions stall right after <strong>Upload 1 doc + 3 follow-ups</strong> when raw <code>Cargo.lock</code>, <code>node_modules</code>, and diffs fill your budget. <code>monaa-guard v0.2.0</code> compacts payloads <strong>4.24x (76.4% savings)</strong> locally in <code>6&ndash;9 &micro;s</code> for <strong>3.5x&ndash;3.7x Claude Free 5h turns</strong> and <strong>6/6 GitHub Models 8k survival</strong> ($0 forever), or connect straight to <code>https://monaa.dev/mcp</code>.
+      </p>
+      <div class="prompt-copy-row">
+        <code id="hero-agent-prompt">Install monaa-guard v0.2.0 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run `monaa-guard setup --project` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse &amp; PostToolUse hooks, then run `monaa-guard doctor` and `monaa-guard savings`.</code>
+        <button type="button" class="btn" id="btn-copy-hero-prompt" style="width:auto;padding:0.5rem 0.95rem;font-size:0.8rem;">1-Click Copy Prompt</button>
+      </div>
+      <div id="hero-prompt-status" class="prompt-copy-status" aria-live="polite"></div>
+    </div>
 
     <div class="byok-banner">
       <strong>100% BYOK &amp; Zero-Retention RAM:</strong>
@@ -345,25 +415,29 @@
     <section class="sim-card" id="pairing" aria-label="Works With Any CLI and IDE Pairing Matrix">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
         <div>
-          <span class="enclave-badge pill-ok" style="margin-bottom:0.35rem;">100% BYOK &middot; 0 LLM Keys Leave Local Host</span>
-          <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;">Works With Any CLI + Antigravity / Cursor / Claude Code</h2>
+          <span class="enclave-badge pill-ok" style="margin-bottom:0.35rem;">100% BYOK &middot; REMOTE MCP (MONAA.DEV/MCP) + LOCAL RUST HOOKS</span>
+          <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;">Interactive Hook Integration: Antigravity / Claude Code / Codex CLI / Local Rust</h2>
         </div>
-        <button type="button" class="btn" id="btn-copy-pair" style="width:auto;padding:0.48rem 0.95rem;font-size:0.82rem;">Copy Snippet</button>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="sim-tab" id="btn-copy-pair-prompt" style="margin:0;">Copy Agent Prompt</button>
+          <button type="button" class="btn" id="btn-copy-pair" style="width:auto;padding:0.48rem 0.95rem;font-size:0.82rem;">Copy Snippet</button>
+        </div>
       </div>
       <div class="sim-tabs">
         <button type="button" class="sim-tab active" data-pair-tab="antigravity">1. Antigravity</button>
-        <button type="button" class="sim-tab" data-pair-tab="claude">2. Claude Code CLI</button>
-        <button type="button" class="sim-tab" data-pair-tab="cursor">3. Cursor / VS Code</button>
-        <button type="button" class="sim-tab" data-pair-tab="gemini">4. Gemini / Hermes CLI</button>
-        <button type="button" class="sim-tab" data-pair-tab="windows">5. Windows (PowerShell)</button>
-        <button type="button" class="sim-tab" data-pair-tab="unix">6. macOS / Linux (sh)</button>
+        <button type="button" class="sim-tab" data-pair-tab="claude">2. Claude Code</button>
+        <button type="button" class="sim-tab" data-pair-tab="codex">3. Codex CLI</button>
+        <button type="button" class="sim-tab" data-pair-tab="unix">4. Rust Install (macOS / Linux)</button>
+        <button type="button" class="sim-tab" data-pair-tab="windows">5. Rust Install (Windows)</button>
+        <button type="button" class="sim-tab" data-pair-tab="cargo">6. Cargo (crates.io)</button>
+        <button type="button" class="sim-tab" data-pair-tab="cursor">7. Cursor / Gemini / Hermes</button>
       </div>
-      <div id="pair-target-path" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);margin-bottom:0.5rem;">Config: ~/.gemini/antigravity/mcp_config.json or .mcp.json</div>
+      <div id="pair-target-path" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);margin-bottom:0.5rem;">Config: ~/.gemini/config/mcp_config.json or ~/.gemini/antigravity/mcp_config.json</div>
       <pre class="sim-pre" id="pair-output"></pre>
       <div id="pair-copy-status" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--brand-emerald);margin-top:0.5rem;min-height:1.1rem;"></div>
       <ul style="margin-top:0.65rem;">
-        <li><strong style="color:var(--text-primary);">1-Line Install (macOS/Linux &amp; Windows Native):</strong> <code>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code> &middot; Windows PowerShell (no WSL): <code>irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</code></li>
-        <li><strong style="color:var(--text-primary);">Simultaneous Dual-Agent Sync:</strong> Run Antigravity IDE alongside any terminal CLI (<code>Claude Code</code> / <code>Gemini CLI</code> / <code>Hermes</code>) against the exact same <code>SPEC.md</code> + <code>monaa-guard proxy</code>.</li>
+        <li><strong style="color:var(--text-primary);">Local Rust Install Scripts (SHA-256 Verified):</strong> macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code> &middot; Windows PowerShell (no WSL): <code>irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</code> &middot; Cargo: <code>cargo install monaa-guard --locked</code>.</li>
+        <li><strong style="color:var(--text-primary);">Zero-Install Remote MCP + Auto-Hook Wire:</strong> Point clients directly to <code>https://monaa.dev/mcp</code> (Streamable HTTP, <code>v0.2.0</code>, 8 tools) or run <code>monaa-guard setup --project</code> to wrap Antigravity, Claude Code (<code>PreToolUse</code>/<code>PostToolUse</code> hooks), and Codex CLI (<code>~/.codex/config.toml</code>) cleanly with <code>--undo</code> rollback.</li>
         <li><strong style="color:var(--text-primary);">Shared 27 &micro;s Wire-Shield &amp; 6&ndash;9 &micro;s Compaction (p50&ndash;p99):</strong> Identical <code>-32020</code>/<code>-32022</code> firewall checks, <code>W3C traceparent</code> headers, and <code>17.8x</code> Cloud KV-Prefix Alignment (<code>ProByok</code>).</li>
       </ul>
     </section>
@@ -641,30 +715,82 @@
         renderSim();
       }
 
+      function copyTextSafe(text, statusEl, message) {
+        function ok() {
+          if (statusEl) statusEl.textContent = message;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); ok(); } catch (_e) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); ok(); } catch (_e) {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      const heroPromptEl = document.getElementById('hero-agent-prompt');
+      const heroPromptBtn = document.getElementById('btn-copy-hero-prompt');
+      const heroPromptStatus = document.getElementById('hero-prompt-status');
+      if (heroPromptEl && heroPromptBtn) {
+        heroPromptBtn.addEventListener('click', function () {
+          copyTextSafe(heroPromptEl.textContent.trim(), heroPromptStatus, 'Copied 1-click setup prompt to clipboard (100% BYOK)!');
+        });
+      }
+
       const PAIR_FIXTURES = {
         antigravity: {
-          path: 'Config: ~/.gemini/antigravity/mcp_config.json or .mcp.json',
-          code: '{"mcpServers":{"guarded-tools":{"command":"monaa-guard","args":["proxy","--upstream","npx -y @modelcontextprotocol/server-filesystem ."]}}}'
+          path: 'Config: ~/.gemini/config/mcp_config.json or ~/.gemini/antigravity/mcp_config.json',
+          code: JSON.stringify({
+            mcpServers: {
+              'monaa-guard': {
+                url: 'https://monaa.dev/mcp'
+              },
+              'guarded-tools': {
+                command: 'monaa-guard',
+                args: ['proxy', '--', 'npx', '-y', '@modelcontextprotocol/server-filesystem', '.']
+              }
+            }
+          }, null, 2)
         },
         claude: {
-          path: 'Terminal command (Claude Code CLI)',
-          code: 'claude mcp add guarded-tools -- monaa-guard proxy --upstream "npx -y @modelcontextprotocol/server-filesystem ."'
+          path: 'Terminal CLI (~/.claude.json / .mcp.json + .claude/settings.json PreToolUse & PostToolUse hooks)',
+          code: 'claude mcp add --transport http monaa-guard https://monaa.dev/mcp\nclaude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .\nmonaa-guard setup --project && monaa-guard init "My App Idea" --output-mode terse'
         },
-        cursor: {
-          path: 'Config: .cursor/mcp.json or .vscode/mcp.json',
-          code: '{"mcpServers":{"guarded-tools":{"command":"monaa-guard","args":["proxy","--upstream","<your-mcp-server-cmd>"]}}}'
+        codex: {
+          path: 'Config: ~/.codex/config.toml (TOML — auto-wrapped by monaa-guard setup)',
+          code: '[mcp_servers.monaa_guard]\nurl = "https://monaa.dev/mcp"\n\n[mcp_servers.guarded_tools]\ncommand = "monaa-guard"\nargs = ["proxy", "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "."]'
         },
-        gemini: {
-          path: 'Terminal command (Gemini CLI / Hermes CLI / Any Terminal Agent)',
-          code: 'monaa-guard init "My App Idea" && monaa-guard proxy --upstream "<your-mcp-server-cmd>"'
+        unix: {
+          path: 'macOS / Linux Shell (SHA-256 verified Pure-Rust binary + auto-wire)',
+          code: 'curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh && monaa-guard setup --project && monaa-guard doctor'
         },
         windows: {
           path: 'Windows PowerShell (Native x86_64 .exe — No WSL required)',
-          code: 'irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex'
+          code: 'irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex; monaa-guard setup --project; monaa-guard doctor'
         },
-        unix: {
-          path: 'macOS / Linux Shell (Apple Silicon, Intel, & Linux musl)',
-          code: 'curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh'
+        cargo: {
+          path: 'Rust Toolchain (crates.io v0.2.0 · #![forbid(unsafe_code)])',
+          code: 'cargo install monaa-guard --locked && monaa-guard setup --project && monaa-guard doctor && monaa-guard savings'
+        },
+        cursor: {
+          path: 'Config: ~/.cursor/mcp.json · ~/.gemini/settings.json · ~/.hermes/config.yaml',
+          code: 'monaa-guard setup --dry-run && monaa-guard setup && monaa-guard init "My App Idea" --output-mode terse'
         }
       };
 
@@ -672,6 +798,7 @@
       const pairPath = document.getElementById('pair-target-path');
       const pairStatus = document.getElementById('pair-copy-status');
       const btnCopyPair = document.getElementById('btn-copy-pair');
+      const btnCopyPairPrompt = document.getElementById('btn-copy-pair-prompt');
       if (pairOut && btnCopyPair) {
         let currentPair = 'antigravity';
         function renderPair() {
@@ -689,10 +816,13 @@
           });
         });
         btnCopyPair.addEventListener('click', function () {
-          navigator.clipboard.writeText(pairOut.textContent).then(function () {
-            pairStatus.textContent = 'Copied snippet to clipboard (100% BYOK)!';
-          });
+          copyTextSafe(pairOut.textContent, pairStatus, 'Copied snippet to clipboard (100% BYOK)!');
         });
+        if (btnCopyPairPrompt && heroPromptEl) {
+          btnCopyPairPrompt.addEventListener('click', function () {
+            copyTextSafe(heroPromptEl.textContent.trim(), pairStatus, 'Copied 1-click setup prompt to clipboard (100% BYOK)!');
+          });
+        }
         renderPair();
       }
     })();
