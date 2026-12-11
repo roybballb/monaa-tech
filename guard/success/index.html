@@ -144,7 +144,7 @@
       </div>
       <ul style="margin-top:1rem;padding-left:1.1rem;font-size:0.82rem;color:var(--text-secondary);display:grid;gap:0.4rem;">
         <li><strong style="color:var(--text-primary);">Simultaneous Dual-Agent Sync:</strong> Run Antigravity IDE + terminal CLI (<code>Claude Code</code> / <code>Gemini CLI</code> / <code>Hermes</code>) against the same <code>SPEC.md</code> and <code>monaa-guard proxy</code>.</li>
-        <li><strong style="color:var(--text-primary);">Shared 27 &micro;s Local Wire-Shield &amp; 6&ndash;9 &micro;s Compaction:</strong> Both agents inherit identical <code>-32020</code>/<code>-32022</code> checks, <code>W3C traceparent</code> telemetry, and <code>ProByok</code> <code>17.8x</code> Cloud KV-Prefix Alignment.</li>
+        <li><strong style="color:var(--text-primary);">Shared p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s Wire Checks &amp; 78.3% / 4.60x Compaction:</strong> Both agents inherit identical <code>-32020</code>/<code>-32022</code> checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn), <code>W3C traceparent</code> telemetry, and <code>ProByok</code> Cloud KV-Prefix Alignment (<code>monaa-guard v0.2.1</code>).</li>
       </ul>
     </div>
 
@@ -226,7 +226,7 @@
           // Keep URL-derived display labels if claims JSON contains non-ASCII or malformed padding.
         }
         if (tierParam === 'trial_locked') {
-          pollState.textContent = `✅ ₹9 / $3.90 Launch Rate Reserved! Gateways open shortly — enjoy 100% Full Cloud Pro (${tierLabel}) for $0 right now.`;
+          pollState.textContent = `✅ Pro Rate Locked (₹999/mo | $25/mo) — enjoy 100% Full Cloud Pro (${tierLabel}) for $0 during your 7-day trial.`;
           certBox.textContent = directCert;
           cmdBox.textContent = `monaa-guard activate ${directCert}`;
           copyBtn.textContent = 'Copy Trial & Rate-Lock Activation Command';

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>monaa-guard — Geo-Routed Checkout &amp; BYOK Ed25519 Licensing | MONAA</title>
-  <meta name="description" content="Unlock unlimited Pure-Rust MCP 2026-07-28 protection, 17.8x KV-prefix canonicalization, and offline Ed25519 MONAA_LICENSE_CERT tokens. 100% BYOK — zero LLM keys leave your machine.">
+  <meta name="description" content="Unlock unlimited Pure-Rust MCP 2026-07-28 protection (78.3% / 4.60x o200k_base compaction, p50 = 8-12 us wire checks), M-PrefixLock KV-prefix alignment, and offline Ed25519 MONAA_LICENSE_CERT tokens. 100% BYOK — zero LLM keys leave your machine.">
   <link rel="canonical" href="https://monaa.tech/guard/">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <link rel="apple-touch-icon" href="/assets/logo.jpg">
@@ -278,7 +278,7 @@
         <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo">
         <span class="brand-title">MONAA / GUARD</span>
       </a>
-      <span class="enclave-badge"><span class="status-dot"></span>monaa-guard v0.2.0 &middot; 27 &micro;s Wire-Shield &middot; 6&ndash;9 &micro;s Compaction</span>
+      <span class="enclave-badge"><span class="status-dot"></span>monaa-guard v0.2.1 &middot; p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s Wire Checks &middot; 78.3% / 4.60x Compaction</span>
     </div>
     <div class="nav-right">
       <span class="enclave-badge pill-ok">Zero-Retention Volatile RAM</span>
@@ -288,21 +288,21 @@
   </header>
 
   <main class="container">
-    <h1>Slash Your AI Coding Bill up to 17.8x While Blocking <code>.env</code> Leaks in 27 &micro;s &mdash; <code>monaa-guard v0.2.0</code></h1>
+    <h1>Cut Bloat 78.3% (4.60x) &amp; Block <code>.env</code> Leaks in 8&ndash;12 &micro;s &mdash; <code>monaa-guard v0.2.1</code></h1>
     <p class="lead">
-      Run the Apache-2.0 local token compactor achieving <strong>76.4% (4.24x)</strong> clean code/diff/lock reduction (<code>92%&ndash;99.8%</code> on noisy build/tree logs, <code>6/6</code> GitHub Models <code>8k</code>-cap survival, <code>3.5x&ndash;3.7x</code> Claude Free 5h window turns, <code>6&ndash;9 &micro;s</code> p50&ndash;p99 local compaction latency &middot; <code>27 &micro;s</code> wire-shield &mdash; reproduce in 5s via <code>./bench.sh</code>) <strong>100% unlimited forever</strong>&mdash;or claim your <strong>7-Day Activation-Stamped Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>) Trial</strong> (<code>17.8x</code>, <code>$0.1172 -&gt; $0.0066/1M</code>) + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>. Day 8 steps cleanly back to unlimited local or upgrades at &#8377;9 (then &#8377;999 / 30 days India No-AutoPay) / $3.90 (then $30/mo or $306/yr Save 15% off $360 Global) through Dec 31, 2026.
+      Run the Apache-2.0 local token compactor delivering <strong>78.3% / 4.60x</strong> clean <code>o200k_base</code> token reduction (<code>60.0%</code> net w/ schema), <strong>81.90% / 5.52x</strong> clean byte compaction, <strong>99.01%&ndash;99.3%</strong> noisy build/tree log reduction, <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> in-process wire checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn), <strong>6/6 &le; 8,000-token cap survival</strong>, and <code>0.0%</code> benign false positives (<code>118/118</code> tests &mdash; reproduce via <code>./bench.sh</code>) <strong>100% unlimited forever</strong>&mdash;or claim your <strong>7-Day Activation-Stamped Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>) Trial</strong> + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>. Day 8 steps cleanly back to unlimited local or upgrades at <strong>&#8377;999/mo | &#8377;10,190/yr</strong> (Razorpay India, strictly no AutoPay) or <strong>$25/mo | $255/yr</strong> (Lemon Squeezy Global).
     </p>
 
     <div class="hero-callout" role="region" aria-label="Upload 1 doc plus 3 follow-ups relief callout and 1-click setup prompt">
       <div class="hero-callout-head">
         <span class="enclave-badge pill-ok">Beat the &ldquo;Upload 1 doc + 3 follow-ups&rdquo; Cap</span>
-        <span class="enclave-badge pill-sky">Live Remote MCP: <code>https://monaa.dev/mcp</code> (8 Tools)</span>
+        <span class="enclave-badge pill-sky">Live Remote MCP: <code>https://monaa.dev/mcp</code> (8 Tools) &middot; Edge <code>v0.2.1</code>: <code>https://monaa.tech/mcp</code></span>
       </div>
       <p class="hero-callout-copy">
-        Free AI coding sessions stall right after <strong>Upload 1 doc + 3 follow-ups</strong> when raw <code>Cargo.lock</code>, <code>node_modules</code>, and diffs fill your budget. <code>monaa-guard v0.2.0</code> compacts payloads <strong>4.24x (76.4% savings)</strong> locally in <code>6&ndash;9 &micro;s</code> for <strong>3.5x&ndash;3.7x Claude Free 5h turns</strong> and <strong>6/6 GitHub Models 8k survival</strong> ($0 forever), or connect straight to <code>https://monaa.dev/mcp</code>.
+        Free AI coding sessions stall right after <strong>Upload 1 doc + 3 follow-ups</strong> when raw <code>Cargo.lock</code>, <code>node_modules</code>, and diffs fill your budget. <code>monaa-guard v0.2.1</code> cuts bloat <strong>78.3% / 4.60x</strong> clean <code>o200k_base</code> tokens (<code>60.0%</code> net w/ schema; <strong>81.90% / 5.52x</strong> clean bytes; <strong>99.01%&ndash;99.3%</strong> noisy logs) with <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> wire checks for <strong>6/6 &le; 8,000-token cap survival</strong> and <code>0.0%</code> benign false positives ($0 forever), or connect straight to <code>https://monaa.dev/mcp</code>.
       </p>
       <div class="prompt-copy-row">
-        <code id="hero-agent-prompt">Install monaa-guard v0.2.0 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run `monaa-guard setup --project` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse &amp; PostToolUse hooks, then run `monaa-guard doctor` and `monaa-guard savings`.</code>
+        <code id="hero-agent-prompt">Install monaa-guard v0.2.1 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run `monaa-guard setup --project` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse &amp; PostToolUse hooks, then run `monaa-guard doctor` and `monaa-guard savings`.</code>
         <button type="button" class="btn" id="btn-copy-hero-prompt" style="width:auto;padding:0.5rem 0.95rem;font-size:0.8rem;">1-Click Copy Prompt</button>
       </div>
       <div id="hero-prompt-status" class="prompt-copy-status" aria-live="polite"></div>
@@ -316,7 +316,7 @@
 
     <div class="byok-banner promo-banner" id="promo-banner">
       <strong id="promo-badge" style="color:var(--brand-sky);">&#9989; 7-Day Cloud Trial (<code>Trial7dPro</code>) LIVE NOW ($0 &middot; No Card Required) + Day-1 MONAA Native AI Model Priority</strong>
-      <span id="promo-copy">Paid gateways opening soon pending final KYC &mdash; claim your full 7-day (<code>604,800,000</code> ms from 1st hit) cloud <code>17.8x</code> trial now (<code>0</code> lockouts; Day-6/Day-7 CLI savings cards; auto steps back to 100% unlimited free local compactor on Day 8).</span>
+      <span id="promo-copy">Free Apache-2.0 local compactor remains 100% unlimited forever &mdash; claim your full 7-day (<code>604,800,000</code> ms from 1st hit) Cloud <code>M-PrefixLock</code> trial now (<code>0</code> lockouts; Day-6/Day-7 CLI savings cards; auto steps back cleanly on Day 8; or upgrade at &#8377;999/mo | &#8377;10,190/yr India or $25/mo | $255/yr Global).</span>
     </div>
 
     <div class="card featured">
@@ -334,8 +334,8 @@
         <label for="plan-select">Tier Selector (7-Day Cloud Trial or Pro BYOK Regional Checkout)</label>
         <select id="plan-select">
           <option id="opt-free" value="free_launch">Option 1: 7-Day Cloud Trial ($0 / &#8377;0 &mdash; Email Required &middot; Starts on 1st Cloud Hit + Day-1 MONAA Native Model Priority)</option>
-          <option id="opt-monthly" value="monthly">Option 2/3: Pro Month-1 Promo ($3.90 / &#8377;9 Intro -&gt; $30/mo Global | &#8377;999 / 30 days India No-AutoPay)</option>
-          <option value="annual">Global Annual $306.00/yr (Save 15% off $360, +366d &mdash; Year-Round)</option>
+          <option id="opt-monthly" value="monthly">Option 2: Pro Monthly ($25/mo Lemon Squeezy Global | &#8377;999/mo Razorpay India No-AutoPay)</option>
+          <option value="annual">Option 3: Pro Annual ($255/yr Lemon Squeezy Global | &#8377;10,190/yr Razorpay India No-AutoPay)</option>
         </select>
         <button class="btn" id="btn-checkout" type="button">Claim 7-Day Cloud Trial or Upgrade to Pro BYOK</button>
         <p style="margin-top:0.75rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">
@@ -350,22 +350,22 @@
         <div>
           <span class="enclave-badge pill-ok">Unlimited Local + 7-Day Cloud Trial ($0)</span>
           <div class="price" id="free-price">$0 / &#8377;0 <span style="font-size:0.9rem;color:var(--text-secondary);font-weight:400;">7d cloud from 1st hit</span></div>
-          <div class="subprice" id="free-subprice">Local compactor (76.4% / 4.24x, 6&ndash;9 &micro;s) + 27 &micro;s wire-shield remain 100% unlimited forever</div>
+          <div class="subprice" id="free-subprice">Local compactor (78.3% / 4.60x tokens; 81.90% / 5.52x bytes; p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s wire checks) remains 100% unlimited forever</div>
           <ul>
-            <li>&bull; 7 full days (<code>604,800,000</code> ms) of closed-cloud <code>17.8x</code> <code>M-PrefixLock</code> + <code>-32021</code> + <code>M-ReceiptWORM</code> starting on 1st cloud hit</li>
+            <li>&bull; 7 full days (<code>604,800,000</code> ms) of closed-cloud <code>M-PrefixLock</code> KV alignment + <code>-32021</code> + <code>M-ReceiptWORM</code> starting on 1st cloud hit</li>
             <li>&bull; <strong>Day-1 Priority</strong> on Coming Soon MONAA Native AI Model + <code>Trial7dPro</code> <code>Ed25519</code> cert</li>
-            <li>&bull; Day-6 (~48h) &amp; Day-7 (~24h) in-CLI savings reminders; Day 8 steps cleanly back to unlimited free local compactor (<code>monaa-guard savings</code>)</li>
+            <li>&bull; Day-6 (~48h) &amp; Day-7 (~24h) in-CLI savings reminders; Day 8 steps cleanly back to unlimited free Apache-2.0 local compactor (<code>monaa-guard savings</code>)</li>
           </ul>
         </div>
       </div>
       <div class="card">
         <div>
-          <span class="enclave-badge pill-sky">India (IN &mdash; Manual Top-Up)</span>
-          <div class="price" id="in-price">&#8377;9 <span style="font-size:0.95rem;color:var(--text-secondary);font-weight:400;">Intro until Dec 31, 2026</span></div>
-          <div class="subprice" id="in-subprice">Then &#8377;999 / 30 days manually &mdash; Strictly NO AutoPay</div>
+          <span class="enclave-badge pill-sky">India (IN &mdash; Razorpay Manual Top-Up)</span>
+          <div class="price" id="in-price">&#8377;999<span style="font-size:0.95rem;color:var(--text-secondary);font-weight:400;">/mo</span></div>
+          <div class="subprice" id="in-subprice">Or &#8377;10,190/yr manually via Razorpay &mdash; Strictly NO AutoPay</div>
           <ul>
             <li>&bull; 1-time Razorpay order (SHA-256 GitHub + VPA/card lock)</li>
-            <li>&bull; Cloud 17.8x KV-canonicalization &amp; WORM receipts</li>
+            <li>&bull; Cloud <code>M-PrefixLock</code> KV-canonicalization &amp; WORM receipts</li>
             <li>&bull; Day-25 (&lt;= 5d) manual renewal header alert</li>
           </ul>
         </div>
@@ -373,8 +373,8 @@
       <div class="card">
         <div>
           <span class="enclave-badge pill-sky">Global (USD &mdash; Lemon Squeezy MoR)</span>
-          <div class="price" id="global-price">$3.90 <span style="font-size:0.95rem;color:var(--text-secondary);font-weight:400;">Month 1 (LAUNCH390)</span></div>
-          <div class="subprice" id="global-subprice">Then $30/mo or $306/yr (Save 15% off $360)</div>
+          <div class="price" id="global-price">$25<span style="font-size:0.95rem;color:var(--text-secondary);font-weight:400;">/mo</span></div>
+          <div class="subprice" id="global-subprice">Or $255/yr via Lemon Squeezy MoR (Save 15%)</div>
           <ul>
             <li>&bull; Full VAT/GST Merchant-of-Record invoicing</li>
             <li>&bull; Unlimited calls, -32021 pinning &amp; cloud WORM receipts</li>
@@ -397,12 +397,12 @@
     <section class="sim-card" aria-label="Interactive MCP 2026-07-28 Firewall Simulator">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
         <strong style="font-family:var(--font-serif);font-size:1.2rem;font-weight:500;">Interactive MCP <code>2026-07-28</code> Wire Simulator</strong>
-        <span class="enclave-badge pill-ok">27 &micro;s Wire-Shield &middot; 6&ndash;9 &micro;s Compaction &middot; Static Public Fixtures Only</span>
+        <span class="enclave-badge pill-ok">p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s Wire Checks &middot; 2.21&ndash;2.78 ms Hook &middot; Static Fixtures Only</span>
       </div>
       <div class="sim-tabs">
         <button type="button" class="sim-tab active" data-sim-tab="1">1. Idea -&gt; Working Spec (0 Quota Burned)</button>
         <button type="button" class="sim-tab" data-sim-tab="2">2. Catch .env Leak &amp; rm -rf Before Damage (-32022)</button>
-        <button type="button" class="sim-tab" data-sim-tab="3">3. Cloud KV-Prefix Alignment: Keep 94% BYOK Budget (17.8x KV)</button>
+        <button type="button" class="sim-tab" data-sim-tab="3">3. Cloud KV-Prefix Alignment: M-PrefixLock BYOK KV Mode</button>
       </div>
       <div class="sim-subpills" id="sim-subpills">
         <button type="button" class="sim-tab active" data-sim-tier="10m">10M Tokens</button>
@@ -437,8 +437,8 @@
       <div id="pair-copy-status" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--brand-emerald);margin-top:0.5rem;min-height:1.1rem;"></div>
       <ul style="margin-top:0.65rem;">
         <li><strong style="color:var(--text-primary);">Local Rust Install Scripts (SHA-256 Verified):</strong> macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code> &middot; Windows PowerShell (no WSL): <code>irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</code> &middot; Cargo: <code>cargo install monaa-guard --locked</code>.</li>
-        <li><strong style="color:var(--text-primary);">Zero-Install Remote MCP + Auto-Hook Wire:</strong> Point clients directly to <code>https://monaa.dev/mcp</code> (Streamable HTTP, <code>v0.2.0</code>, 8 tools) or run <code>monaa-guard setup --project</code> to wrap Antigravity, Claude Code (<code>PreToolUse</code>/<code>PostToolUse</code> hooks), and Codex CLI (<code>~/.codex/config.toml</code>) cleanly with <code>--undo</code> rollback.</li>
-        <li><strong style="color:var(--text-primary);">Shared 27 &micro;s Wire-Shield &amp; 6&ndash;9 &micro;s Compaction (p50&ndash;p99):</strong> Identical <code>-32020</code>/<code>-32022</code> firewall checks, <code>W3C traceparent</code> headers, and <code>17.8x</code> Cloud KV-Prefix Alignment (<code>ProByok</code>).</li>
+        <li><strong style="color:var(--text-primary);">Zero-Install Remote MCP + Auto-Hook Wire:</strong> Point clients directly to <code>https://monaa.dev/mcp</code> (Streamable HTTP, 8 tools; <code>https://monaa.tech/mcp</code> <code>v0.2.1</code> 4-tool edge) or run <code>monaa-guard setup --project</code> to wrap Antigravity, Claude Code (<code>PreToolUse</code>/<code>PostToolUse</code> hooks), and Codex CLI (<code>~/.codex/config.toml</code>) cleanly with <code>--undo</code> rollback.</li>
+        <li><strong style="color:var(--text-primary);">Shared p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s Wire Checks (0.0% Benign FP):</strong> Identical <code>-32020</code>/<code>-32022</code> firewall checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn), <code>W3C traceparent</code> headers, and optional Cloud KV-Prefix Alignment (<code>ProByok</code>).</li>
       </ul>
     </section>
 
@@ -449,10 +449,10 @@
           <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:500;margin-bottom:0.65rem;">Proprietary MONAA Capabilities</h2>
           <ul>
             <li>&bull; <strong style="color:var(--text-primary);">MONAA Spec-Lock:</strong> Deterministic prototype scaffolder (<code>0</code> quota)</li>
-            <li>&bull; <strong style="color:var(--text-primary);">MONAA Token-Compactor:</strong> Unlimited local <code>stdio</code> <code>76.4% (4.24x)</code> clean code/diff/lock reduction (<code>6&ndash;9 &micro;s</code> p50&ndash;p99 compaction, <code>92%&ndash;99.8%</code> noisy logs via <code>./bench.sh</code>) + <code>monaa-guard savings</code></li>
+            <li>&bull; <strong style="color:var(--text-primary);">MONAA Token-Compactor:</strong> Unlimited local <code>stdio</code> <code>78.3% / 4.60x</code> clean <code>o200k_base</code> token reduction (<code>60.0%</code> net w/ schema), <code>81.90% / 5.52x</code> clean byte compaction, <code>99.01%&ndash;99.3%</code> noisy logs, <code>6/6</code> <code>&le; 8,000</code>-token cap survival, <code>118/118</code> tests (<code>./bench.sh</code>) + <code>monaa-guard savings</code></li>
             <li>&bull; <strong style="color:var(--text-primary);">MONAA Drift-Zero:</strong> Self-watching anti-hallucination gate</li>
-            <li>&bull; <strong style="color:var(--text-primary);">MONAA Wire-Shield:</strong> <code>27 &micro;s</code> local MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall (blocks <code>.env</code> reads, <code>rm -rf</code>, symlink escapes)</li>
-            <li>&bull; <strong style="color:var(--text-primary);">M-PrefixLock:</strong> <code>ProByok</code> Cloud KV-Prefix Alignment (<code>17.8x</code> KV-cache canonicalizer)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">MONAA Wire-Shield:</strong> <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> in-process wire checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn) for MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall (blocks <code>.env</code> reads, <code>rm -rf</code>, symlink escapes; <code>0.0%</code> benign FP)</li>
+            <li>&bull; <strong style="color:var(--text-primary);">M-PrefixLock:</strong> <code>ProByok</code> Cloud KV-Prefix Alignment canonicalizer</li>
             <li>&bull; <strong style="color:var(--text-primary);">M-ReceiptWORM:</strong> <code>ProByok</code> signed tamper-evident execution proofs</li>
             <li>&bull; <strong style="color:var(--text-primary);">M-SafeRust:</strong> <code>#![forbid(unsafe_code)]</code> deterministic engineering profile</li>
           </ul>
@@ -506,26 +506,12 @@
 
   <script>
     (function () {
-      const PROMO_EXPIRES_AT_MS = 1798761599000; // 2026-12-31T23:59:59Z
       const githubInput = document.getElementById('github-id');
       const emailInput = document.getElementById('user-email');
       const planSelect = document.getElementById('plan-select');
       const btn = document.getElementById('btn-checkout');
       const statusBox = document.getElementById('checkout-status');
       const regionPill = document.getElementById('region-pill');
-
-      if (Date.now() > PROMO_EXPIRES_AT_MS) {
-        document.getElementById('promo-badge').textContent = 'Unlimited Local Forever + 7-Day Cloud M-PrefixLock Trial + Standard Pro Tiers';
-        document.getElementById('promo-copy').textContent = 'Local compactor remains 100% unlimited (76.4% / 4.24x via ./bench.sh); India manual top-up: ₹999 / 30 days (No AutoPay) · Global MoR: $30/mo or $306/yr (Save 15% off $360).';
-        document.getElementById('opt-free').textContent = 'Option 1: 7-Day Cloud Trial ($0 / ₹0 — Email Required · Starts on 1st Cloud Hit + Day-1 MONAA Native Model Priority)';
-        document.getElementById('opt-monthly').textContent = 'Option 2/3: Standard Monthly ($30.00/mo Global | ₹999 / 30 days India No-AutoPay)';
-        document.getElementById('free-price').textContent = '$0 / ₹0 · 7d Trial';
-        document.getElementById('free-subprice').textContent = 'Unlimited free local compactor + 7-day cloud trial from 1st hit';
-        document.getElementById('in-price').textContent = '₹999 / 30 days';
-        document.getElementById('in-subprice').textContent = 'Manual 30-day renewal — Strictly NO AutoPay';
-        document.getElementById('global-price').textContent = '$30 / mo';
-        document.getElementById('global-subprice').textContent = 'Or $306/yr (Save 15% off $360)';
-      }
 
       const params = new URLSearchParams(window.location.search);
       const oauthGh = params.get('github_id') || '';
@@ -589,7 +575,7 @@
 
           if (data.redirect_url && (data.plan === 'free_launch' || data.kyc_waitlist_locked)) {
             regionPill.textContent = data.kyc_waitlist_locked
-              ? `Rate Locked (${data.locked_promo_plan || '₹9 / $3.90'}) + 7-Day Cloud Trial · 100% BYOK`
+              ? `Rate Locked (${data.locked_promo_plan || '₹999/mo | $25/mo'}) + 7-Day Cloud Trial · 100% BYOK`
               : `7-Day Cloud Trial (${data.tier || 'Trial7dPro'} · Starts on 1st Hit · Day-1 Model Priority) · 100% BYOK`;
             window.location.assign(data.redirect_url);
             return;
@@ -634,7 +620,7 @@
   "generated_files": ["SPEC.md", "TASKS.md", "SKILL.md", ".mcp.json", "monaa-guard.toml"],
   "upstream_route": "stdio -> monaa-guard proxy (fail-closed, W3C traceparent enforced)"
 }`,
-        "2": `// Outbound JSON-RPC 2.0 Wire Request (blocked locally in 27 µs wire-shield, 0 outbound bytes)
+        "2": `// Outbound JSON-RPC 2.0 Wire Request (blocked in-process at p50 = 8–12 µs / p99 = 23–37 µs, 0 outbound bytes)
 {
   "jsonrpc": "2.0",
   "id": 42,
@@ -662,7 +648,7 @@
   "kv_cached_rate_per_1m_usd": 0.0066,
   "uncached_total_usd": "$1.17",
   "monaa_guard_kv_cached_usd": "$0.07",
-  "prefix_reduction": "17.8x",
+  "kv_mode": "M-PrefixLock BYOK KV-Prefix Alignment",
   "outbound_llm_keys_transmitted": 0
 }`,
         "50m": `// Static BYOK KV-Prefix Cost Fixture (50M Tokens — 100% Local LLM Key Custody)
@@ -672,7 +658,7 @@
   "kv_cached_rate_per_1m_usd": 0.0066,
   "uncached_total_usd": "$5.86",
   "monaa_guard_kv_cached_usd": "$0.33",
-  "prefix_reduction": "17.8x",
+  "kv_mode": "M-PrefixLock BYOK KV-Prefix Alignment",
   "outbound_llm_keys_transmitted": 0
 }`,
         "190m": `// Cloud KV-Prefix Alignment — Audited Billing Export Baseline (190.37M+ Cumulative Tokens)
@@ -682,7 +668,7 @@
   "kv_cached_rate_per_1m_usd": 0.0066,
   "uncached_baseline_usd": "$22.31",
   "monaa_guard_kv_cached_usd": "$1.25",
-  "prefix_reduction": "17.8x",
+  "kv_mode": "M-PrefixLock BYOK KV-Prefix Alignment",
   "outbound_llm_keys_transmitted": 0
 }`
       };
@@ -785,7 +771,7 @@
           code: 'irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex; monaa-guard setup --project; monaa-guard doctor'
         },
         cargo: {
-          path: 'Rust Toolchain (crates.io v0.2.0 · #![forbid(unsafe_code)])',
+          path: 'Rust Toolchain (crates.io v0.2.1 · #![forbid(unsafe_code)])',
           code: 'cargo install monaa-guard --locked && monaa-guard setup --project && monaa-guard doctor && monaa-guard savings'
         },
         cursor: {
