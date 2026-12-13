@@ -39,6 +39,7 @@
   - Local CLI (`monaa-guard v0.2.3`): Free Apache-2.0 local compactor & wire firewall forever (`$0`) + 7-day Pro cloud trial (`starts on 1st cloud hit`).
   - India (`IN`, Strictly NO AutoPay via Razorpay): `₹999/mo` | `₹10,190/yr` manual top-up.
   - Global (`USD` Lemon Squeezy MoR): `$25/mo` | `$255/yr`.
+  - Cloud Pro Priority Security & Releases: Day-0 priority MCP security & threat-rule pushes; first-wave release & new MCP tool access.
 
 ### Compatible Third-Party Ecosystem Tools (Respective MIT / Apache-2.0 / Upstream Licenses)
 - Left as-is with strict upstream attribution (never rebranded as `MONAA` / `M-`): `Everything Claude Code (ECC)`, `Model Context Protocol Filesystem/Git`, `Remotion`, `Playwright`, and `Twenty CRM MCP` (isolated via stdio/HTTP).

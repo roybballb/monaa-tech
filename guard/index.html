@@ -382,6 +382,8 @@
     }
     .tier-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .tier-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .tier-bullets { list-style: none; margin-top: 8px; display: grid; gap: 3px; font-size: 0.82rem; color: #4E4C47; line-height: 1.45; }
+    .tier-bullets li::before { content: "• "; color: var(--cardinal-red); font-weight: 700; }
 
     .checkout-card {
       background: var(--surface);
@@ -579,32 +581,40 @@
 
     <div class="checkout-layout">
       <div class="tier-stack" role="group" aria-label="Select monaa-guard tier">
-        <button type="button" class="tier-card" data-tier="free_launch" aria-pressed="true">
+        <div role="button" tabindex="0" class="tier-card" data-tier="free_launch" aria-pressed="true">
           <div class="tier-top">
             <span class="tier-tag sky">Option 1 · Starts on 1st Cloud Hit</span>
             <span class="tier-price">$0 / ₹0 <small>for 7 days</small></span>
           </div>
           <h3>7-Day Cloud Trial (Trial7dPro)</h3>
           <p>Immediate Ed25519 <code>MONAA_LICENSE_CERT</code> + Day-1 MONAA Native Model priority. No card required; Day 8 steps cleanly back to unlimited free local CLI.</p>
-        </button>
+        </div>
 
-        <button type="button" class="tier-card" data-tier="monthly" aria-pressed="false">
+        <div role="button" tabindex="0" class="tier-card" data-tier="monthly" aria-pressed="false">
           <div class="tier-top">
             <span class="tier-tag">Option 2 · India Manual | Global MoR</span>
             <span class="tier-price">₹999/mo <small>IN · $25/mo Global</small></span>
           </div>
           <h3>Pro BYOK Monthly</h3>
           <p>Manual Razorpay INR top-up (strictly no AutoPay) or Global Lemon Squeezy USD MoR billing with VAT/GST invoicing and unlimited cloud KV-prefix verification.</p>
-        </button>
+          <ul class="tier-bullets">
+            <li>Day-0 priority MCP security &amp; threat-rule pushes</li>
+            <li>First-wave release &amp; new MCP tool access</li>
+          </ul>
+        </div>
 
-        <button type="button" class="tier-card" data-tier="annual" aria-pressed="false">
+        <div role="button" tabindex="0" class="tier-card" data-tier="annual" aria-pressed="false">
           <div class="tier-top">
             <span class="tier-tag red">Option 3 · Save 15%</span>
             <span class="tier-price">₹10,190/yr <small>IN · $255/yr Global</small></span>
           </div>
           <h3>Pro BYOK Annual</h3>
           <p>Full-year cloud <code>M-PrefixLock</code> + <code>M-ReceiptWORM</code> entitlement, manual annual renewal, and instant <code>MONAA_LICENSE_CERT</code> issuance.</p>
-        </button>
+          <ul class="tier-bullets">
+            <li>Day-0 priority MCP security &amp; threat-rule pushes</li>
+            <li>First-wave release &amp; new MCP tool access</li>
+          </ul>
+        </div>
       </div>
 
       <section class="checkout-card" aria-label="License and checkout form">
@@ -693,9 +703,16 @@
       }
 
       tierCards.forEach(function (card) {
-        card.addEventListener('click', function () {
+        function activateCard() {
           planSelect.value = card.dataset.tier;
           syncTierUI(planSelect.value);
+        }
+        card.addEventListener('click', activateCard);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateCard();
+          }
         });
       });
 
