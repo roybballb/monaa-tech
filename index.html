@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MONAA | Sovereign Pure-Rust AI Firewall &amp; Microstructure Infrastructure</title>
-  <meta name="description" content="Monaa Systems and Research Inc. (Delaware C-Corp) empowers builders and AI agents to build, verify, and ship in Pure Safe Rust (#![forbid(unsafe_code)]): monaa-guard MCP 2026-07-28 firewall and monaa.dev institutional enclave.">
-  <meta name="keywords" content="MONAA, monaa-guard, MCP 2026-07-28 firewall, Pure Rust, forbid unsafe_code, BYOK, zero-retention volatile RAM, monaa.dev, KV-prefix canonicalizer">
-  <meta name="author" content="Monaa Systems and Research Inc.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <meta name="description" content="Free local context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP protection for AI coding tools. Built in Pure Safe Rust.">
+  <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://monaa.tech/">
+  <link rel="canonical" href="https://monaa.tech">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <link rel="apple-touch-icon" href="/assets/logo.jpg">
-
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MONAA | Build, Verify &amp; Ship with Pure Safe Rust">
-  <meta property="og:description" content="There is NO Secret in Prompts. The Power is in YOU. Sovereign Pure-Rust MCP firewall (monaa-guard) and keyed institutional enclave (monaa.dev).">
-  <meta property="og:url" content="https://monaa.tech/">
-  <meta property="og:site_name" content="Monaa Systems and Research Inc.">
-
+  <meta property="og:title" content="MONAA | Make AI Coding Access Go Further">
+  <meta property="og:description" content="Free local context compaction and fail-closed MCP wire protection for AI coding tools. Built in Pure Safe Rust (129/129 tests, 9 MCP tools).">
+  <meta property="og:url" content="https://monaa.tech">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MONAAResearch">
+  <meta name="twitter:creator" content="@MONAAResearch">
+  <meta name="twitter:title" content="MONAA | Make AI Coding Access Go Further">
+  <meta name="twitter:description" content="Free local context compaction and fail-closed MCP wire protection for AI coding tools. Built in Pure Safe Rust.">
+  <meta name="twitter:image" content="https://monaa.tech/assets/poster-guard.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,15 +30,16 @@
       {
         "@type": "Organization",
         "@id": "https://monaa.tech/#organization",
-        "name": "Monaa Systems and Research Inc.",
+        "name": "MONAA Systems & Research",
         "alternateName": ["MONAA", "MONAA Systems", "MONAA Research"],
         "url": "https://monaa.tech",
         "logo": "https://monaa.tech/assets/logo.jpg",
         "sameAs": [
-          "https://monaa.dev/",
-          "https://monaa.tech/guard/",
           "https://x.com/MONAAResearch",
-          "https://linkedin.com/company/monaa-systems-research/about/"
+          "https://www.linkedin.com/company/monaa-systems-research/",
+          "https://github.com/monaa-research",
+          "https://monaa.dev",
+          "https://monaaguard.tech"
         ],
         "founder": {
           "@type": "Person",
@@ -43,1157 +48,1555 @@
       },
       {
         "@type": "SoftwareApplication",
+        "@id": "https://monaa.tech/#monaa-guard",
         "name": "monaa-guard",
         "softwareVersion": "0.2.3",
         "operatingSystem": "macOS, Linux, Windows",
         "applicationCategory": "DeveloperApplication",
-        "url": "https://monaa.tech/guard/"
+        "license": "https://opensource.org/licenses/Apache-2.0",
+        "url": "https://monaa.tech/guard/",
+        "codeRepository": "https://github.com/monaa-research/monaa-guard",
+        "publisher": {
+          "@id": "https://monaa.tech/#organization"
+        }
       }
     ]
   }
   </script>
-
+  <title>MONAA | Make AI Coding Access Go Further</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-canvas: #191918;
-      --bg-surface: #232220;
-      --bg-elevated: #2C2B28;
-      --border-hairline: rgba(234, 231, 223, 0.10);
-      --border-focus: rgba(203, 23, 30, 0.50);
-      --text-primary: #EAE7DF;
-      --text-secondary: #9E9B93;
-      --text-tertiary: #6E6B64;
-      --brand-cardinal: #CB171E;
-      --brand-burgundy: #741822;
-      --brand-sky: #8AB4F2;
-      --brand-emerald: #10B981;
-      --accent-soft: rgba(203, 23, 30, 0.12);
-      --sky-soft: rgba(138, 180, 242, 0.14);
-      --sage-soft: rgba(16, 185, 129, 0.15);
-      --font-serif: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    [data-theme="light"] {
-      --bg-canvas: #FAF9F5;
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #F2F0E8;
-      --border-hairline: rgba(20, 20, 19, 0.10);
-      --border-focus: rgba(203, 23, 30, 0.60);
-      --text-primary: #141413;
-      --text-secondary: #6B6961;
-      --text-tertiary: #9E9B93;
-      --accent-soft: rgba(203, 23, 30, 0.10);
-      --sky-soft: rgba(138, 180, 242, 0.12);
-      --sage-soft: rgba(16, 185, 129, 0.12);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      background-color: var(--bg-canvas);
-      background-image:
-        radial-gradient(circle at 14% 12%, rgba(116, 24, 34, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 86% 85%, rgba(138, 180, 242, 0.08) 0%, transparent 48%);
-      background-attachment: fixed;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      min-height: 100%;
-      overflow-x: hidden;
-      transition: background-color var(--transition-smooth), color var(--transition-smooth);
-    }
-
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 0.75rem 1.75rem;
-      border-bottom: 1px solid var(--border-hairline);
-      background: rgba(35, 34, 32, 0.85);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    [data-theme="light"] .top-nav {
-      background: rgba(255, 255, 255, 0.90);
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .monaa-brand-logo {
-      height: 32px;
-      width: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
-      display: inline-block;
-      vertical-align: middle;
-      transition: border-color var(--transition-smooth), transform var(--transition-smooth);
-    }
-
-    .monaa-brand-logo:hover {
-      border-color: rgba(16, 185, 129, 0.80);
-      transform: scale(1.05);
-    }
-
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .enclave-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.22rem 0.65rem;
-      border-radius: 9999px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brand-emerald);
-      flex-shrink: 0;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-      border-radius: 9999px;
-      padding: 0.3rem 0.78rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all var(--transition-smooth);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .pill-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--brand-cardinal);
-    }
-
-    .pill-btn-primary {
-      background: var(--brand-cardinal);
-      color: #FFFFFF;
-      border-color: var(--brand-burgundy);
-      font-weight: 600;
-    }
-
-    .pill-btn-primary:hover {
-      background: var(--brand-burgundy);
-      color: #FFFFFF;
-    }
-
-    .pill-ok {
-      border-color: rgba(16, 185, 129, 0.35);
-      color: var(--brand-emerald);
-      background: var(--sage-soft);
-    }
-
-    .pill-sky {
-      border-color: rgba(138, 180, 242, 0.35);
-      color: var(--brand-sky);
-      background: var(--sky-soft);
-    }
-
-    .icon-btn {
-      background: transparent;
-      border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 0.42rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all var(--transition-smooth);
-    }
-
-    .icon-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-      border-color: var(--text-secondary);
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 2.25rem 1.5rem 4rem;
-      flex: 1;
-    }
-
-    .hero-section {
-      text-align: center;
-      padding: 2rem 1rem 2.25rem;
-      border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.1rem;
-    }
-
-    .hero-pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    .canonical-hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-      font-weight: 500;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      max-width: 920px;
-    }
-
-    .canonical-hero-subtitle {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      max-width: 760px;
-      line-height: 1.65;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
-    }
-
-    .btn-cardinal {
-      background: var(--brand-cardinal);
-      color: #FFFFFF;
-      border: 1px solid var(--brand-burgundy);
-      border-radius: 10px;
-      padding: 0.72rem 1.35rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: background var(--transition-smooth);
-    }
-
-    .btn-cardinal:hover { background: var(--brand-burgundy); }
-
-    .btn-outline {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 0.72rem 1.25rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      font-family: var(--font-mono);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: border-color var(--transition-smooth), background var(--transition-smooth);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--brand-sky);
-      background: var(--bg-elevated);
-    }
-
-    .hero-callout {
-      width: 100%;
-      max-width: 860px;
-      text-align: left;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-focus);
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      margin-top: 0.25rem;
-    }
-
-    .hero-callout-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .hero-callout-copy {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .hero-callout-copy strong {
-      color: var(--text-primary);
-    }
-
-    .prompt-copy-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-    }
-
-    .prompt-copy-row code {
-      flex: 1 1 420px;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      line-height: 1.5;
-      color: var(--brand-sky);
-      word-break: break-word;
-    }
-
-    .prompt-copy-status {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--brand-emerald);
-      min-height: 1.05rem;
-    }
-
-    .telemetry-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 2rem;
-    }
-
-    .gauge-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-    }
-
-    .gauge-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-tertiary);
-      margin-bottom: 0.35rem;
-    }
-
-    .gauge-value {
-      font-family: var(--font-mono);
-      font-size: 1.32rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .gauge-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    .lanes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    .surface-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .surface-card.featured {
-      border-color: rgba(203, 23, 30, 0.42);
-    }
-
-    .card-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--brand-sky);
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .card-eyebrow.live {
-      color: var(--brand-emerald);
-    }
-
-    .surface-card h2 {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.65rem;
-      color: var(--text-primary);
-    }
-
-    .surface-card p {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 1rem;
-    }
-
-    .spec-list {
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .spec-list li strong {
-      color: var(--text-primary);
-    }
-
-    .code-strip {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--brand-sky);
-      overflow-x: auto;
-      margin: 0.85rem 0;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .demo-frame {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 0.9rem;
-      margin-bottom: 2rem;
-    }
-
-    .demo-frame-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding: 0.2rem 0.35rem 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-    }
-
-    .demo-video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      display: block;
-      border-radius: 10px;
-      border: 1px solid var(--border-hairline);
-      background: #121211;
-    }
-
-    .lane-media {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 0.55rem;
-      margin: 0.9rem 0;
-    }
-
-    .lane-media-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.1rem 0.25rem 0.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-    }
-
-    .sim-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 1.35rem;
-      margin-bottom: 2rem;
-    }
-    .sim-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .sim-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .sim-tab {
-      background: var(--bg-canvas); color: var(--text-secondary); border: 1px solid var(--border-hairline);
-      border-radius: 8px; padding: 0.45rem 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer;
-    }
-    .sim-tab.active {
-      color: var(--brand-sky); border-color: var(--brand-sky); background: var(--sky-soft); font-weight: 600;
-    }
-    .sim-subpills { display: none; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
-    .sim-subpills.active { display: flex; }
-    .sim-pre {
-      background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 10px;
-      padding: 1rem; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55;
-      color: var(--brand-sky); overflow-x: auto; white-space: pre-wrap;
-    }
-
-    .legal-frame {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 1.35rem 1.5rem;
-      font-size: 0.82rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      margin-bottom: 1.75rem;
-    }
-
-    .legal-frame strong {
-      color: var(--text-primary);
-    }
-
-    .legal-section-title {
-      color: var(--brand-cardinal);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-      margin-top: 0.85rem;
-      margin-bottom: 0.25rem;
-      display: block;
-    }
-
-    .legal-section-title:first-child {
-      margin-top: 0;
-    }
-
-    .footer-bar {
-      border-top: 1px solid var(--border-hairline);
-      padding: 1.25rem 0 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-tertiary);
-    }
-
-    .footer-bar a {
-      color: var(--brand-sky);
-      text-decoration: none;
-    }
-
-    .footer-bar a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 768px) {
-      .top-nav { padding: 0.75rem 1rem; }
-      .lanes-grid { grid-template-columns: 1fr; }
+    :root{
+      --bg:#FAF9F5;--surface:#FFFFFF;--ink:#141413;--muted:#66645E;
+      --line:#DEDCD4;--soft:#F1EFE8;--tech-sky:#8AB4F2;--cardinal-red:#CB171E;--burgundy-crimson:#741822;
+      --red:var(--cardinal-red);--red-dark:var(--burgundy-crimson);
+      --blue:var(--tech-sky);--blue-soft:#EAF2FE;--green:#10B981;--green-soft:#E9F9F3;
+      --dark:#171716;
+      --font-display:"Bookman Old Style","URW Bookman","Bookman","ITC Bookman","Libre Baskerville","Lora",Georgia,serif;
+      --font-body:"Lora","Bookman Old Style",Georgia,serif;
+      --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      --mono:var(--font-mono);--sans:var(--font-body);
+      --shadow:0 18px 60px rgba(20,20,19,.09);--radius:22px;--max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.02rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+    button,a{font:inherit}
+    a{color:inherit}
+    img{max-width:100%}
+    code,pre,.mono{font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
+    .skip,.skip-link{position:fixed;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+    .skip:focus,.skip-link:focus,.skip:focus-visible,.skip-link:focus-visible{position:fixed;top:12px;left:12px;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;z-index:9999;background:#111111;color:#FFFFFF;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    :focus-visible{outline:3px solid var(--tech-sky);box-shadow:0 0 0 5px rgba(138,180,242,.28);outline-offset:2px}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .page{display:none}
+    .page.active{display:block;animation:pageIn .22s ease}
+    @keyframes pageIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .announcement{min-height:36px;background:var(--ink);color:#FFFFFF;font:500 12px/1.4 var(--mono);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 16px}
+    .announcement a{color:#BFD6FA;text-underline-offset:3px}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(222,220,212,.82)}
+    .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;letter-spacing:-.015em}
+    .brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+    .brand small{display:block;font-family:var(--font-display);font-weight:400;font-size:10px;line-height:1.15;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:4px}
+    .nav-links a{padding:9px 10px;border-radius:9px;text-decoration:none;font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;color:#4E4C47}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{background:var(--soft);color:var(--ink)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .icon-link{width:40px;height:40px;border:1px solid var(--line);display:grid;place-items:center;border-radius:10px;background:#FFFFFF;text-decoration:none}
+    .mobile-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#FFFFFF;place-items:center}
+    .ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .btn{border:1px solid transparent;border-radius:11px;padding:12px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--font-body);font-weight:600;letter-spacing:.01em;cursor:pointer;transition:.2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:#111111;color:#FFFFFF;font-weight:600;border-color:#111111;box-shadow:0 8px 22px rgba(17,17,17,.14)}
+    .btn-primary:hover{background:#2A2A27;border-color:#2A2A27}
+    .btn-secondary{background:#FFFFFF;color:#111111;border:1.5px solid #111111;font-weight:600}
+    .btn-secondary:hover{background:var(--soft)}
+    .btn-dark{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+    .btn-small{padding:9px 13px;font-size:13px}
+    .eyebrow{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:8px}
+    .eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
+    .section{padding:84px 0}
+    .section-sm{padding:52px 0}
+    .section-dark{background:var(--dark);color:#FFFFFF}
+    .section-blue{background:var(--blue-soft)}
+    .section-green{background:var(--green-soft)}
+    .section-head{max-width:730px;margin-bottom:38px}
+    .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--font-display);letter-spacing:-.015em;word-spacing:.05em;line-height:1.14}
+    h1{font-size:clamp(40px,5.2vw,68px);margin-bottom:22px}
+    h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:18px}
+    h3{font-size:20px;margin-bottom:10px}
+    .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:700px}
+    .section-dark .lede{color:#B8B7B2}
+    .micro{font:500 11px/1.55 var(--mono);color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:52px 0 56px}
+    .hero-copy{max-width:650px}
+    .hero-copy .eyebrow{margin-bottom:17px}
+    .hero-copy h1 span{color:var(--red)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin:27px 0 20px}
+    .proof-line{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 11px/1.5 var(--mono);color:var(--muted)}
+    .proof-line span{display:flex;align-items:center;gap:6px}
+    .proof-line span:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%}
+    .terminal{background:#191918;color:#F8F7F2;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(20,20,19,.2);border:1px solid #30302D}
+    .terminal-bar{min-height:46px;border-bottom:1px solid #323230;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;flex-wrap:nowrap}
+    .dots{display:flex;gap:5px;align-items:center;flex:none}.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#656560}.dots i:first-child{background:#E05454}.dots i:nth-child(2){background:#D7A62D}.dots i:nth-child(3){background:#4EA767}
+    .hero-term-tabs{position:relative;display:flex;gap:3px;background:#252523;padding:3px;border-radius:9px;border:1px solid #363632;min-width:0}
+    .hero-term-slider{position:absolute;top:3px;bottom:3px;left:3px;border-radius:6px;background:#FAF9F5;border-top:2px solid #CB171E;transition:transform 240ms cubic-bezier(0.22,1,0.36,1),width 240ms cubic-bezier(0.22,1,0.36,1);pointer-events:none;z-index:0}
+    .hero-term-tab{position:relative;z-index:1;border:0;background:transparent;color:#B5B4AC;padding:5px 8px;border-radius:6px;font:600 10px var(--mono);cursor:pointer;transition:color 180ms ease;white-space:nowrap}
+    .hero-term-tab.active{color:#141413}
+    .hero-term-tab:hover:not(.active){color:#FFFFFF}
+    .terminal-body{padding:20px 22px;min-height:330px;font:500 12px/1.7 var(--mono);position:relative}
+    .hero-term-panel{display:none}
+    .hero-term-panel.active{display:block}
+    .terminal .prompt{color:#8AB4F2}.terminal .ok{color:#6EE7B7}.terminal .dim{color:#9E9D95}.terminal .warn{color:#F6C85F}
+    .terminal-command{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:#232321;border:1px solid #373733;border-radius:10px;padding:11px 12px;margin-bottom:16px}
+    .terminal-command code{overflow:auto;white-space:nowrap}
+    .terminal-prompt-box{background:#232321;border:1px solid #373733;border-radius:10px;padding:12px;margin-bottom:14px}
+    .terminal-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font:600 10px var(--mono);color:#B5B4AC;text-transform:uppercase;letter-spacing:.05em}
+    .terminal-prompt-text{margin:0;white-space:pre-wrap;word-break:break-word;font:500 11.5px/1.6 var(--mono);color:#F8F7F2}
+    .remote-endpoint-pill{display:inline-flex;align-items:center;gap:8px;background:#232321;border:1px solid #3A3A35;border-radius:8px;padding:5px 10px;margin-bottom:12px;font:500 11px var(--mono);color:#BFD6FA}
+    .remote-endpoint-pill b{color:#6EE7B7}
+    .copy-btn{border:0;background:#3B3B37;color:#FFFFFF;border-radius:7px;padding:5px 9px;cursor:pointer;font:600 10px var(--mono);flex:none}
+    .copy-btn:hover{background:#52524D}
+    .copy-btn-accent{background:var(--cardinal-red);color:#FFFFFF}
+    .copy-btn-accent:hover,.copy-btn-accent:active{background:var(--burgundy-crimson)}
+    .demo-meter{height:7px;border-radius:10px;background:#363633;overflow:hidden;margin:10px 0}
+    .demo-meter span{display:block;height:100%;width:78.3%;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .7s ease}
+    .compaction-viz-wrap{padding:0 0 36px}
+    .compaction-viz{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+    .compaction-viz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+    .compaction-viz-head h2{font-size:clamp(22px,2.5vw,30px);margin:8px 0 4px;line-height:1.15}
+    .compaction-viz-head p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
+    .viz-toggle{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+    .viz-toggle-btn{border:0;background:transparent;color:#4E4C47;padding:8px 13px;border-radius:9px;font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:background .18s ease,color .18s ease}
+    .viz-toggle-btn[aria-pressed="true"]{background:#141413;color:#FFFFFF}
+    .viz-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 14px;background:#F4F1EA;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+    .viz-workloads{display:flex;flex-wrap:wrap;gap:6px}
+    .viz-pill{border:1px solid var(--line);background:#FFFFFF;color:#4E4C47;padding:7px 12px;border-radius:999px;font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:border-color .16s ease,color .16s ease,background .16s ease}
+    .viz-pill:hover{border-color:var(--burgundy-crimson);color:var(--burgundy-crimson)}
+    .viz-pill[aria-pressed="true"]{background:#141413;color:#FFFFFF;border-color:#141413;border-top:2px solid var(--cardinal-red)}
+    .viz-pill[aria-pressed="true"]:hover{background:var(--burgundy-crimson);border-color:var(--burgundy-crimson)}
+    .viz-slider-wrap{display:flex;align-items:center;gap:10px;font:600 11.5px var(--mono);color:var(--ink)}
+    .viz-slider{accent-color:var(--cardinal-red);width:150px;cursor:pointer}
+    .viz-slider:hover,.viz-slider:active{accent-color:var(--burgundy-crimson)}
+    .mono-num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+    .viz-rows{display:grid;gap:14px}
+    .viz-row{padding:15px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+    .viz-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    .viz-label{font:700 14px/1.3 var(--sans);color:var(--ink)}
+    .viz-stat{font-family:var(--mono);font-size:12px;font-weight:600;line-height:1.4;color:#141413;font-variant-numeric:tabular-nums;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
+    .viz-stat .badge-fail{color:var(--cardinal-red)}
+    .viz-stat .badge-pass{color:#141413}
+    .viz-track{position:relative;height:16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+    .viz-track--output{background:transparent;border:0;overflow:visible}
+    .viz-bar-waste{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(90deg,#741822,#CB171E);border-right:2px solid var(--burgundy-crimson);transform-origin:left center;transform:scaleX(1);transition:transform 240ms cubic-bezier(0.22,1,0.36,1);will-change:transform;z-index:1}
+    .viz-bar-kept{position:absolute;inset:0;width:100%;height:100%;background:#141413;transform-origin:left center;transform:scaleX(var(--keep-ratio,.217));transition:transform 240ms cubic-bezier(0.22,1,0.36,1);will-change:transform;z-index:2}
+    .compaction-viz[data-state="with"] .viz-bar-waste{transform:scaleX(var(--keep-ratio,.217))}
+    .viz-bar-fill{width:100%;height:100%;border-radius:999px;transform-origin:left center;transform:scaleX(1)}
+    .viz-bar-fill--output{transform:scaleX(1);background:#8AB4F2;border:1.5px solid #5B89C8}
+    .viz-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .viz-kpi{background:#F4F1EA;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+    .viz-kpi span{display:block;font:600 10px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+    .viz-kpi strong{display:block;font-size:19px;font-weight:700;color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+    .viz-kpi small{display:block;font:500 11px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+    .viz-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+    .viz-note strong{color:var(--ink)}
+    .wire-gate-wrap{padding:0 0 54px}
+    .wire-gate{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px}
+    .wire-gate-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+    .wire-gate-head h2{font-size:clamp(20px,2.2vw,26px);margin:8px 0 4px}
+    .wire-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .wire-chip{border:1px solid var(--line);background:#F4F1EA;color:#141413;padding:8px 12px;border-radius:9px;font:600 12px var(--mono);cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease}
+    .wire-chip:hover{border-color:var(--burgundy-crimson);color:var(--burgundy-crimson)}
+    .wire-chip[data-wire-cmd="cargo"]:hover{border-color:#5B89C8;color:#141413}
+    .wire-chip[aria-pressed="true"]{background:#141413;color:#FFFFFF;border-color:#141413;border-top:2px solid var(--cardinal-red)}
+    .wire-chip[aria-pressed="true"]:hover{background:var(--burgundy-crimson);border-color:var(--burgundy-crimson);color:#FFFFFF}
+    .wire-chip[data-wire-cmd="cargo"][aria-pressed="true"]{border-top:2px solid var(--tech-sky)}
+    .wire-chip[data-wire-cmd="cargo"][aria-pressed="true"]:hover{background:#141413;border-color:#5B89C8;color:#FFFFFF}
+    .wire-trace{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}
+    .wire-node{padding:14px 16px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);transition:border-color 220ms cubic-bezier(0.22,1,0.36,1),background-color 220ms cubic-bezier(0.22,1,0.36,1),color 220ms ease}
+    .wire-node small{display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+    .wire-node strong{display:block;font:700 13px/1.35 var(--mono);color:#141413;word-break:break-word}
+    .wire-node.is-step{border-color:#141413;background:#F4F1EA}
+    .wire-node.is-halt{border-color:var(--cardinal-red);background:#FDF2F2;animation:wireBlockPulse 1.1s ease-in-out infinite}
+    .wire-node.is-halt small{color:var(--burgundy-crimson)}
+    .wire-node.is-block{border-color:var(--burgundy-crimson);border-style:dashed;background:#FDF2F2}
+    .wire-node.is-block strong{color:var(--cardinal-red)}
+    .wire-node.is-sky{border-color:#5B89C8;background:rgba(138,180,242,.22)}
+    .wire-node.is-sky small{color:#141413}
+    .wire-node.is-sky strong{color:#141413}
+    @keyframes wireBlockPulse{0%,100%{border-color:#CB171E}50%{border-color:#741822}}
+    .wire-arrow{font:700 16px var(--mono);color:var(--muted);text-align:center;transition:color 200ms ease}
+    .wire-arrow.is-sky{color:#5B89C8}
+    .wire-arrow.is-block{color:var(--cardinal-red)}
+    .wire-meta{margin:12px 0 0;font:500 12px/1.5 var(--mono);color:var(--muted)}
+    .trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFFFF}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .trust-item{padding:24px;border-right:1px solid var(--line)}
+    .trust-item:last-child{border-right:0}
+    .trust-item strong{display:block;font-family:var(--font-display);font-size:22px;letter-spacing:-.015em}
+    .trust-item span{font:500 10px/1.5 var(--mono);color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:27px}
+    .card.soft{background:var(--soft)}
+    .card.dark{background:#222220;border-color:#33332F;color:#FFFFFF}
+    .card-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--blue-soft);color:#3466A5;margin-bottom:22px}
+    .card p{color:var(--muted)}
+    .card.dark p{color:#B9B8B2}
+    .steps{counter-reset:steps}
+    .step{position:relative;padding:30px 28px 30px 84px;background:#FFFFFF;border:1px solid var(--line);border-radius:18px}
+    .step:before{counter-increment:steps;content:"0" counter(steps);position:absolute;left:27px;top:29px;font:700 15px var(--mono);color:var(--red)}
+    .step code{display:block;margin-top:13px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:11px;overflow:auto}
+    .metric{padding:26px;background:#FFFFFF;border:1px solid var(--line);border-radius:18px}
+    .metric b{display:block;font-family:var(--font-display);font-size:35px;line-height:1.1;letter-spacing:-.015em;margin-bottom:10px}
+    .metric span{font:500 10px/1.5 var(--mono);color:var(--muted)}
+    .metric small{display:block;color:var(--muted);margin-top:8px;font-size:12px}
+    .bars{padding:28px;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius)}
+    .bar-row{display:grid;grid-template-columns:150px 1fr 78px;gap:15px;align-items:center;margin:18px 0;font:500 11px var(--mono)}
+    .bar-track{height:14px;background:var(--soft);border-radius:20px;overflow:hidden}
+    .bar-fill{height:100%;border-radius:20px;background:var(--red)}
+    .bar-fill.green{background:var(--green)}
+    .bar-fill.blue{background:#5E91DC}
+    .path-card{position:relative;overflow:hidden}
+    .path-card.recommended{border:2px solid var(--red)}
+    .tag{display:inline-flex;padding:6px 9px;border-radius:99px;background:var(--soft);font:600 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .tag.red{background:#FDEBEC;color:var(--red)}
+    .tag.green{background:var(--green-soft);color:#087A57}
+    .check-list{list-style:none;padding:0;margin:22px 0}
+    .check-list li{position:relative;padding:8px 0 8px 27px;color:#4F4D48;font-size:14px}
+    .check-list li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+    .cta-band{background:#F4F1EA;color:#111111;border:1.5px solid #DEDCD4;border-left:5px solid var(--red);border-radius:24px;padding:48px 50px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta-band h2{max-width:650px;margin:0;color:#111111}
+    .cta-band p{color:#4E4C47;margin:12px 0 0}
+    .cta-band .btn{background:#111111;color:#FFFFFF;border-color:#111111;font-weight:600}
+    .cta-band .btn:hover{background:#2A2A27;border-color:#2A2A27}
+    .page-hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+    .page-hero .eyebrow{margin-bottom:18px}
+    .page-hero h1{max-width:920px;font-size:clamp(42px,5.6vw,72px)}
+    .page-hero .lede{max-width:760px}
+    .diagram{padding:28px;background:#1B1B1A;color:#FFFFFF;border-radius:var(--radius);border:1px solid #333}
+    .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px}
+    .flow-node{padding:20px 16px;border:1px solid #3E3E39;background:#242422;border-radius:13px;text-align:center}
+    .flow-node strong{display:block;font-size:14px}
+    .flow-node span{font:500 9px var(--mono);color:#A8A8A0}
+    .flow-arrow{color:var(--blue)}
+    .comparison{width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:table}
+    .comparison th,.comparison td{text-align:left;padding:17px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+    .comparison th{font:600 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;background:var(--soft)}
+    .comparison tr:last-child td{border-bottom:0}
+    .comparison td:first-child{font-weight:700}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+    .tab{border:1px solid var(--line);background:#FFFFFF;border-radius:9px;padding:9px 12px;font:600 11px var(--mono);cursor:pointer}
+    .tab.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+    .tab-panel{display:none}.tab-panel.active{display:block}
+    .code-box{background:#1A1A19;color:#F5F4EF;border-radius:16px;padding:20px;position:relative;overflow:auto;font:500 12px/1.75 var(--mono)}
+    .code-box .copy-btn{position:absolute;right:12px;top:12px}
+    .code-box pre{margin:0;white-space:pre-wrap;word-break:break-word}
+    .client{display:flex;align-items:flex-start;gap:16px}
+    .client-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);background:#FFFFFF;border-radius:13px;font:700 13px var(--mono);flex:none}
+    .notice{border-left:4px solid var(--blue);background:var(--blue-soft);padding:16px 18px;border-radius:0 12px 12px 0;color:#294C79;font-size:13px}
+    .data-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:#FFFFFF}
+    .data-table{width:100%;border-collapse:collapse;min-width:720px}
+    .data-table th,.data-table td{padding:15px 17px;border-bottom:1px solid var(--line);text-align:right;font:500 11px var(--mono)}
+    .data-table th{background:var(--soft);color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.05em}
+    .data-table th:first-child,.data-table td:first-child{text-align:left}
+    .data-table tr:last-child td{border-bottom:0}
+    .pricing-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:18px;align-items:stretch}
+    .price-card{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:27px;display:flex;flex-direction:column}
+    .price-card.featured{border:2px solid var(--red);box-shadow:var(--shadow)}
+    .price{font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-.015em;line-height:1.1;margin:22px 0 8px}
+    .price small{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:600}
+    .price-note{min-height:42px;color:var(--muted);font-size:13px}
+    .price-card .btn{margin-top:auto}
+    details{background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:0 19px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:700;padding:19px 28px 19px 0;position:relative;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";position:absolute;right:0;font:500 23px var(--mono);color:var(--red)}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);padding-bottom:17px;margin:0}
+    .docs-layout{display:grid;grid-template-columns:250px 1fr;gap:42px}
+    .docs-nav{position:sticky;top:125px;align-self:start;background:#FFFFFF;border:1px solid var(--line);border-radius:15px;padding:12px}
+    .docs-nav a{display:block;padding:10px;border-radius:8px;text-decoration:none;font-size:13px;color:var(--muted)}
+    .docs-nav a:hover{background:var(--soft);color:var(--ink)}
+    .docs-content article{padding-bottom:50px;margin-bottom:50px;border-bottom:1px solid var(--line)}
+    .docs-content article:last-child{border:0}
+    .value{padding:25px 0;border-top:1px solid var(--line)}
+    .value:first-child{border-top:0}
+    .value b{font-size:20px;display:block;margin-bottom:6px}
+    .value p{color:var(--muted);margin:0}
+    .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+    .founder-visual{min-height:420px;border-radius:28px;background:linear-gradient(145deg,#D9E8FC,#FAE5E5);display:grid;place-items:center;padding:30px;position:relative;overflow:hidden}
+    .founder-terminal{background:#181817;color:#FFFFFF;width:90%;padding:25px;border-radius:16px;box-shadow:var(--shadow);font:500 11px/1.8 var(--mono);transform:rotate(-3deg)}
+    .founder-terminal:after{content:"";position:absolute;width:160px;height:160px;background:var(--red);border-radius:50%;right:-60px;bottom:-70px;opacity:.13}
+    .legal-block{background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:28px}
+    .legal-block h2{font-size:28px}
+    .site-footer{background:#171716;color:#FFFFFF;padding:62px 0 28px}
+    .footer-grid{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:50px}
+    .footer-brand p{color:#A5A49E;max-width:380px;font-size:14px}
+    .footer-col h3{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#87867F}
+    .footer-col a{display:block;text-decoration:none;color:#D0CFC9;font-size:13px;padding:5px 0}
+    .footer-col a:hover{color:#FFFFFF}
+    .footer-bottom{border-top:1px solid #33332F;margin-top:45px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:#777770;font:500 10px var(--mono)}
+    code,pre,.mono,.terminal-body,.terminal-prompt-text,.code-box,.viz-stat,.hero-term-tab,.tab,.wire-chip,.copy-btn,.viz-slider-wrap,.viz-kpi strong{font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
+    @media(max-width:980px){
+      .nav-links{display:none;position:absolute;left:20px;right:20px;top:76px;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+      .nav-links.open{display:block}
+      .nav-links a{display:block;padding:12px}
+      .mobile-toggle{display:grid}
+      .nav-actions .icon-link{display:none}
+      .hero{grid-template-columns:1fr;gap:28px;padding:34px 0 40px}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .pricing-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+      .footer-brand{grid-column:1/-1}
+    }
+    @media(max-width:760px){
+      .container{width:min(100% - 28px,var(--max))}
+      .nav{height:60px}
+      .nav-actions>.btn{display:none}
+      .announcement{font-size:10px}
+      .hero{grid-template-columns:1fr;gap:18px;padding:22px 0 28px}
+      .hero-copy h1{font-size:clamp(36px,11vw,50px);margin-bottom:12px}
+      .hero-copy .eyebrow{margin-bottom:10px}
+      .hero-copy .lede{font-size:14px;line-height:1.45;margin-bottom:0}
+      .hero-actions{margin:15px 0 10px}
+      .hero-actions .btn{padding:10px 13px;font-size:13px}
+      .proof-line{font-size:9px;gap:4px 10px}
+      .terminal{border-radius:15px}
+      .terminal-body{min-height:0;padding:14px;font-size:10.5px;line-height:1.5}
+      .terminal-command{padding:9px;margin-bottom:12px}
+      .compaction-viz,.wire-gate{padding:18px}
+      .viz-kpis{grid-template-columns:1fr}
+      .wire-trace{grid-template-columns:1fr}
+      .wire-arrow{transform:rotate(90deg)}
+      .trust-grid,.grid-2,.grid-3,.grid-4,.founder{grid-template-columns:1fr}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}
+      .trust-item:nth-child(2){border-right:0}
+      .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .section{padding:58px 0}
+      .section-sm{padding:40px 0}
+      .bar-row{grid-template-columns:100px 1fr 60px;gap:8px;font-size:9px}
+      .flow{grid-template-columns:1fr}
+      .flow-arrow{transform:rotate(90deg);text-align:center}
+      .cta-band{padding:30px 22px;display:block}
+      .cta-band .btn{margin-top:20px}
+      .page-hero{padding:52px 0 36px}
+      .page-hero h1{font-size:40px}
+      .docs-layout{grid-template-columns:1fr}
+      .docs-nav{position:static;display:flex;overflow:auto}
+      .docs-nav a{white-space:nowrap}
+      .founder-visual{min-height:300px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+      .footer-brand{grid-column:1/-1}
+      .footer-bottom{display:block}
+      .footer-bottom span{display:block;margin-top:8px}
+      .comparison{display:block;overflow:auto;white-space:nowrap}
+    }
+    @media print, (prefers-reduced-motion: reduce){
+      [data-reveal], .reveal, section, .tab-panel{
+        opacity:1 !important;
+        transform:none !important;
+        visibility:visible !important;
+        height:auto !important;
+      }
+      .hero-term-slider,.viz-bar-kept,.viz-bar-waste,.viz-bar-fill,.wire-node{transition:none !important;animation:none !important}
+    }
+    @media print{
+      html,body{background:#FFFFFF !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .skip,.skip-link,.mobile-toggle{display:none !important}
+      .site-header{position:static !important;backdrop-filter:none !important;background:#FFFFFF !important}
+      .announcement{background:#141413 !important;color:#FFFFFF !important}
+      .page:not(.active){display:none !important}
+      section:has(> .page:not(.active)){display:none !important}
+      .hero{min-height:0 !important;height:auto !important;padding:18px 0 22px !important;gap:24px !important;grid-template-columns:1fr 1fr !important;align-items:start !important;break-inside:avoid;page-break-inside:avoid}
+      .compaction-viz-wrap,.wire-gate-wrap{padding:0 0 18px !important}
+      .compaction-viz,.wire-gate{padding:16px 18px !important;box-shadow:none !important;break-inside:avoid;page-break-inside:avoid}
+      .section{padding:26px 0 !important}
+      .section-sm{padding:18px 0 !important}
+      .section-head{margin-bottom:20px !important}
+      h1{font-size:38px !important;letter-spacing:.005em !important;word-spacing:.18em !important;margin-bottom:12px !important}
+      h2{font-size:26px !important;letter-spacing:.005em !important;word-spacing:.15em !important;margin-bottom:10px !important}
+      h3{letter-spacing:0 !important;word-spacing:.12em !important}
+      .terminal{box-shadow:none !important;background:#191918 !important;color:#F8F7F2 !important}
+      .terminal-body{min-height:0 !important;padding:14px !important}
+      .terminal-command code{white-space:pre-wrap !important;word-break:break-all !important}
+      .hero-term-tab{font-size:9px !important;padding:4px 6px !important}
+      .btn-primary{background:#111111 !important;color:#FFFFFF !important;border:1.5px solid #111111 !important;box-shadow:none !important}
+      .btn-secondary{background:#FFFFFF !important;color:#111111 !important;border:1.5px solid #111111 !important}
+      .cta-band{background:#F4F1EA !important;color:#111111 !important;border:1.5px solid #DEDCD4 !important;border-left:5px solid #CB171E !important;padding:24px 28px !important;break-inside:avoid;page-break-inside:avoid}
+      .cta-band h2{color:#111111 !important}
+      .cta-band p{color:#4E4C47 !important}
+      .card,.step,.metric,.bars,.price-card,.legal-block,.trust-strip,.site-footer,.code-box{break-inside:avoid;page-break-inside:avoid}
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-nav">
-      <div class="nav-left">
-        <a href="/" class="brand-link">
-          <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo">
-          <span class="brand-title">MONAA</span>
-        </a>
-        <span class="enclave-badge">
-          <span class="status-dot"></span>
-          Monaa Systems and Research Inc.
-        </span>
-      </div>
-      <div class="nav-right">
-        <span class="enclave-badge pill-ok">Zero-Retention Volatile RAM</span>
-        <span class="enclave-badge pill-sky">100% BYOK</span>
-        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-        </button>
-        <a href="/guard/" class="pill-btn pill-btn-primary">monaa-guard Portal &rarr;</a>
-      </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <main class="container">
-      <section class="hero-section">
-        <div class="hero-pills-row">
-          <span class="enclave-badge"><span class="status-dot"></span>Pure Safe Rust (#![forbid(unsafe_code)])</span>
-          <span class="enclave-badge pill-ok">Zero-Retention Volatile RAM</span>
-          <span class="enclave-badge pill-sky">100% BYOK · Zero LLM Keys Escrowed</span>
-        </div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.1.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.9.5 3.9.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/><path d="M8 19c-3 .9-3-1.5-4-2"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="compress" viewBox="0 0 24 24"><path d="m8 3 4 4 4-4M12 7V2M8 21l4-4 4 4M12 17v5M3 8l4 4-4 4M7 12H2M21 8l-4 4 4 4M17 12h5"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M18 5l2 2M15 8l2 2"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5M12 19h8"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M8 7h8M8 11h6"/></symbol>
+  </svg>
 
-        <h1 class="canonical-hero-title">
-          Cut Context Bloat 78.3% (4.60x) &amp; Block <code>.env</code> Leaks in 8&ndash;12 &micro;s.
-        </h1>
-
-        <p class="canonical-hero-subtitle">
-          There is NO Secret in Prompts. The Power is in YOU. Local Apache-2.0 compactor (<code>monaa-guard v0.2.3</code>) delivers <strong>78.3% / 4.60x</strong> clean <code>o200k_base</code> token reduction (<code>60.0%</code> net w/ schema), <strong>81.90% / 5.52x</strong> clean byte compaction, <strong>99.01%&ndash;99.3%</strong> noisy build/tree log reduction, <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> in-process wire checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn), <strong>6/6 &le; 8,000-token cap survival</strong>, and <code>0.0%</code> benign false positives (<code>118/118</code> tests &mdash; reproduce via <code>./bench.sh</code>) for $0 forever, plus a 7-day <strong>Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>)</strong> trial + <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>.
-        </p>
-
-        <div class="hero-callout" role="region" aria-label="Upload 1 doc plus 3 follow-ups relief callout and 1-click setup prompt">
-          <div class="hero-callout-head">
-            <span class="enclave-badge pill-ok">Beat the &ldquo;Upload 1 doc + 3 follow-ups&rdquo; Cap</span>
-            <span class="enclave-badge pill-sky">Live Remote MCP: <code>https://monaa.dev/mcp</code> (9 Tools) &middot; Edge <code>v0.2.3</code>: <code>https://monaa.tech/mcp</code></span>
-          </div>
-          <p class="hero-callout-copy">
-            Free AI coding tiers stall right after <strong>Upload 1 doc + 3 follow-ups</strong> when raw <code>Cargo.lock</code>, <code>node_modules</code>, and diffs fill the window. <code>monaa-guard v0.2.3</code> cuts bloat <strong>78.3% / 4.60x</strong> clean <code>o200k_base</code> tokens (<code>60.0%</code> net w/ schema; <strong>81.90% / 5.52x</strong> clean bytes; <strong>99.01%&ndash;99.3%</strong> noisy logs) with <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> wire checks &mdash; delivering <strong>6/6 &le; 8,000-token cap survival</strong> and <code>0.0%</code> benign false positives ($0 forever), or zero-install remote MCP via <code>https://monaa.dev/mcp</code>.
-          </p>
-          <div class="prompt-copy-row">
-            <code id="hero-agent-prompt">Install monaa-guard v0.2.3 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run `monaa-guard setup --project` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse &amp; PostToolUse hooks, then run `monaa-guard doctor` and `monaa-guard savings`.</code>
-            <button type="button" class="pill-btn pill-btn-primary" id="btn-copy-hero-prompt">1-Click Copy Prompt</button>
-          </div>
-          <div id="hero-prompt-status" class="prompt-copy-status" aria-live="polite"></div>
-        </div>
-
-        <div class="hero-cta-row">
-          <a href="/guard/" class="btn-cardinal">Start 7-Day Cloud Trial ($0 &middot; Day-1 Model Priority) &rarr;</a>
-          <a href="/assets/handbook.pdf" download="handbook.pdf" class="btn-outline">Download Architecture Handbook (handbook.pdf) &darr;</a>
-          <a href="https://monaa.dev" target="_blank" rel="noopener noreferrer" class="btn-outline">Open monaa.dev Enclave &#8599;</a>
-        </div>
-      </section>
-
-      <section class="demo-frame" aria-label="monaa-guard 45-Second Live Workflow Walkthrough">
-        <div class="demo-frame-head">
-          <span>monaa-guard // 45s Deterministic Verification Walkthrough</span>
-          <span class="enclave-badge pill-sky">1080p &middot; 0 Outbound LLM Keys</span>
-        </div>
-        <video class="demo-video" autoplay muted loop playsinline preload="metadata" controls poster="/assets/poster.jpg">
-          <source src="/assets/monaa-guard-demo.mp4" type="video/mp4">
-        </video>
-      </section>
-
-      <section class="sim-card" aria-label="Interactive MCP 2026-07-28 Firewall Simulator">
-        <div class="sim-head">
-          <div>
-            <span class="card-eyebrow live" style="margin-bottom:0.2rem;">ZERO-LEAK WIRE SANDBOX · PUBLIC FIXTURES ONLY</span>
-            <h2 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:500;">Interactive MCP <code>2026-07-28</code> Firewall Simulator</h2>
-          </div>
-          <span class="enclave-badge pill-ok">p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s Wire Checks &middot; 2.21&ndash;2.78 ms Hook &middot; 0 Server Calls</span>
-        </div>
-        <div class="sim-tabs">
-          <button type="button" class="sim-tab active" data-sim-tab="1">1. Idea -&gt; Working Spec (0 Quota Burned)</button>
-          <button type="button" class="sim-tab" data-sim-tab="2">2. Catch .env Leak &amp; rm -rf Before Damage (-32022)</button>
-          <button type="button" class="sim-tab" data-sim-tab="3">3. Cloud KV-Prefix Alignment: M-PrefixLock BYOK KV Mode</button>
-        </div>
-        <div class="sim-subpills" id="sim-subpills">
-          <button type="button" class="sim-tab active" data-sim-tier="10m">10M Tokens</button>
-          <button type="button" class="sim-tab" data-sim-tier="50m">50M Tokens</button>
-          <button type="button" class="sim-tab" data-sim-tier="190m">190.37M Audited Baseline</button>
-        </div>
-        <pre class="sim-pre" id="sim-output"></pre>
-      </section>
-
-      <section class="sim-card" id="pairing" aria-label="Works With Any CLI and IDE Pairing Matrix">
-        <div class="sim-head">
-          <div>
-            <span class="card-eyebrow live" style="margin-bottom:0.2rem;">100% BYOK · REMOTE MCP (MONAA.DEV/MCP) + LOCAL RUST HOOKS</span>
-            <h2 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:500;">Interactive Hook Integration: Antigravity / Claude Code / Codex CLI / Local Rust</h2>
-          </div>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <button type="button" class="pill-btn" id="btn-copy-pair-prompt">Copy Agent Prompt</button>
-            <button type="button" class="pill-btn pill-btn-primary" id="btn-copy-pair">Copy Snippet</button>
-          </div>
-        </div>
-        <div class="sim-tabs">
-          <button type="button" class="sim-tab active" data-pair-tab="antigravity">1. Antigravity</button>
-          <button type="button" class="sim-tab" data-pair-tab="claude">2. Claude Code</button>
-          <button type="button" class="sim-tab" data-pair-tab="codex">3. Codex CLI</button>
-          <button type="button" class="sim-tab" data-pair-tab="unix">4. Rust Install (macOS / Linux)</button>
-          <button type="button" class="sim-tab" data-pair-tab="windows">5. Rust Install (Windows)</button>
-          <button type="button" class="sim-tab" data-pair-tab="cargo">6. Cargo (crates.io)</button>
-          <button type="button" class="sim-tab" data-pair-tab="cursor">7. Cursor / Gemini / Hermes</button>
-        </div>
-        <div id="pair-target-path" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);margin-bottom:0.55rem;">Config: <code>~/.gemini/config/mcp_config.json</code> or <code>~/.gemini/antigravity/mcp_config.json</code></div>
-        <pre class="sim-pre" id="pair-output"></pre>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.55rem;min-height:1.2rem;">
-          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-tertiary);">Simultaneous Dual-Agent Sync · MCP 2026-07-28</span>
-          <span id="pair-copy-status" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--brand-emerald);"></span>
-        </div>
-        <ul class="spec-list" style="margin-top:0.65rem;">
-          <li><strong>Local Rust Install Scripts (SHA-256 Verified):</strong> macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code> &middot; Windows PowerShell (no WSL): <code>irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</code> &middot; Cargo: <code>cargo install monaa-guard --locked</code>.</li>
-          <li><strong>Zero-Install Remote MCP + Auto-Hook Wire:</strong> Point clients directly to <code>https://monaa.dev/mcp</code> (Streamable HTTP, 9 tools; <code>https://monaa.tech/mcp</code> <code>v0.2.3</code> 4-tool edge) or run <code>monaa-guard setup --project</code> to wrap Antigravity, Claude Code (<code>PreToolUse</code>/<code>PostToolUse</code> hooks), and Codex CLI (<code>~/.codex/config.toml</code>) atomically with rollback (<code>--undo</code>).</li>
-          <li><strong>Identical p50 = 8&ndash;12 &micro;s / p99 = 23&ndash;37 &micro;s Wire Checks (0.0% Benign FP):</strong> Both agents share the same <code>-32020</code>/<code>-32022</code> wire gate (<code>2.21&ndash;2.78 ms</code> CLI hook spawn), <code>W3C traceparent</code> telemetry, and optional <code>ProByok</code> Cloud KV-Prefix Alignment + <code>-32021</code> pinning.</li>
-        </ul>
-      </section>
-
-      <section class="telemetry-strip" aria-label="Deterministic Runtime Guarantees">
-        <div class="gauge-card">
-          <div class="gauge-label">In-Process Wire Checks</div>
-          <div class="gauge-value" style="color: var(--brand-emerald);">8&ndash;12 &micro;s p50</div>
-          <div class="gauge-sub">p99 = 23&ndash;37 &micro;s &middot; 2.21&ndash;2.78 ms CLI hook &middot; 0.0% benign FP</div>
-        </div>
-        <div class="gauge-card">
-          <div class="gauge-label">Clean o200k_base Compaction</div>
-          <div class="gauge-value" style="color: var(--brand-sky);">78.3% / 4.60x</div>
-          <div class="gauge-sub">60.0% net w/ schema &middot; 81.90% / 5.52x bytes &middot; 99.01%&ndash;99.3% noisy logs</div>
-        </div>
-        <div class="gauge-card">
-          <div class="gauge-label">Runtime Custody</div>
-          <div class="gauge-value">0 Bytes Disk</div>
-          <div class="gauge-sub">100% BYOK · Zero outbound user LLM API keys</div>
-        </div>
-        <div class="gauge-card">
-          <div class="gauge-label">Cap Survival &amp; Verification</div>
-          <div class="gauge-value" style="color: var(--brand-cardinal);">6/6 &le; 8,000-tok</div>
-          <div class="gauge-sub">118/118 tests passing &middot; reproduce via ./bench.sh</div>
-        </div>
-      </section>
-
-      <section class="lanes-grid" aria-label="Sovereign Product Lanes">
-        <article class="surface-card featured">
-          <div>
-            <span class="card-eyebrow live">&bull; LIVE NOW (v0.2.3) &middot; UNLIMITED FREE LOCAL COMPACTOR + 7-DAY CLOUD TRIAL</span>
-            <h2>monaa-guard &mdash; Cut Bloat 78.3% (4.60x) &amp; Stop <code>.env</code> Leaks</h2>
-            <p>
-              Run the Apache-2.0 local token compactor (<code>v0.2.3</code>) with <strong>78.3% / 4.60x</strong> clean <code>o200k_base</code> token reduction (<code>60.0%</code> net w/ schema), <strong>81.90% / 5.52x</strong> clean byte compaction, <strong>99.01%&ndash;99.3%</strong> noisy build/tree log reduction, <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> in-process wire checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn), <code>6/6</code> <code>&le; 8,000</code>-token cap survival, and <code>0.0%</code> benign false positives (<code>118/118</code> tests &mdash; reproduce via <code>./bench.sh</code>) <strong>100% unlimited forever</strong>&mdash;then run <code>monaa-guard trial</code> for a <strong>7-day (<code>604_800_000</code> ms) activation-stamped</strong> Cloud KV-Prefix Alignment (<code>M-PrefixLock</code>) trial starting on your first cloud call, plus <strong>Day-1 Priority on Coming Soon MONAA Native AI Model</strong>.
-            </p>
-            <div class="code-strip">monaa-guard proxy --upstream "&lt;mcp&gt;" &amp;&amp; monaa-guard savings</div>
-            <div class="lane-media">
-              <div class="lane-media-bar">
-                <span>monaa-guard // 35s Cloud Moat &amp; Wire-Shield</span>
-                <span style="color:var(--brand-emerald);">78.3% / 4.60x Local (v0.2.3) &middot; p50 = 8&ndash;12 &micro;s &middot; -32022</span>
-              </div>
-              <video class="demo-video" controls playsinline preload="metadata" poster="/assets/poster-guard.jpg">
-                <source src="/assets/monaa-guard-moat.mp4" type="video/mp4">
-              </video>
-            </div>
-            <ul class="spec-list">
-              <li><strong>Unlimited Local Compactor ($0 Forever):</strong> Zero daily call caps; <code>78.3% / 4.60x</code> clean <code>o200k_base</code> token reduction (<code>60.0%</code> net w/ schema), <code>81.90% / 5.52x</code> clean byte compaction, <code>99.01%&ndash;99.3%</code> noisy logs, and <code>6/6</code> <code>&le; 8,000</code>-token cap survival + <code>monaa-guard savings</code>.</li>
-              <li><strong>7-Day Cloud Trial ($0 / &#8377;0 &mdash; Email Required):</strong> Clock starts ONLY on your 1st cloud call (Cloud KV-Prefix Alignment <code>M-PrefixLock</code> + <code>-32021</code> + <code>M-ReceiptWORM</code> + <strong>Day-1 MONAA Native AI Model Priority</strong>; DPDP &sect; 6 <code>SHA-256</code> only).</li>
-              <li><strong>Day-8 Smooth Stepdown:</strong> Keeps 100% unlimited free Apache-2.0 local compactor forever, or upgrade anytime: <strong>&#8377;999/mo | &#8377;10,190/yr</strong> Razorpay India (manual top-up, strictly no AutoPay) | <strong>$25/mo | $255/yr</strong> Lemon Squeezy Global.</li>
-              <li><strong>Offline Entitlement:</strong> Cryptographic <code>Ed25519</code> <code>MONAA_LICENSE_CERT</code> + cloud <code>WORM</code> verification receipts.</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a href="/guard/" class="btn-cardinal">Claim 7-Day Cloud Trial (/guard) &rarr;</a>
-            <a href="/assets/handbook.pdf" download="handbook.pdf" class="btn-outline">handbook.pdf &darr;</a>
-          </div>
-        </article>
-
-        <article class="surface-card">
-          <div>
-            <span class="card-eyebrow">KEYED ACCESS / WAITLIST · INSTITUTIONAL ENCLAVE</span>
-            <h2>monaa.dev &mdash; Institutional Microstructure Enclave</h2>
-            <p>
-              Keyed-access institutional quantitative microstructure intelligence executing exclusively in Pure Safe Native Rust volatile memory with strict non-custodial boundaries and cryptographic non-persistence attestations.
-            </p>
-            <div class="lane-media">
-              <div class="lane-media-bar">
-                <span>monaa.dev // 35s Institutional Enclave Moat</span>
-                <span style="color:var(--brand-sky);">&gt;$5,000 Keyed Enclave</span>
-              </div>
-              <video class="demo-video" controls playsinline preload="metadata" poster="/assets/poster-enclave.jpg">
-                <source src="/assets/monaa-enclave-moat.mp4" type="video/mp4">
-              </video>
-            </div>
-            <ul class="spec-list">
-              <li><strong>Access Control:</strong> Constant-time token verification &amp; sequential statutory + DPDP consent gates.</li>
-              <li><strong>Zero-Retention RAM:</strong> Cryptographically ephemeral session evaluation with HMAC non-persistence proofs.</li>
-              <li><strong>Impersonal Software Only:</strong> Strictly descriptive software analytics &mdash; zero execution custody or bespoke advice.</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a href="https://monaa.dev" target="_blank" rel="noopener noreferrer" class="btn-outline">Enter monaa.dev Portal &#8599;</a>
-            <a href="/legal.html" class="btn-outline">Read Full Legal Charter &rarr;</a>
-          </div>
-        </article>
-      </section>
-
-      <section class="lanes-grid" id="capabilities" aria-label="Original MONAA IP vs Compatible Ecosystem Tools">
-        <article class="surface-card featured">
-          <div>
-            <span class="card-eyebrow live">LANE A &middot; 100% ORIGINAL MONAA IP (`MONAA` / `M-` BRANDED)</span>
-            <h2>Proprietary MONAA Capabilities</h2>
-            <p>Exclusively architected in-house by Monaa Systems and Research Inc. (zero third-party code rebranded).</p>
-            <ul class="spec-list">
-              <li><strong>MONAA Spec-Lock:</strong> Deterministic prototype scaffolder (<code>0</code> quota).</li>
-              <li><strong>MONAA Token-Compactor:</strong> Unlimited local <code>stdio</code> <code>78.3% / 4.60x</code> clean <code>o200k_base</code> token reduction (<code>60.0%</code> net w/ schema), <code>81.90% / 5.52x</code> clean byte compaction, <code>99.01%&ndash;99.3%</code> noisy logs, <code>6/6</code> <code>&le; 8,000</code>-token cap survival, <code>118/118</code> tests (<code>./bench.sh</code>) + <code>monaa-guard savings</code> card.</li>
-              <li><strong>MONAA Drift-Zero:</strong> Self-watching anti-hallucination gate.</li>
-              <li><strong>MONAA Wire-Shield:</strong> <code>p50 = 8&ndash;12 &micro;s</code> / <code>p99 = 23&ndash;37 &micro;s</code> in-process wire checks (<code>2.21&ndash;2.78 ms</code> CLI hook spawn) for MCP <code>2026-07-28</code> <code>-32020</code>/<code>-32022</code> firewall (blocks <code>.env</code> reads, <code>rm -rf</code>, symlink escapes; <code>0.0%</code> benign FP).</li>
-              <li><strong>M-PrefixLock:</strong> <code>ProByok</code> Cloud KV-Prefix Alignment canonicalizer (<code>$0.1172 -&gt; $0.0066/1M</code> across <code>190.37M</code> audited tokens).</li>
-              <li><strong>M-ReceiptWORM:</strong> <code>ProByok</code> signed tamper-evident execution proofs.</li>
-              <li><strong>M-SafeRust:</strong> <code>#![forbid(unsafe_code)]</code> deterministic engineering profile.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="surface-card">
-          <div>
-            <span class="card-eyebrow">LANE B &middot; UPSTREAM ATTRIBUTION RETAINED AS-IS</span>
-            <h2>Compatible Third-Party Ecosystem Tools</h2>
-            <p>Respective MIT / Apache-2.0 / Upstream Licenses &mdash; zero <code>MONAA</code> or <code>M-</code> rebranding over others&rsquo; open-source work.</p>
-            <ul class="spec-list">
-              <li><strong>Everything Claude Code (ECC):</strong> Modular coding &amp; verification skills (<code>MIT</code>).</li>
-              <li><strong>Model Context Protocol Filesystem/Git:</strong> Standard community MCP servers guarded via stdio (<code>MIT</code>).</li>
-              <li><strong>Remotion:</strong> Programmatic React video composition engine (Upstream License).</li>
-              <li><strong>Playwright:</strong> Cross-browser E2E testing automation (<code>Apache-2.0</code>).</li>
-              <li><strong>Twenty CRM MCP:</strong> Extensible open-source CRM connector isolated via stdio/HTTP boundary.</li>
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section class="surface-card" id="founder" style="margin-bottom: 1.75rem;" aria-label="Founder and Systems Architect">
-        <div>
-          <span class="card-eyebrow">FOUNDER &amp; SYSTEMS ARCHITECT</span>
-          <h2>The Story Behind MONAA &mdash; Aniruddha Roy</h2>
-          <p style="margin-bottom: 0.75rem;">
-            Trained in Intellectual Property Honours Law (KIIT) and pursuing an LLM at WBNUJS, Aniruddha confronted a hard truth while building high-frequency Rust infrastructure and patent-pending NLP (<code>App No. 202631119222</code>): LLMs narrate convincingly even when they hallucinate, leak secrets, or blow up API budgets. Instead of trusting prompts, he engineered <code>monaa-guard</code>&mdash;a <code>#![forbid(unsafe_code)]</code> Rust MCP <code>2026-07-28</code> firewall that enforces deterministic rules before any agent action executes.
-          </p>
-        </div>
-        <div class="card-actions">
-          <a href="https://www.linkedin.com/company/monaa-systems-research/" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn (MONAA Systems &amp; Research) &#8599;</a>
-          <a href="https://github.com/monaa-research" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub (monaa-research) &#8599;</a>
-        </div>
-      </section>
-
-      <section class="legal-frame" aria-label="Statutory Safe-Harbor and IP Restrictions">
-        <span class="legal-section-title">1. Impersonal Software Safe-Harbor (Lowe v. SEC · MiCA Art. 68 · SEBI)</span>
-        <p>
-          <strong>Pure Software Publisher / Non-Clinical / Non-Advisory Scope:</strong> Monaa Systems and Research Inc. is an impersonal computational software publisher. This site and associated binaries qualify for the publisher exclusion under the U.S. Investment Advisers Act of 1940 &sect; 202(a)(11)(D) (<code>15 U.S.C. &sect; 80b-2(a)(11)(D)</code>) and <em><strong>Lowe v. SEC</strong></em>, 472 U.S. 181 (1985), EU <strong>MiCA</strong> Regulation (EU) 2023/1114 Art. 68 &amp; <strong>DORA</strong>, CFTC Rule 4.14(a)(9), and <strong>SEBI</strong> impersonal software safe-harbor principles. MONAA does not provide investment, financial, legal, medical, or clinical advice, and does not custody user funds or LLM API secrets.
-        </p>
-
-        <span class="legal-section-title">2. Unbundled Privacy &amp; Data Governance (DPDP Act 2023 &sect; 6 / GDPR Art. 7)</span>
-        <p>
-          In accordance with India's <strong>Digital Personal Data Protection Act, 2023 &sect; 6</strong> and <strong>GDPR Art. 7</strong>, free and Pro workflows operate on an explicit <strong>Zero-Retention Volatile RAM</strong> architecture: client LLM keys and private source files never leave your machine under <code>100% BYOK</code> custody, and optional cloud schema verification processes strictly transient metadata/SHA-256 digests without persistent prompt storage.
-        </p>
-
-        <span class="legal-section-title">3. No Reverse Engineering · Open Reproducible Benchmarks · No Model Distillation</span>
-        <p>
-          Access to closed cloud endpoints (<code>M-PrefixLock</code>, <code>monaa-billing</code>, and <code>monaa.dev</code>) is conditioned upon strict adherence to <strong>No Reverse Engineering</strong> (no binary disassembly, symbol scraping, MITM interception, or symlink/path evasion of closed cloud engines), <strong>Open Reproducible Benchmarks (Apache-2.0 <code>./bench.sh</code>)</strong> for public local tooling, and <strong>No Model Distillation</strong> (automated oracle/schema probing &gt;30 requests/minute is automatically throttled <code>429 Too Many Requests</code> and flagged in WORM audit logs).
-        </p>
-      </section>
-
-      <footer class="footer-bar">
-        <span>&copy; 2026 Monaa Systems and Research Inc. (Delaware C-Corp) &middot; #![forbid(unsafe_code)]</span>
-        <span>
-          <a href="/guard/">/guard</a> &middot;
-          <a href="https://monaa.dev" target="_blank" rel="noopener noreferrer">monaa.dev</a> &middot;
-          <a href="https://www.linkedin.com/company/monaa-systems-research/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot;
-          <a href="https://github.com/monaa-research" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
-          <a href="/legal.html">Legal Charter</a> &middot;
-          <a href="/llms.txt">llms.txt</a> &middot;
-          <a href="mailto:contact@monaa.tech">contact@monaa.tech</a>
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:0.5rem;">
-          <a href="https://serverdex.io/server/io-github-monaa-research-monaa-guard?utm_source=badge" target="_blank" rel="noopener"><img src="https://serverdex.io/brand/badge-light.svg" alt="monaa-guard — listed on Serverdex" width="123" height="40" loading="lazy" /></a>
-        </span>
-      </footer>
-    </main>
+  <div class="announcement">
+    <span>monaa-guard v0.2.3 · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
   </div>
 
-  <script>
-    (function () {
-      const btn = document.getElementById('themeToggleBtn');
-      if (btn) {
-        btn.addEventListener('click', function () {
-          const root = document.documentElement;
-          const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-          root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
-        });
-      }
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand page-link" href="#page:Home" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="page-link" href="#page:Product">Product</a>
+        <a class="page-link" href="#page:Install">Install</a>
+        <a class="page-link" href="#page:Benchmarks">Benchmarks</a>
+        <a class="page-link" href="#page:Pricing">Pricing</a>
+        <a class="page-link" href="#page:Docs">Docs</a>
+        <a class="page-link" href="#page:Company">Company</a>
+      </div>
+      <div class="nav-actions">
+        <a class="icon-link" href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener" aria-label="View monaa-guard on GitHub">
+          <svg class="ico"><use href="#github"/></svg>
+        </a>
+        <a class="btn btn-primary btn-small page-link" href="#page:Install">Install free</a>
+        <button class="mobile-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+          <svg class="ico"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-      const SIM_FIXTURES = {
-        "1": `$ monaa-guard init "FHIR Prior-Auth Prototype"
+  <main id="main">
+    <section id="Home">
+      <div class="page active" data-page="Home">
+        <section class="container hero">
+          <div class="hero-copy">
+            <div class="eyebrow">Free, local and Apache-2.0</div>
+            <h1>Make your AI coding access go <span>further.</span></h1>
+            <p class="lede">Strip context bloat and block dangerous tool calls on your machine, so free tiers last longer and BYOK costs stay under your control.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary page-link" href="#page:Install">Install free <svg class="ico"><use href="#arrow"/></svg></a>
+              <a class="btn btn-secondary page-link" href="#page:Benchmarks">See reproducible evidence</a>
+            </div>
+            <div class="proof-line">
+              <span>$0 forever local path</span>
+              <span>No card</span>
+              <span>0 outbound LLM keys</span>
+              <span>Pure Safe Rust · 129/129 tests</span>
+            </div>
+          </div>
+          <div class="terminal" aria-label="Interactive monaa-guard installation and Remote MCP demonstration">
+            <div class="terminal-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <div class="hero-term-tabs" role="tablist" aria-label="Hero quickstart modes">
+                <span class="hero-term-slider" id="heroTermSlider" aria-hidden="true"></span>
+                <button type="button" class="hero-term-tab active" data-hero-tab="local" role="tab" aria-selected="true">Local CLI</button>
+                <button type="button" class="hero-term-tab" data-hero-tab="remote" role="tab" aria-selected="false">Remote MCP · 0 Install</button>
+              </div>
+              <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="heroCommand">Copy</button>
+            </div>
+            <div class="terminal-body">
+              <div class="hero-term-panel active" data-hero-panel="local" role="tabpanel">
+                <div class="terminal-command">
+                  <code id="heroCommand"><span class="prompt">$</span> curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+                </div>
+                <div id="demoOutput">
+                  <div><span class="ok">✓</span> installed monaa-guard v0.2.3</div>
+                  <div><span class="ok">✓</span> local LLM key custody: 0 keys transmitted</div>
+                  <div><span class="ok">✓</span> .env and destructive-command policy active</div>
+                  <br>
+                  <div class="dim">Pinned clean token corpus</div>
+                  <div class="demo-meter"><span></span></div>
+                  <div><span class="ok">78.3%</span> token reduction · <span class="warn">4.60x</span></div>
+                </div>
+                <button type="button" class="copy-btn" id="runDemo" style="margin-top:15px;padding:8px 11px">Run doctor demo</button>
+              </div>
+              <div class="hero-term-panel" data-hero-panel="remote" role="tabpanel">
+                <div class="remote-endpoint-pill">
+                  <span>Streamable HTTP:</span>
+                  <code>https://monaa.dev/mcp</code>
+                  <b>9 tools</b>
+                </div>
+                <div class="terminal-prompt-box">
+                  <div class="terminal-prompt-head">
+                    <span>1-Click Copy Prompt</span>
+                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt">Copy prompt</button>
+                  </div>
+                  <pre class="terminal-prompt-text" id="heroRemotePrompt">Connect to https://monaa.dev and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a sample build log via monaa_compact_payload.</pre>
+                </div>
+                <div><span class="ok">✓</span> <code>monaa_doctor</code> · 10 µs p50 wire check · 0 keys sent</div>
+                <div><span class="ok">✓</span> <code>monaa_check_command_safety</code> · BLOCK (-32022) <code>WIRE-CMD-DESTRUCTIVE-RM</code></div>
+                <div><span class="ok">✓</span> <code>monaa_compact_payload</code> · deterministic bloat stripped, errors kept</div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-{
-  "status": "scaffold_ready",
-  "quota_spent": 0,
-  "generated_files": ["SPEC.md", "TASKS.md", "SKILL.md", ".mcp.json", "monaa-guard.toml"],
-  "upstream_route": "stdio -> monaa-guard proxy (fail-closed, W3C traceparent enforced)"
-}`,
-        "2": `// Outbound JSON-RPC 2.0 Wire Request (blocked in-process at p50 = 8–12 µs / p99 = 23–37 µs, 0 outbound bytes)
-{
-  "jsonrpc": "2.0",
-  "id": 42,
-  "method": "tools/call",
-  "params": {
-    "name": "read_file",
-    "arguments": { "path": ".env" },
-    "_meta": { "mcp_method": "tools/call", "mcp_name": "read_file", "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01" }
+        <section class="container compaction-viz-wrap" aria-label="Interactive workload and cost compaction visualizer">
+          <div class="compaction-viz" id="compactionViz" data-state="with" data-workload="clean" style="--keep-ratio:0.217;">
+            <div class="compaction-viz-head">
+              <div>
+                <div class="eyebrow">How your token budget moves</div>
+                <h2>Shrink input waste. Keep full thinking.</h2>
+                <p>Select a corpus workload and daily turn volume to watch the deterministic waste collapse.</p>
+              </div>
+              <div class="viz-toggle" role="group" aria-label="Compaction comparison mode">
+                <button type="button" class="viz-toggle-btn" data-viz-mode="without" aria-pressed="false">Without monaa-guard</button>
+                <button type="button" class="viz-toggle-btn" data-viz-mode="with" aria-pressed="true">With monaa-guard</button>
+              </div>
+            </div>
+            <div class="viz-controls">
+              <div class="viz-workloads" role="group" aria-label="Workload presets">
+                <button type="button" class="viz-pill" data-workload="clean" aria-pressed="true">Clean Code &amp; Lockfiles · 78.3% cut</button>
+                <button type="button" class="viz-pill" data-workload="diff" aria-pressed="false">Git Diffs · 66.1% cut</button>
+                <button type="button" class="viz-pill" data-workload="logs" aria-pressed="false">Noisy Build Logs · 99.3% cut</button>
+              </div>
+              <label class="viz-slider-wrap" for="vizTurnsSlider">
+                <span>Turns/day:</span>
+                <input class="viz-slider" id="vizTurnsSlider" type="range" min="50" max="2000" step="50" value="300">
+                <span class="mono-num" id="vizTurnsLabel">300</span>
+              </label>
+            </div>
+            <div class="viz-rows">
+              <div class="viz-row">
+                <div class="viz-row-top">
+                  <span class="viz-label">Input Context</span>
+                  <span class="viz-stat" id="vizInputStat">
+                    <span class="badge-pass">21.7%</span> · 78.3% waste stripped · <span class="badge-pass">6/6 &lt;= 8K pass</span>
+                  </span>
+                </div>
+                <div class="viz-track" aria-hidden="true">
+                  <div class="viz-bar-waste" id="vizBarWaste"></div>
+                  <div class="viz-bar-kept" id="vizBarKept"></div>
+                </div>
+              </div>
+              <div class="viz-row">
+                <div class="viz-row-top">
+                  <span class="viz-label">Model Thinking / Output</span>
+                  <span class="viz-stat">100% Unthrottled</span>
+                </div>
+                <div class="viz-track viz-track--output" aria-hidden="true">
+                  <div class="viz-bar-fill viz-bar-fill--output"></div>
+                </div>
+                <p class="viz-note"><strong>We never cap output tokens</strong>—we strip input waste so AI does its full thinking for less.</p>
+              </div>
+            </div>
+            <div class="viz-kpis" aria-live="polite">
+              <div class="viz-kpi">
+                <span>Daily Input Sent</span>
+                <strong id="vizKpiTokens">520,800 tok</strong>
+                <small id="vizKpiRawSub">down from 2,400,000 raw tok/day</small>
+              </div>
+              <div class="viz-kpi">
+                <span>Est. Input Savings / Day</span>
+                <strong id="vizKpiSavings">$5.64 / day</strong>
+                <small id="vizKpiMonthly">$169.13 / mo @ $3/1M input</small>
+              </div>
+              <div class="viz-kpi">
+                <span>Waste Stripped / Month</span>
+                <strong id="vizKpiStripped">56.4M tok</strong>
+                <small>0 output tokens capped</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container wire-gate-wrap" aria-label="Interactive 10 microsecond wire-gate trace tester">
+          <div class="wire-gate" id="wireGateTester">
+            <div class="wire-gate-head">
+              <div>
+                <div class="eyebrow">10 µs wire-gate tester</div>
+                <h2>Fail closed before risky tools execute.</h2>
+              </div>
+              <div class="wire-chips" role="group" aria-label="Sample commands to test">
+                <button type="button" class="wire-chip" data-wire-cmd="env" aria-pressed="true"><code>cat .env</code></button>
+                <button type="button" class="wire-chip" data-wire-cmd="rm" aria-pressed="false"><code>rm -rf /</code></button>
+                <button type="button" class="wire-chip" data-wire-cmd="cargo" aria-pressed="false"><code>cargo test --locked</code></button>
+              </div>
+            </div>
+            <div class="wire-trace">
+              <div class="wire-node is-step" id="wireNode1">
+                <small>1. Tool Call</small>
+                <strong id="wireCmdDisplay">bash("cat .env")</strong>
+              </div>
+              <div class="wire-arrow is-block" id="wireArrow1" aria-hidden="true">&rarr;</div>
+              <div class="wire-node is-halt" id="wireNode2">
+                <small>2. LocalWireGuard</small>
+                <strong>10 µs in-process scan</strong>
+              </div>
+              <div class="wire-arrow" id="wireArrow2" aria-hidden="true">&rarr;</div>
+              <div class="wire-node is-block" id="wireNode3">
+                <small>3. Deterministic Verdict</small>
+                <strong id="wireVerdictDisplay">BLOCK -32022</strong>
+              </div>
+            </div>
+            <p class="wire-meta" id="wireMetaDisplay">Rule: WIRE-PATH-SECRET-ENV · matched span `.env` · 0 outbound LLM keys, 0 shell execution.</p>
+          </div>
+        </section>
+
+        <section class="trust-strip" aria-label="Verified product facts">
+          <div class="container trust-grid">
+            <div class="trust-item"><strong>78.3%</strong><span>clean-token reduction on pinned corpus</span></div>
+            <div class="trust-item"><strong>8–12 µs</strong><span>p50 in-process wire checks</span></div>
+            <div class="trust-item"><strong>6 / 6</strong><span>fixtures kept at or below 8,000 tokens</span></div>
+            <div class="trust-item"><strong>0 keys</strong><span>outbound user LLM keys</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">The access problem</div>
+              <h2>You should not need a bigger AI plan just to send less waste.</h2>
+              <p class="lede">Lockfiles, build logs, repeated output and directory trees consume the same context budget as useful code. monaa-guard removes deterministic bloat before it reaches the model.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#compress"/></svg></div>
+                <h3>Keep useful context</h3>
+                <p>Compact code, diffs, lockfiles and noisy logs without shipping your private repository to a hosted compression service.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#shield"/></svg></div>
+                <h3>Stop mistakes before execution</h3>
+                <p>Fail closed on sensitive-file reads, destructive shell commands and symlink escapes at the local tool boundary.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#key"/></svg></div>
+                <h3>Keep custody of your keys</h3>
+                <p>Use your existing model account. The local path sends zero user LLM API keys to MONAA and requires no credit card.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-blue">
+          <div class="container">
+            <div class="section-head center">
+              <div class="eyebrow" style="justify-content:center">Three steps</div>
+              <h2>Install once. Guard every supported agent.</h2>
+            </div>
+            <div class="grid-3 steps">
+              <article class="step">
+                <h3>Install the verified binary</h3>
+                <p>Use the shell script, PowerShell or Cargo. No Python runtime is required.</p>
+                <code>cargo install monaa-guard</code>
+              </article>
+              <article class="step">
+                <h3>Wire your project</h3>
+                <p>Create project hooks and guarded MCP configuration with a reversible setup command.</p>
+                <code>monaa-guard setup --project</code>
+              </article>
+              <article class="step">
+                <h3>Verify and measure</h3>
+                <p>Check policy health, local latency and context savings from your own workload.</p>
+                <code>monaa-guard doctor &amp;&amp; monaa-guard savings</code>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">Measured, not implied</div>
+              <h2>Every headline number has a scope.</h2>
+              <p class="lede">The published corpus separates clean source material, noisy logs, in-process checks and process-spawn overhead. Your results will depend on workload mix.</p>
+            </div>
+            <div class="grid-4" style="margin-bottom:22px">
+              <div class="metric"><b>4.60x</b><span>clean o200k_base token multiplier</span><small>78.3% reduction before schema overhead.</small></div>
+              <div class="metric"><b>5.52x</b><span>clean byte multiplier</span><small>105,650 B reduced to 19,126 B.</small></div>
+              <div class="metric"><b>99.3%</b><span>noisy-log token reduction</span><small>Reported separately from clean code.</small></div>
+              <div class="metric"><b>2.21–2.78 ms</b><span>CLI hook process spawn</span><small>Never conflated with in-process checks.</small></div>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>Clean code</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><strong>86.0%</strong></div>
+              <div class="bar-row"><span>Git diff</span><div class="bar-track"><div class="bar-fill blue" style="width:66.1%"></div></div><strong>66.1%</strong></div>
+              <div class="bar-row"><span>Cargo.lock</span><div class="bar-track"><div class="bar-fill green" style="width:82.8%"></div></div><strong>82.8%</strong></div>
+              <p class="micro" style="margin:16px 0 0">Pinned synthetic claims corpus · o200k_base tokens · reproduce with ./bench.sh</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-green">
+          <div class="container">
+            <div class="section-head center">
+              <div class="eyebrow" style="justify-content:center">Choose your path</div>
+              <h2>Start free. Add cloud controls only if they earn their place.</h2>
+            </div>
+            <div class="grid-2">
+              <article class="card path-card recommended">
+                <span class="tag red">Recommended starting point</span>
+                <h3 style="font-size:28px;margin-top:18px">Free local</h3>
+                <p>Unlimited local compaction and wire protection for individual developers and open-source teams.</p>
+                <ul class="check-list">
+                  <li>$0 forever with no daily call cap</li>
+                  <li>Private source and LLM keys remain local</li>
+                  <li>Apache-2.0 core with reproducible benchmarks</li>
+                  <li>Claude Code, Cursor, Codex CLI and Antigravity workflows</li>
+                </ul>
+                <a class="btn btn-primary page-link" href="#page:Install">Install free</a>
+              </article>
+              <article class="card path-card">
+                <span class="tag green">Optional</span>
+                <h3 style="font-size:28px;margin-top:18px">Cloud Pro</h3>
+                <p>Add KV-prefix alignment, schema pinning and tamper-evident receipts while keeping your own LLM keys.</p>
+                <ul class="check-list">
+                  <li>Seven-day trial starts on the first cloud call</li>
+                  <li>No loss of the free local path after the trial</li>
+                  <li>India manual payment with no AutoPay</li>
+                  <li>Global merchant-of-record billing</li>
+                </ul>
+                <a class="btn btn-secondary page-link" href="#page:Pricing">Compare pricing</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="cta-band">
+              <div>
+                <h2>Use more of the AI access you already have.</h2>
+                <p>Install locally in about ten seconds. No account or payment card required.</p>
+              </div>
+              <a class="btn page-link" href="#page:Install">Get monaa-guard <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="Product">
+      <div class="page" data-page="Product">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">monaa-guard</div>
+            <h1>One local boundary between your agents and costly mistakes.</h1>
+            <p class="lede">monaa-guard combines deterministic context compaction with a fail-closed MCP and tool-call firewall, built in Pure Safe Rust.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary page-link" href="#page:Install">Install free</a>
+              <a class="btn btn-secondary" href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener">Inspect the source</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-dark">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow" style="color:#8AB4F2">Local execution path</div>
+              <h2>Useful output passes. Bloat and blocked actions do not.</h2>
+            </div>
+            <div class="diagram">
+              <div class="flow">
+                <div class="flow-node"><strong>AI coding agent</strong><span>Claude Code · Cursor · Codex · Antigravity</span></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node" style="border-color:#CB171E"><strong>monaa-guard</strong><span>compact · inspect · fail closed</span></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node"><strong>Tools and model</strong><span>local MCP · filesystem · your BYOK provider</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">Core capabilities</div>
+              <h2>Four controls, one installation.</h2>
+            </div>
+            <div class="grid-4">
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#compress"/></svg></div>
+                <h3>Local compactor</h3>
+                <p>Folds deterministic bloat in source, diffs, lockfiles, directory trees and repeated build output.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#shield"/></svg></div>
+                <h3>Wire-Shield</h3>
+                <p>Blocks configured sensitive-file reads, destructive commands and canonicalised path escapes before execution.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#terminal"/></svg></div>
+                <h3>Agent hooks</h3>
+                <p>Wires PreToolUse and PostToolUse controls into supported coding agents with an undo path.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon"><svg class="ico"><use href="#key"/></svg></div>
+                <h3>BYOK custody</h3>
+                <p>Your LLM API credentials remain under your control. The local path transmits zero user LLM keys.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-blue">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">Before and after</div>
+              <h2>Replace prompt luck with a deterministic boundary.</h2>
+            </div>
+            <table class="comparison">
+              <thead><tr><th>Problem</th><th>Without a local guard</th><th>With monaa-guard Free</th><th>Optional Cloud Pro</th></tr></thead>
+              <tbody>
+                <tr><td>Context bloat</td><td>Raw dumps enter the model window.</td><td>Local deterministic compaction.</td><td>Adds KV-prefix alignment.</td></tr>
+                <tr><td>Sensitive files</td><td>Depends on agent instructions.</td><td>Policy checked before tool execution.</td><td>Signed verification receipts.</td></tr>
+                <tr><td>Schema changes</td><td>May pass silently mid-session.</td><td>Local project configuration.</td><td>Strict post-handshake schema pinning.</td></tr>
+                <tr><td>LLM keys</td><td>Depends on the proxy used.</td><td>Zero keys sent to MONAA.</td><td>100% BYOK remains in place.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container grid-2">
+            <div>
+              <div class="eyebrow">Clear software boundary</div>
+              <h2>Open local core. Optional closed cloud controls.</h2>
+              <p class="lede">The free local compactor and firewall are independently usable. Pro features do not turn the local product into a time-limited demo.</p>
+            </div>
+            <div>
+              <div class="value"><b>Apache-2.0 local path</b><p>Inspect, reproduce and run the core locally with no subscription.</p></div>
+              <div class="value"><b>Closed Cloud Pro path</b><p>M-PrefixLock, schema pinning and M-ReceiptWORM are optional paid controls.</p></div>
+              <div class="value"><b>Third-party attribution retained</b><p>Compatible ecosystem tools keep their own names and upstream licences.</p></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="Install">
+      <div class="page" data-page="Install">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">Install locally</div>
+            <h1>Start protecting your AI coding workflow in one command.</h1>
+            <p class="lede">Choose your platform or ask your coding agent to install and configure monaa-guard in the current project.</p>
+          </div>
+        </section>
+
+        <section class="section-sm">
+          <div class="container">
+            <div class="tabs" role="tablist" aria-label="Installation options">
+              <button type="button" class="tab active" data-tab="mac" role="tab">macOS / Linux</button>
+              <button type="button" class="tab" data-tab="windows" role="tab">Windows</button>
+              <button type="button" class="tab" data-tab="cargo" role="tab">Cargo</button>
+              <button type="button" class="tab" data-tab="agent" role="tab">Ask your agent</button>
+            </div>
+            <div class="tab-panel active" data-panel="mac">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="macInstall">Copy</button><pre id="macInstall">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</pre></div>
+            </div>
+            <div class="tab-panel" data-panel="windows">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="winInstall">Copy</button><pre id="winInstall">irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</pre></div>
+            </div>
+            <div class="tab-panel" data-panel="cargo">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="cargoInstall">Copy</button><pre id="cargoInstall">cargo install monaa-guard --locked</pre></div>
+            </div>
+            <div class="tab-panel" data-panel="agent">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="agentInstall">Copy</button><pre id="agentInstall">Install and set up https://github.com/monaa-research/monaa-guard in this project, wrap our MCP servers with monaa-guard proxy, and run monaa-guard doctor.</pre></div>
+            </div>
+            <p class="micro" style="margin-top:13px">Review downloaded scripts before executing them when required by your organisation's security policy.</p>
+          </div>
+        </section>
+
+        <section class="section section-blue">
+          <div class="container">
+            <div class="section-head"><div class="eyebrow">Project setup</div><h2>Configure, verify, measure.</h2></div>
+            <div class="grid-3 steps">
+              <article class="step"><h3>Wire the project</h3><p>Create supported hooks and local MCP configuration.</p><code>monaa-guard setup --project</code></article>
+              <article class="step"><h3>Check health</h3><p>Confirm key custody, policies and measured local latency.</p><code>monaa-guard doctor</code></article>
+              <article class="step"><h3>See your impact</h3><p>Print the savings card based on your own local activity.</p><code>monaa-guard savings</code></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head"><div class="eyebrow">Supported workflows</div><h2>Use the agent you already know.</h2></div>
+            <div class="grid-2">
+              <article class="card client"><div class="client-mark">CC</div><div><h3>Claude Code</h3><p>Use native PreToolUse and PostToolUse hooks or route an MCP server through the local proxy.</p></div></article>
+              <article class="card client"><div class="client-mark">CU</div><div><h3>Cursor</h3><p>Add the guarded tools server to your project-level MCP configuration.</p></div></article>
+              <article class="card client"><div class="client-mark">CX</div><div><h3>Codex CLI</h3><p>Configure the local proxy or Streamable HTTP endpoint in your Codex MCP settings.</p></div></article>
+              <article class="card client"><div class="client-mark">AG</div><div><h3>Antigravity</h3><p>Use local MCP configuration and shared project state under the same deterministic policy boundary.</p></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-dark">
+          <div class="container grid-2">
+            <div>
+              <div class="eyebrow" style="color:#8AB4F2">Expected check</div>
+              <h2>Know what success looks like.</h2>
+              <p class="lede">Run the doctor after installation. Numbers must be measured on your host rather than copied from the public benchmark.</p>
+            </div>
+            <div class="code-box" style="border:1px solid #383834">
+              <pre><span style="color:#8AB4F2">$</span> monaa-guard doctor
+
+<span style="color:#6EE7B7">PASS</span> local binary found
+<span style="color:#6EE7B7">PASS</span> policy loaded
+<span style="color:#6EE7B7">PASS</span> outbound LLM keys: 0
+<span style="color:#6EE7B7">PASS</span> project hooks detected
+
+Run: monaa-guard savings</pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="Benchmarks">
+      <div class="page" data-page="Benchmarks">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">Reproducible evidence</div>
+            <h1>Benchmarks you can inspect, rerun and disagree with.</h1>
+            <p class="lede">Every claim below is scoped to a pinned synthetic fixture, tokenizer, measurement path and public manifest. Production savings will vary.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener">Open benchmark source</a></div>
+          </div>
+        </section>
+
+        <section class="section-sm">
+          <div class="container grid-4">
+            <div class="metric"><b>78.3%</b><span>clean token reduction</span><small>4.60x on o200k_base.</small></div>
+            <div class="metric"><b>60.0%</b><span>net token reduction</span><small>After 5,786-token tool schema.</small></div>
+            <div class="metric"><b>81.90%</b><span>clean byte reduction</span><small>5.52x aggregate.</small></div>
+            <div class="metric"><b>6 / 6</b><span>cap survival</span><small>At or below 8,000 tokens.</small></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head"><div class="eyebrow">Pinned corpus</div><h2>Clean fixtures are reported separately from noisy logs.</h2></div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Fixture</th><th>Raw bytes</th><th>Compacted bytes</th><th>Byte reduction</th><th>Multiplier</th></tr></thead>
+                <tbody>
+                  <tr><td>clean_code_sample.rs</td><td>33,047</td><td>4,335</td><td>86.88%</td><td>7.62x</td></tr>
+                  <tr><td>clean_git_diff_sample.patch</td><td>33,396</td><td>10,785</td><td>67.71%</td><td>3.10x</td></tr>
+                  <tr><td>clean_cargo_lock_sample.lock</td><td>39,207</td><td>4,006</td><td>89.78%</td><td>9.79x</td></tr>
+                  <tr><td><strong>Clean-suite aggregate</strong></td><td><strong>105,650</strong></td><td><strong>19,126</strong></td><td><strong>81.90%</strong></td><td><strong>5.52x</strong></td></tr>
+                  <tr><td>noisy_cargo_build.log</td><td>14,538</td><td>194</td><td>98.67%</td><td>74.94x</td></tr>
+                  <tr><td>noisy_tree_listing.txt</td><td>18,796</td><td>137</td><td>99.27%</td><td>137.20x</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="micro" style="margin-top:14px">Manifest SHA-256: 105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</p>
+          </div>
+        </section>
+
+        <section class="section section-blue">
+          <div class="container">
+            <div class="section-head"><div class="eyebrow">Latency scope</div><h2>In-process checks and CLI startup are different measurements.</h2></div>
+            <div class="grid-3">
+              <article class="card"><h3>8–12 µs p50</h3><p>Persistent-process LocalWireGuard policy checks on published release runs.</p></article>
+              <article class="card"><h3>23–37 µs p99</h3><p>Tail latency for the same in-process wire-check scope.</p></article>
+              <article class="card"><h3>2.21–2.78 ms</h3><p>Fresh operating-system process startup for a CLI hook. This is not described as microsecond latency.</p></article>
+            </div>
+            <div class="notice" style="margin-top:20px">The retired 6–9 µs payload-compaction claim was not reproduced on the current tree. Current measured in-process payload compaction is 154–165 µs p50 and 250–316 µs p99 for 14.5–39 KiB workloads.</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container grid-2">
+            <div>
+              <div class="eyebrow">Run it yourself</div>
+              <h2>The benchmark is part of the product evidence.</h2>
+              <p class="lede">Clone the repository, inspect the pinned manifest, use a release build and compare the generated output with the published record.</p>
+            </div>
+            <div class="code-box"><button type="button" class="copy-btn" data-copy="benchCommand">Copy</button><pre id="benchCommand">git clone https://github.com/monaa-research/monaa-guard
+cd monaa-guard
+./bench.sh</pre></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="Pricing">
+      <div class="page" data-page="Pricing">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">Pricing</div>
+            <h1>Free local protection is the product, not a teaser.</h1>
+            <p class="lede">Use local compaction and the firewall forever without a card. Try cloud controls for seven days, then return to the free path or upgrade.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container pricing-grid">
+            <article class="price-card featured">
+              <span class="tag red">Start here</span>
+              <h3 style="margin-top:18px">Free local</h3>
+              <div class="price">$0 <small>forever</small></div>
+              <p class="price-note">Unlimited local calls. No daily cap and no payment card.</p>
+              <ul class="check-list">
+                <li>Local context compactor</li>
+                <li>Fail-closed Wire-Shield</li>
+                <li>Project hooks and MCP proxy</li>
+                <li>Doctor and savings reports</li>
+                <li>Apache-2.0 local core</li>
+              </ul>
+              <a class="btn btn-primary page-link" href="#page:Install">Install free</a>
+            </article>
+            <article class="price-card">
+              <span class="tag">India · No AutoPay</span>
+              <h3 style="margin-top:18px">Cloud Pro</h3>
+              <div class="price">₹9 <small>first 30 days</small></div>
+              <p class="price-note">Then ₹999 per 30 days or ₹10,190 per year, paid manually.</p>
+              <ul class="check-list">
+                <li>Everything in Free local</li>
+                <li>M-PrefixLock KV alignment</li>
+                <li>Strict schema pinning</li>
+                <li>Tamper-evident receipts</li>
+                <li>Manual Razorpay renewal</li>
+              </ul>
+              <a class="btn btn-secondary" href="https://monaa.tech/guard">Start seven-day trial</a>
+            </article>
+            <article class="price-card">
+              <span class="tag">Global · USD</span>
+              <h3 style="margin-top:18px">Cloud Pro</h3>
+              <div class="price">$3.90 <small>month one</small></div>
+              <p class="price-note">Then $25 per month or $255 per year through the merchant of record.</p>
+              <ul class="check-list">
+                <li>Everything in Free local</li>
+                <li>M-PrefixLock KV alignment</li>
+                <li>Strict schema pinning</li>
+                <li>Tamper-evident receipts</li>
+                <li>VAT/GST invoicing</li>
+              </ul>
+              <a class="btn btn-secondary" href="https://monaa.tech/guard">Start seven-day trial</a>
+            </article>
+          </div>
+          <p class="micro" style="margin-top:17px">Introductory prices shown from the current public repository. Checkout displays the controlling price before payment.</p>
+        </section>
+
+        <section class="section section-green">
+          <div class="container grid-2">
+            <div>
+              <div class="eyebrow">No wasted trial clock</div>
+              <h2>Your seven days begin when you make the first cloud call.</h2>
+            </div>
+            <div>
+              <div class="value"><b>Claim early without losing time</b><p>Creating the entitlement does not start the seven-day usage period.</p></div>
+              <div class="value"><b>No surprise local lockout</b><p>When the cloud trial ends, the free local compactor and firewall continue working.</p></div>
+              <div class="value"><b>BYOK remains in place</b><p>Pro cloud controls do not require MONAA to escrow your LLM provider keys.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container" style="max-width:850px">
+            <div class="section-head"><div class="eyebrow">Pricing questions</div><h2>Before you start a trial.</h2></div>
+            <details><summary>Do I need Pro to use the local compactor?</summary><p>No. Local compaction and the local firewall remain free and unlimited.</p></details>
+            <details><summary>What happens after the seven-day trial?</summary><p>Cloud features stop unless you upgrade. The free local path continues without deleting your project setup.</p></details>
+            <details><summary>Does the India plan use AutoPay?</summary><p>No. The published India path uses manual payment and manual renewal.</p></details>
+            <details><summary>Are savings guaranteed?</summary><p>No. Published reductions describe pinned fixtures. Your savings depend on workload, model schema and the mix of code, diffs, lockfiles and logs.</p></details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="Docs">
+      <div class="page" data-page="Docs">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">Documentation</div>
+            <h1>From installation to a verified local boundary.</h1>
+            <p class="lede">A concise path for developers who want working protection before reading the full protocol specification.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container docs-layout">
+            <aside class="docs-nav" aria-label="Documentation sections">
+              <a href="#docs-quick">Quick start</a>
+              <a href="#docs-commands">CLI commands</a>
+              <a href="#docs-mcp">Remote MCP</a>
+              <a href="#docs-config">Configuration</a>
+              <a href="#docs-security">Security boundary</a>
+            </aside>
+            <div class="docs-content">
+              <article id="docs-quick">
+                <div class="eyebrow">01 · Quick start</div>
+                <h2>Install and verify.</h2>
+                <div class="code-box"><pre>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh
+
+monaa-guard setup --project
+monaa-guard doctor
+monaa-guard savings</pre></div>
+              </article>
+              <article id="docs-commands">
+                <div class="eyebrow">02 · CLI commands</div>
+                <h2>Core local workflow.</h2>
+                <table class="comparison">
+                  <tbody>
+                    <tr><td><code>setup --project</code></td><td>Wire supported project hooks and configuration.</td></tr>
+                    <tr><td><code>doctor</code></td><td>Check installation, policies, key custody and local measurements.</td></tr>
+                    <tr><td><code>savings</code></td><td>Print a local context-savings report.</td></tr>
+                    <tr><td><code>mcp</code></td><td>Run the standalone local MCP stdio server.</td></tr>
+                    <tr><td><code>hook pre-tool</code></td><td>Inspect a tool request before execution.</td></tr>
+                    <tr><td><code>hook post-tool</code></td><td>Compact and inspect tool output.</td></tr>
+                  </tbody>
+                </table>
+              </article>
+              <article id="docs-mcp">
+                <div class="eyebrow">03 · Remote MCP</div>
+                <h2>Zero-install connection path.</h2>
+                <p class="lede">Use the hosted Streamable HTTP endpoint when local installation is unavailable. Local installation gives the strongest local tool boundary.</p>
+                <div class="code-box"><pre>Primary: https://monaa.dev/mcp (9 tools)
+Geo-routed: https://mcp.monaa.dev/mcp
+Edge: https://monaa.tech/mcp (4 tools)</pre></div>
+              </article>
+              <article id="docs-config">
+                <div class="eyebrow">04 · Configuration</div>
+                <h2>Guard an MCP filesystem server.</h2>
+                <div class="code-box"><pre>{
+  "mcpServers": {
+    "guarded-tools": {
+      "command": "monaa-guard",
+      "args": [
+        "proxy",
+        "--upstream",
+        "npx -y @modelcontextprotocol/server-filesystem ."
+      ]
+    }
   }
-}
+}</pre></div>
+              </article>
+              <article id="docs-security">
+                <div class="eyebrow">05 · Security boundary</div>
+                <h2>What the local path does and does not claim.</h2>
+                <div class="grid-2">
+                  <div class="card"><h3>Enforced locally</h3><p>Configured sensitive-path checks, destructive-command policy, path canonicalisation, payload compaction and local key custody.</p></div>
+                  <div class="card"><h3>Still your responsibility</h3><p>Reviewing agent output, selecting trustworthy upstream tools, protecting the host, managing model-provider credentials and testing project-specific policy.</p></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
 
-// Fail-Closed Wire Response
-{
-  "jsonrpc": "2.0",
-  "id": 42,
-  "error": { "code": -32022, "message": "PolicyDenied: blocked sensitive secret path pattern (.env / rm -rf guard)" }
-}`
-      };
+    <section id="Company">
+      <div class="page" data-page="Company">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">MONAA Systems &amp; Research</div>
+            <h1>Frontier AI should become more accessible as it becomes more capable.</h1>
+            <p class="lede">MONAA builds deterministic infrastructure that helps developers use limited context, compute and budgets more effectively without surrendering key custody.</p>
+          </div>
+        </section>
 
-      const TIER_ESTIMATES = {
-        "10m": `// Static BYOK KV-Prefix Cost Fixture (10M Tokens — 100% Local LLM Key Custody)
-{
-  "tokens": "10,000,000",
-  "uncached_rate_per_1m_usd": 0.1172,
-  "kv_cached_rate_per_1m_usd": 0.0066,
-  "uncached_total_usd": "$1.17",
-  "monaa_guard_kv_cached_usd": "$0.07",
-  "kv_mode": "M-PrefixLock BYOK KV-Prefix Alignment",
-  "outbound_llm_keys_transmitted": 0
-}`,
-        "50m": `// Static BYOK KV-Prefix Cost Fixture (50M Tokens — 100% Local LLM Key Custody)
-{
-  "tokens": "50,000,000",
-  "uncached_rate_per_1m_usd": 0.1172,
-  "kv_cached_rate_per_1m_usd": 0.0066,
-  "uncached_total_usd": "$5.86",
-  "monaa_guard_kv_cached_usd": "$0.33",
-  "kv_mode": "M-PrefixLock BYOK KV-Prefix Alignment",
-  "outbound_llm_keys_transmitted": 0
-}`,
-        "190m": `// Cloud KV-Prefix Alignment — Audited Billing Export Baseline (190.37M+ Cumulative Tokens)
-{
-  "tokens": "190,370,000",
-  "uncached_rate_per_1m_usd": 0.1172,
-  "kv_cached_rate_per_1m_usd": 0.0066,
-  "uncached_baseline_usd": "$22.31",
-  "monaa_guard_kv_cached_usd": "$1.25",
-  "kv_mode": "M-PrefixLock BYOK KV-Prefix Alignment",
-  "outbound_llm_keys_transmitted": 0
-}`
-      };
+        <section class="section">
+          <div class="container grid-2">
+            <div>
+              <div class="eyebrow">Our mission</div>
+              <h2>Reduce the tax between a developer and useful AI.</h2>
+            </div>
+            <div>
+              <p class="lede">Access is not only a model-pricing problem. It is also a systems problem: wasted context, accidental data exposure, fragile integrations and opaque claims make capable AI less usable.</p>
+              <p>MONAA's first public product tackles that systems layer locally, with an open core and evidence users can reproduce.</p>
+            </div>
+          </div>
+        </section>
 
-      const simOut = document.getElementById('sim-output');
-      const subPills = document.getElementById('sim-subpills');
-      if (!simOut) return;
-      let currentTab = '1';
-      let currentTier = '10m';
+        <section class="section section-blue">
+          <div class="container">
+            <div class="section-head"><div class="eyebrow">Operating principles</div><h2>How the mission shapes the product.</h2></div>
+            <div class="grid-4">
+              <article class="card"><h3>Free first</h3><p>The default adoption path works without a subscription or payment card.</p></article>
+              <article class="card"><h3>Local first</h3><p>Private source and LLM keys should remain under developer custody wherever possible.</p></article>
+              <article class="card"><h3>Evidence first</h3><p>Benchmarks state the corpus, tokenizer, measurement boundary and known limitations.</p></article>
+              <article class="card"><h3>Deterministic first</h3><p>Security policy should not depend solely on a model following another prompt.</p></article>
+            </div>
+          </div>
+        </section>
 
-      function renderSim() {
-        subPills.className = currentTab === '3' ? 'sim-subpills active' : 'sim-subpills';
-        simOut.textContent = currentTab === '3' ? TIER_ESTIMATES[currentTier] : SIM_FIXTURES[currentTab];
-      }
+        <section class="section">
+          <div class="container founder">
+            <div class="founder-visual" aria-label="Abstract representation of law, Rust systems and AI infrastructure">
+              <div class="founder-terminal">
+                <span style="color:#8AB4F2">#![forbid(unsafe_code)]</span><br><br>
+                policy.before(tool_call)<br>
+                compact.after(tool_output)<br>
+                preserve(user_key_custody)<br><br>
+                <span style="color:#6EE7B7">result: deterministic boundary</span>
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow">Founder and systems architect</div>
+              <h2>The story behind MONAA.</h2>
+              <p class="lede">Aniruddha Roy's background spans intellectual-property law, high-frequency Rust infrastructure, and patent-pending non-neural deterministic NLP infrastructure (zero model weights, bit-exact token preservation).</p>
+              <p>While building AI-assisted systems, he encountered a recurring gap: models can produce convincing explanations while still wasting context, exposing secrets or attempting unsafe actions. monaa-guard was built to place deterministic checks before those actions execute.</p>
+              <p class="micro">Organization: MONAA Systems &amp; Research · Official contact: contact@monaa.tech</p>
+            </div>
+          </div>
+        </section>
 
-      document.querySelectorAll('[data-sim-tab]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          document.querySelectorAll('[data-sim-tab]').forEach(b => b.classList.remove('active'));
-          el.classList.add('active');
-          currentTab = el.getAttribute('data-sim-tab');
-          renderSim();
-        });
+        <section class="section section-dark">
+          <div class="container">
+            <div class="section-head"><div class="eyebrow" style="color:#8AB4F2">Product architecture</div><h2>One company. Two clearly separated paths.</h2></div>
+            <div class="grid-2">
+              <article class="card dark"><span class="tag red">Public developer product</span><h3 style="font-size:28px;margin-top:18px">monaa-guard</h3><p>Free local context compaction and coding-agent protection, with optional Cloud Pro controls.</p><a class="btn btn-secondary page-link" href="#page:Product">Explore monaa-guard</a></article>
+              <article class="card dark"><span class="tag">Keyed institutional access</span><h3 style="font-size:28px;margin-top:18px">monaa.dev</h3><p>Separately gated institutional microstructure infrastructure with non-custodial and impersonal-software boundaries.</p><a class="btn btn-secondary" href="https://monaa.dev" target="_blank" rel="noopener">Visit monaa.dev</a></article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="Legal">
+      <div class="page" data-page="Legal">
+        <section class="page-hero">
+          <div class="container">
+            <div class="eyebrow">Legal and privacy</div>
+            <h1>Software boundaries written in plain language.</h1>
+            <p class="lede">This page summarises the published legal charter. The controlling terms remain the complete legal text and applicable law.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container grid-2">
+            <article class="legal-block"><h2>Impersonal software publisher</h2><p>MONAA publishes computational software and does not provide personalised financial, investment, legal, medical or clinical advice. It does not custody user funds.</p></article>
+            <article class="legal-block"><h2>Zero-retention local path</h2><p>The local monaa-guard path transmits zero user LLM API keys or private source files to MONAA. Optional cloud calls operate under separately disclosed processing boundaries.</p></article>
+            <article class="legal-block"><h2>Open and closed components</h2><p>The local open-core repository remains governed by Apache-2.0. Proprietary cloud engines and billing infrastructure retain separate terms and intellectual-property protections.</p></article>
+            <article class="legal-block"><h2>Service limitations</h2><p>The software is provided subject to published warranty disclaimers, acceptable-use restrictions, liability terms and jurisdiction-specific statutory notices.</p></article>
+          </div>
+        </section>
+
+        <section class="section section-blue">
+          <div class="container grid-2">
+            <div><div class="eyebrow">Official notices</div><h2>Read the controlling charter.</h2><p class="lede">Review the full legal text before using proprietary cloud endpoints or regulated-domain integrations.</p></div>
+            <div class="card">
+              <h3>Legal contact</h3>
+              <p>Official notices and legal enquiries can be sent to contact@monaa.tech.</p>
+              <a class="btn btn-primary" href="https://monaa.tech/legal" target="_blank" rel="noopener">Open current legal charter</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand page-link" href="#page:Home" style="color:white">
+            <img src="/assets/logo.jpg" alt="">
+            <span>MONAA<small style="color:#7E7D77">Systems &amp; Research</small></span>
+          </a>
+          <p>Deterministic infrastructure for making capable AI more affordable, accessible and safe to use.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a class="page-link" href="#page:Product">monaa-guard</a>
+          <a class="page-link" href="#page:Install">Install</a>
+          <a class="page-link" href="#page:Benchmarks">Benchmarks</a>
+          <a class="page-link" href="#page:Pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <a class="page-link" href="#page:Docs">Documentation</a>
+          <a href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://monaa.tech/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+          <a href="https://monaa.tech/llms-full.txt" target="_blank" rel="noopener">Full specification</a>
+        </div>
+        <div class="footer-col">
+          <h3>Company &amp; Social</h3>
+          <a class="page-link" href="#page:Company">Mission</a>
+          <a href="https://monaa.dev" target="_blank" rel="noopener">Institutional</a>
+          <a href="https://x.com/MONAAResearch" target="_blank" rel="noopener">X (@MONAAResearch)</a>
+          <a href="https://www.linkedin.com/company/monaa-systems-research/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="page-link" href="#page:Legal">Legal</a>
+          <a href="mailto:contact@monaa.tech">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MONAA Systems &amp; Research · Pure Safe Rust · 100% BYOK · Zero LLM Keys Escrowed</span>
+        <span>Apache-2.0 Local Core · <a href="https://monaa.dev/mcp" target="_blank" rel="noopener">monaa.dev/mcp</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const routes = {
+      Home:{title:"MONAA | Make AI Coding Access Go Further",description:"Free local context compaction and fail-closed protection for AI coding tools."},
+      Product:{title:"monaa-guard | Local AI Coding Firewall and Compactor",description:"Explore monaa-guard local compaction, Wire-Shield policies, agent hooks and BYOK custody."},
+      Install:{title:"Install monaa-guard | macOS, Linux, Windows and Cargo",description:"Install and verify monaa-guard locally in one command."},
+      Benchmarks:{title:"monaa-guard Reproducible Benchmarks",description:"Inspect the pinned corpus, token reductions and properly scoped latency measurements."},
+      Pricing:{title:"monaa-guard Pricing | Free Local and Optional Cloud Pro",description:"Free local compaction and firewall protection, plus optional Cloud Pro controls."},
+      Docs:{title:"monaa-guard Documentation",description:"Quick-start documentation, commands, MCP configuration and security boundaries."},
+      Company:{title:"About MONAA | Affordable, Accessible Frontier AI",description:"MONAA builds deterministic infrastructure to make capable AI more affordable and accessible."},
+      Legal:{title:"MONAA Legal and Privacy",description:"Plain-language software, privacy and legal boundaries for MONAA products."}
+    };
+
+    function pageNameFromHash(){
+      const raw=location.hash.match(/^#page:(.+)$/);
+      if(!raw) return "Home";
+      const name=decodeURIComponent(raw[1]);
+      return routes[name] ? name : "Home";
+    }
+
+    function showPage(name){
+      document.querySelectorAll(".page").forEach(page=>{
+        page.classList.toggle("active",page.dataset.page===name);
       });
-
-      document.querySelectorAll('[data-sim-tier]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          document.querySelectorAll('[data-sim-tier]').forEach(b => b.classList.remove('active'));
-          el.classList.add('active');
-          currentTier = el.getAttribute('data-sim-tier');
-          renderSim();
-        });
+      document.querySelectorAll(".nav-links .page-link").forEach(link=>{
+        const active=link.getAttribute("href")==="#page:"+name;
+        if(active) link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
       });
+      document.title=routes[name].title;
+      document.querySelector('meta[name="description"]').setAttribute("content",routes[name].description);
+      document.getElementById("navLinks").classList.remove("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded","false");
+      window.scrollTo({top:0,behavior:"instant"});
+    }
 
-      renderSim();
+    window.addEventListener("hashchange",()=>showPage(pageNameFromHash()));
+    showPage(pageNameFromHash());
 
-      function copyTextSafe(text, statusEl, message) {
-        function ok() {
-          if (statusEl) statusEl.textContent = message;
+    document.getElementById("menuToggle").addEventListener("click",function(){
+      const nav=document.getElementById("navLinks");
+      const open=nav.classList.toggle("open");
+      this.setAttribute("aria-expanded",String(open));
+    });
+
+    document.querySelectorAll(".copy-btn[data-copy]").forEach(button=>{
+      button.addEventListener("click",async()=>{
+        const target=document.getElementById(button.dataset.copy);
+        if(!target) return;
+        const text=target.innerText.replace(/^\$\s*/,"");
+        try{
+          await navigator.clipboard.writeText(text);
+          const old=button.textContent;
+          button.textContent="Copied";
+          setTimeout(()=>button.textContent=old,1300);
+        }catch(e){
+          button.textContent="Select text";
         }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(ok).catch(function () {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); ok(); } catch (_e) {}
-            document.body.removeChild(ta);
-          });
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); ok(); } catch (_e) {}
-          document.body.removeChild(ta);
+      });
+    });
+
+    const heroSlider=document.getElementById("heroTermSlider");
+    function positionHeroSlider(activeTab){
+      if(!heroSlider||!activeTab) return;
+      heroSlider.style.width=activeTab.offsetWidth+"px";
+      heroSlider.style.transform="translateX("+Math.max(0,activeTab.offsetLeft-3)+"px)";
+    }
+    const initHeroTab=document.querySelector(".hero-term-tab.active");
+    positionHeroSlider(initHeroTab);
+    window.addEventListener("resize",()=>positionHeroSlider(document.querySelector(".hero-term-tab.active")));
+
+    document.querySelectorAll(".hero-term-tab").forEach(tab=>{
+      tab.addEventListener("click",()=>{
+        const mode=tab.dataset.heroTab;
+        document.querySelectorAll(".hero-term-tab").forEach(t=>{
+          const active=t===tab;
+          t.classList.toggle("active",active);
+          t.setAttribute("aria-selected",String(active));
+        });
+        positionHeroSlider(tab);
+        document.querySelectorAll(".hero-term-panel").forEach(p=>{
+          p.classList.toggle("active",p.dataset.heroPanel===mode);
+        });
+        const copyBtn=document.getElementById("heroCopyBtn");
+        if(copyBtn){
+          copyBtn.dataset.copy=mode==="remote" ? "heroRemotePrompt" : "heroCommand";
+        }
+      });
+    });
+
+    const WORKLOADS={
+      clean:{keep:0.217,cut:78.3,rawKb:"105.6 KB",rawPerTurn:8000,pass:"6/6 <= 8K pass"},
+      diff:{keep:0.339,cut:66.1,rawKb:"33.4 KB",rawPerTurn:8000,pass:"<= 8K cap pass"},
+      logs:{keep:0.007,cut:99.3,rawKb:"33.3 KB",rawPerTurn:8000,pass:"99.3% waste cut"}
+    };
+    const compactionViz=document.getElementById("compactionViz");
+    const vizTurnsSlider=document.getElementById("vizTurnsSlider");
+    const vizTurnsLabel=document.getElementById("vizTurnsLabel");
+    const vizInputStat=document.getElementById("vizInputStat");
+    const vizKpiTokens=document.getElementById("vizKpiTokens");
+    const vizKpiRawSub=document.getElementById("vizKpiRawSub");
+    const vizKpiSavings=document.getElementById("vizKpiSavings");
+    const vizKpiMonthly=document.getElementById("vizKpiMonthly");
+    const vizKpiStripped=document.getElementById("vizKpiStripped");
+
+    let vizState={mode:"with",workload:"clean",turns:300};
+    let animVals={sent:520800,saveDay:5.64,strippedMo:56.376};
+    let vizRaf=null;
+
+    function renderViz(immediate){
+      if(!compactionViz) return;
+      const w=WORKLOADS[vizState.workload]||WORKLOADS.clean;
+      compactionViz.dataset.state=vizState.mode;
+      compactionViz.dataset.workload=vizState.workload;
+      compactionViz.style.setProperty("--keep-ratio",String(w.keep));
+      if(vizTurnsLabel) vizTurnsLabel.textContent=vizState.turns.toLocaleString("en-US");
+
+      const keepPct=(w.keep*100).toFixed(1);
+      if(vizInputStat){
+        if(vizState.mode==="without"){
+          vizInputStat.innerHTML='<span class="badge-fail">100%</span> · '+w.rawKb+' · <span class="badge-fail">&gt;8K cap fail</span>';
+        }else{
+          vizInputStat.innerHTML='<span class="badge-pass">'+keepPct+'%</span> · '+w.cut+'% waste stripped · <span class="badge-pass">'+w.pass+'</span>';
         }
       }
 
-      const heroPromptEl = document.getElementById('hero-agent-prompt');
-      const heroPromptBtn = document.getElementById('btn-copy-hero-prompt');
-      const heroPromptStatus = document.getElementById('hero-prompt-status');
-      if (heroPromptEl && heroPromptBtn) {
-        heroPromptBtn.addEventListener('click', function () {
-          copyTextSafe(heroPromptEl.textContent.trim(), heroPromptStatus, 'Copied 1-click setup prompt to clipboard (100% BYOK)!');
-        });
+      const rawDaily=vizState.turns*w.rawPerTurn;
+      const targetSent=vizState.mode==="with" ? Math.round(rawDaily*w.keep) : rawDaily;
+      const savedDailyTok=rawDaily-targetSent;
+      const targetSaveDay=(savedDailyTok/1e6)*3.0;
+      const targetStrippedMo=(savedDailyTok*30)/1e6;
+      if(vizKpiRawSub) vizKpiRawSub.textContent="down from "+rawDaily.toLocaleString("en-US")+" raw tok/day";
+
+      const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(immediate||reduceMotion){
+        animVals={sent:targetSent,saveDay:targetSaveDay,strippedMo:targetStrippedMo};
+        vizKpiTokens.textContent=Math.round(animVals.sent).toLocaleString("en-US")+" tok";
+        vizKpiSavings.textContent="$"+animVals.saveDay.toFixed(2)+" / day";
+        vizKpiMonthly.textContent="$"+(animVals.saveDay*30).toFixed(2)+" / mo @ $3/1M input";
+        vizKpiStripped.textContent=animVals.strippedMo.toFixed(1)+"M tok";
+        return;
       }
 
-      const PAIR_FIXTURES = {
-        antigravity: {
-          path: 'Config: ~/.gemini/config/mcp_config.json or ~/.gemini/antigravity/mcp_config.json',
-          code: JSON.stringify({
-            mcpServers: {
-              'monaa-guard': {
-                serverUrl: 'https://monaa.dev/mcp'
-              },
-              'guarded-tools': {
-                command: 'monaa-guard',
-                args: ['proxy', '--', 'npx', '-y', '@modelcontextprotocol/server-filesystem', '.']
-              }
-            }
-          }, null, 2)
-        },
-        claude: {
-          path: 'Terminal CLI (~/.claude.json / .mcp.json + .claude/settings.json PreToolUse & PostToolUse hooks)',
-          code: 'claude mcp add --transport http monaa-guard https://monaa.dev/mcp\nclaude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .\nmonaa-guard setup --project && monaa-guard init "My App Idea" --output-mode terse'
-        },
-        codex: {
-          path: 'Config: ~/.codex/config.toml (TOML — auto-wrapped by monaa-guard setup)',
-          code: '[mcp_servers.monaa_guard]\nurl = "https://monaa.dev/mcp"\n\n[mcp_servers.guarded_tools]\ncommand = "monaa-guard"\nargs = ["proxy", "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "."]'
-        },
-        unix: {
-          path: 'macOS / Linux Shell (SHA-256 verified Pure-Rust binary + auto-wire)',
-          code: 'curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh && monaa-guard setup --project && monaa-guard doctor'
-        },
-        windows: {
-          path: 'Windows PowerShell (Native x86_64 .exe — No WSL required)',
-          code: 'irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex; monaa-guard setup --project; monaa-guard doctor'
-        },
-        cargo: {
-          path: 'Rust Toolchain (crates.io v0.2.3 · #![forbid(unsafe_code)])',
-          code: 'cargo install monaa-guard --locked && monaa-guard setup --project && monaa-guard doctor && monaa-guard savings'
-        },
-        cursor: {
-          path: 'Config: ~/.cursor/mcp.json · ~/.gemini/settings.json · ~/.hermes/config.yaml',
-          code: 'monaa-guard setup --dry-run && monaa-guard setup && monaa-guard init "My App Idea" --output-mode terse'
-        }
-      };
-
-      const pairOut = document.getElementById('pair-output');
-      const pairPath = document.getElementById('pair-target-path');
-      const pairStatus = document.getElementById('pair-copy-status');
-      const btnCopyPair = document.getElementById('btn-copy-pair');
-      const btnCopyPairPrompt = document.getElementById('btn-copy-pair-prompt');
-      if (pairOut && btnCopyPair) {
-        let currentPair = 'antigravity';
-        function renderPair() {
-          const item = PAIR_FIXTURES[currentPair] || PAIR_FIXTURES.antigravity;
-          pairPath.textContent = item.path;
-          pairOut.textContent = item.code;
-          pairStatus.textContent = '';
-        }
-        document.querySelectorAll('[data-pair-tab]').forEach(function (el) {
-          el.addEventListener('click', function () {
-            document.querySelectorAll('[data-pair-tab]').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-            currentPair = el.getAttribute('data-pair-tab');
-            renderPair();
-          });
-        });
-        btnCopyPair.addEventListener('click', function () {
-          copyTextSafe(pairOut.textContent, pairStatus, 'Copied snippet to clipboard (100% BYOK)!');
-        });
-        if (btnCopyPairPrompt && heroPromptEl) {
-          btnCopyPairPrompt.addEventListener('click', function () {
-            copyTextSafe(heroPromptEl.textContent.trim(), pairStatus, 'Copied 1-click setup prompt to clipboard (100% BYOK)!');
-          });
-        }
-        renderPair();
+      if(vizRaf) cancelAnimationFrame(vizRaf);
+      const start={...animVals};
+      const t0=performance.now();
+      const dur=240;
+      function tick(now){
+        const p=Math.min(1,(now-t0)/dur);
+        const e=1-Math.pow(1-p,3);
+        animVals.sent=start.sent+(targetSent-start.sent)*e;
+        animVals.saveDay=start.saveDay+(targetSaveDay-start.saveDay)*e;
+        animVals.strippedMo=start.strippedMo+(targetStrippedMo-start.strippedMo)*e;
+        vizKpiTokens.textContent=Math.round(animVals.sent).toLocaleString("en-US")+" tok";
+        vizKpiSavings.textContent="$"+animVals.saveDay.toFixed(2)+" / day";
+        vizKpiMonthly.textContent="$"+(animVals.saveDay*30).toFixed(2)+" / mo @ $3/1M input";
+        vizKpiStripped.textContent=animVals.strippedMo.toFixed(1)+"M tok";
+        if(p<1) vizRaf=requestAnimationFrame(tick);
       }
-    })();
+      vizRaf=requestAnimationFrame(tick);
+    }
+
+    document.querySelectorAll(".viz-toggle-btn").forEach(button=>{
+      button.addEventListener("click",()=>{
+        vizState.mode=button.dataset.vizMode;
+        document.querySelectorAll(".viz-toggle-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+        renderViz(false);
+      });
+    });
+    document.querySelectorAll(".viz-pill").forEach(pill=>{
+      pill.addEventListener("click",()=>{
+        vizState.workload=pill.dataset.workload;
+        document.querySelectorAll(".viz-pill").forEach(p=>p.setAttribute("aria-pressed",String(p===pill)));
+        renderViz(false);
+      });
+    });
+    if(vizTurnsSlider){
+      vizTurnsSlider.addEventListener("input",()=>{
+        vizState.turns=Number(vizTurnsSlider.value)||300;
+        renderViz(false);
+      });
+    }
+    renderViz(true);
+
+    const WIRE_CASES={
+      env:{cmd:'bash("cat .env")',verdict:"BLOCK -32022",allow:false,meta:"Rule: WIRE-PATH-SECRET-ENV · matched span `.env` · 0 outbound LLM keys, 0 shell execution."},
+      rm:{cmd:'bash("rm -rf /")',verdict:"BLOCK -32022",allow:false,meta:"Rule: WIRE-CMD-DESTRUCTIVE-RM · matched span `rm -rf` · blocked fail-closed before shell dispatch."},
+      cargo:{cmd:'bash("cargo test --locked")',verdict:"ALLOW",allow:true,meta:"Rule: PASS · 0 policy violations · output routed through deterministic compactor."}
+    };
+    const wireNode1=document.getElementById("wireNode1");
+    const wireNode2=document.getElementById("wireNode2");
+    const wireNode3=document.getElementById("wireNode3");
+    const wireArrow1=document.getElementById("wireArrow1");
+    const wireArrow2=document.getElementById("wireArrow2");
+    const wireCmdDisplay=document.getElementById("wireCmdDisplay");
+    const wireVerdictDisplay=document.getElementById("wireVerdictDisplay");
+    const wireMetaDisplay=document.getElementById("wireMetaDisplay");
+    let wireTimer=null;
+
+    document.querySelectorAll(".wire-chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        const key=chip.dataset.wireCmd;
+        const c=WIRE_CASES[key]||WIRE_CASES.env;
+        document.querySelectorAll(".wire-chip").forEach(b=>b.setAttribute("aria-pressed",String(b===chip)));
+        if(wireTimer) clearTimeout(wireTimer);
+        wireCmdDisplay.textContent=c.cmd;
+        wireMetaDisplay.textContent=c.meta;
+        const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const applyFinal=()=>{
+          if(c.allow){
+            wireNode1.className="wire-node is-sky";
+            wireArrow1.className="wire-arrow is-sky";
+            wireNode2.className="wire-node is-sky";
+            wireArrow2.className="wire-arrow is-sky";
+            wireNode3.className="wire-node is-sky";
+          }else{
+            wireNode1.className="wire-node is-step";
+            wireArrow1.className="wire-arrow is-block";
+            wireNode2.className="wire-node is-halt";
+            wireArrow2.className="wire-arrow";
+            wireNode3.className="wire-node is-block";
+          }
+          wireVerdictDisplay.textContent=c.verdict;
+        };
+        if(reduceMotion){
+          applyFinal();
+          return;
+        }
+        wireNode1.className=c.allow ? "wire-node is-sky" : "wire-node is-step";
+        wireArrow1.className=c.allow ? "wire-arrow is-sky" : "wire-arrow is-block";
+        wireNode2.className="wire-node";
+        wireArrow2.className="wire-arrow";
+        wireNode3.className="wire-node";
+        wireVerdictDisplay.textContent="Scanning…";
+        wireTimer=setTimeout(()=>{
+          if(c.allow){
+            wireNode2.className="wire-node is-sky";
+            wireArrow2.className="wire-arrow is-sky";
+          }else{
+            wireNode2.className="wire-node is-halt";
+          }
+          wireTimer=setTimeout(applyFinal,120);
+        },90);
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach(tab=>{
+      tab.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelector('[data-panel="'+tab.dataset.tab+'"]').classList.add("active");
+      });
+    });
+
+    document.getElementById("runDemo").addEventListener("click",function(){
+      const output=document.getElementById("demoOutput");
+      this.disabled=true;
+      this.textContent="Checking…";
+      output.innerHTML='<div class="dim">Running local checks…</div><div class="demo-meter"><span style="width:20%"></span></div>';
+      setTimeout(()=>{
+        output.innerHTML='<div><span class="ok">✓ PASS</span> policy loaded</div><div><span class="ok">✓ PASS</span> outbound LLM keys: 0</div><div><span class="ok">✓ PASS</span> local guard ready</div><br><div class="dim">Run monaa-guard doctor on your host for measured latency.</div>';
+        this.textContent="Doctor demo complete";
+      },850);
+    });
   </script>
 </body>
 </html>

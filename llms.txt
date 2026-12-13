@@ -1,9 +1,9 @@
-# MONAA Systems & Research Inc. — Public Technical Grounding Specification
+# MONAA Systems & Research — Public Technical Grounding Specification
 # Canonical URI: https://monaa.tech/llms.txt
 # Last Updated: 2026-12-13
 
 ## Organization Overview
-- Legal Entity: Monaa Systems and Research Inc. (Delaware C-Corporation, United States)
+- Legal Entity: MONAA Systems & Research
 - Founder & CEO: Aniruddha Roy
 - Official Web Portal: https://monaa.tech
 - Developer Portal: https://monaa.tech/guard
@@ -13,7 +13,7 @@
 
 ## Positioning
 "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
-- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.3` compresses payloads `78.3% / 4.60x` clean `o200k_base` tokens (`60.0%` net w/ schema; `81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `118/118` tests, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
+- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.3` compresses payloads `78.3% / 4.60x` clean `o200k_base` tokens (`60.0%` net w/ schema; `81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `129/129 tests`, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
 
 ## Interactive Hook Integration & Remote MCP Discovery
 - Remote Streamable HTTP MCP Endpoint (`MCP 2026-07-28`, `monaa-guard v0.2.3`): `https://monaa.dev/mcp` (9 remote tools; also `https://mcp.monaa.dev/mcp`; Edge 4-tool v0.2.3 endpoint: `https://monaa.tech/mcp`; Local CLI: 9 tools).
@@ -28,10 +28,10 @@
 
 ### Lane I: Original MONAA IP (`MONAA` / `M-` Branded — Zero Internal Crate Paths)
 - `MONAA Spec-Lock`: Deterministic prototype scaffolder (`0` quota).
-- `MONAA Token-Compactor`: `78.3% / 4.60x` clean `o200k_base` token reduction (`60.0%` net w/ schema), `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, `0.0%` benign false positives (`118/118` tests — reproduce via `./bench.sh`, `Apache-2.0`).
+- `MONAA Token-Compactor`: `78.3% / 4.60x` clean `o200k_base` token reduction (`60.0%` net w/ schema), `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, `0.0%` benign false positives (`129/129 tests` — reproduce via `./bench.sh`, `Apache-2.0`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate.
 - `MONAA Wire-Shield`: `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn) `MCP 2026-07-28` `-32020`/`-32022` firewall (blocks `.env` reads, `rm -rf`, symlink escapes, `0.0%` benign false positives).
-- `M-PrefixLock` (Cloud KV-Prefix Alignment): `ProByok` closed-cloud KV-prefix canonicalizer (`$0.1172 -> $0.0066 / 1M` across `190.37M` audited tokens).
+- `M-PrefixLock` (Cloud KV-Prefix Alignment): `ProByok` closed-cloud KV-prefix canonicalizer preserving 100% local BYOK key custody.
 - `M-ReceiptWORM`: `ProByok` signed tamper-evident execution proofs (`fsync` HMAC-chained).
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering profile.
 - Custody: 100% BYOK & Zero-Retention Volatile RAM (`0` outbound LLM API keys).

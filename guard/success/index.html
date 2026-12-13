@@ -9,9 +9,12 @@
   <link rel="apple-touch-icon" href="/assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
+      --font-display: "Bookman Old Style", "URW Bookman", "Bookman", "ITC Bookman", "Libre Baskerville", "Lora", Georgia, serif;
+      --font-body: "Lora", "Bookman Old Style", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --bg-canvas: #191918;
       --bg-surface: #232220;
       --bg-elevated: #2C2B28;
@@ -96,6 +99,11 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
     }
     .footer-note a { color: var(--brand-sky); text-decoration: none; }
+      /* monaa-typo-2d */
+    body { font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .brand-title, .logo, .proof-value { font-family: var(--font-display); letter-spacing: -0.015em; word-spacing: 0.05em; line-height: 1.14; }
+    .btn, .nav-links a, .btn-dataroom-head { font-family: var(--font-body); font-weight: 600; letter-spacing: 0.01em; }
+    code, pre, .mono, .badge, .tab-btn { font-family: var(--font-mono); font-variant-ligatures: none; font-variant-numeric: tabular-nums; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; }
   </style>
 </head>
 <body>

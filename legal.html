@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Legal Charter, Statutory Safe-Harbor &amp; IP Protection | MONAA</title>
-  <meta name="description" content="Official Statutory Safe-Harbor, DPDP § 6 / GDPR Art. 7 Zero-Retention Volatile RAM notice, Pure Software Publisher scope, and Anti-Reverse-Engineering terms for Monaa Systems and Research Inc.">
+  <meta name="description" content="Official Statutory Safe-Harbor, DPDP § 6 / GDPR Art. 7 Zero-Retention Volatile RAM notice, Pure Software Publisher scope, and Anti-Reverse-Engineering terms for MONAA Systems & Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/legal">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
@@ -12,9 +12,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
+      --font-display: "Bookman Old Style", "URW Bookman", "Bookman", "ITC Bookman", "Libre Baskerville", "Lora", Georgia, serif;
+      --font-body: "Lora", "Bookman Old Style", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --bg-canvas: #191918;
       --bg-surface: #232220;
       --bg-elevated: #2C2B28;
@@ -135,6 +138,11 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
     }
     .footer-bar a { color: var(--brand-sky); text-decoration: none; }
+      /* monaa-typo-2d */
+    body { font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .brand-title, .logo, .proof-value { font-family: var(--font-display); letter-spacing: -0.015em; word-spacing: 0.05em; line-height: 1.14; }
+    .btn, .nav-links a, .btn-dataroom-head { font-family: var(--font-body); font-weight: 600; letter-spacing: 0.01em; }
+    code, pre, .mono, .badge, .tab-btn { font-family: var(--font-mono); font-variant-ligatures: none; font-variant-numeric: tabular-nums; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; }
   </style>
 </head>
 <body>
@@ -168,7 +176,7 @@
     <section class="legal-section" id="safe-harbor">
       <h2><span class="section-num">01.</span> Impersonal Software Publisher &amp; Statutory Safe-Harbor</h2>
       <p>
-        Monaa Systems and Research Inc. operates strictly as an <strong>Impersonal Pure Software Publisher</strong>. No software, schema validator, protocol proxy, or descriptive quantitative interface constitutes personalized financial, investment, legal, medical, or clinical advice.
+        MONAA Systems & Research operates strictly as an <strong>Impersonal Pure Software Publisher</strong>. No software, schema validator, protocol proxy, or descriptive quantitative interface constitutes personalized financial, investment, legal, medical, or clinical advice.
       </p>
       <ul class="legal-list">
         <li><strong>United States (Advisers Act &amp; Supreme Court Precedent):</strong> Qualifies for the impersonal publisher exclusion under Section 202(a)(11)(D) of the Investment Advisers Act of 1940 (<code>15 U.S.C. &sect; 80b-2(a)(11)(D)</code>) and <em><strong>Lowe v. SEC</strong></em>, 472 U.S. 181 (1985), as well as <strong>CFTC Rule 4.14(a)(9)</strong>. CFTC Rule 4.41 notice: hypothetical or simulated outputs have inherent limitations and do not represent actual trading or guaranteed execution outcomes.</li>
@@ -191,7 +199,7 @@
     <section class="legal-section" id="anti-re">
       <h2><span class="section-num">03.</span> No Reverse Engineering, Open Reproducible Benchmarks &amp; No Model Distillation</h2>
       <p>
-        Open-core source repositories expressly released under <code>Apache-2.0</code> remain governed by that license. Third-party open-source tools and ecosystem connectors interoperable via MCP (including <code>Everything Claude Code (ECC)</code>, <code>Model Context Protocol Filesystem/Git</code>, <code>Remotion</code>, <code>Playwright</code>, and <code>Twenty CRM MCP</code>) retain their respective upstream <code>MIT</code>, <code>Apache-2.0</code>, or upstream licenses and are never claimed as MONAA IP. All proprietary cloud engines (<code>M-PrefixLock</code>, <code>M-ReceiptWORM</code>, <code>monaa-billing</code> canonicalizer, <code>monaa.dev</code> enclave, and billing/claim infrastructure) remain the exclusive intellectual property and trade secrets of Monaa Systems and Research Inc.
+        Open-core source repositories expressly released under <code>Apache-2.0</code> remain governed by that license. Third-party open-source tools and ecosystem connectors interoperable via MCP (including <code>Everything Claude Code (ECC)</code>, <code>Model Context Protocol Filesystem/Git</code>, <code>Remotion</code>, <code>Playwright</code>, and <code>Twenty CRM MCP</code>) retain their respective upstream <code>MIT</code>, <code>Apache-2.0</code>, or upstream licenses and are never claimed as MONAA IP. All proprietary cloud engines (<code>M-PrefixLock</code>, <code>M-ReceiptWORM</code>, <code>monaa-billing</code> canonicalizer, <code>monaa.dev</code> enclave, and billing/claim infrastructure) remain the exclusive intellectual property and trade secrets of MONAA Systems & Research
       </p>
       <div class="legal-callout">
         <strong>Prohibited Conduct Rider:</strong> By downloading, installing, or invoking MONAA software or APIs, you agree strictly to: (a) <strong>No Reverse Engineering</strong> of closed cloud engines &mdash; no disassembly, decompilation, binary symbol scraping, MITM traffic interception, or symlink/path-traversal attacks targeting proprietary MONAA executables, cloud endpoints, or state files; (b) <strong>Open Reproducible Benchmarks (Apache-2.0 <code>./bench.sh</code>)</strong> &mdash; public local open-core code/diff compaction benchmarks remain open and reproducible via <code>./bench.sh</code> under Apache-2.0; and (c) <strong>No Model Distillation</strong> &mdash; no automated fuzzing, schema scraping, or high-frequency oracle probing (&gt;30 unique/mutated probes per minute automatically trigger HTTP <code>429 Too Many Requests</code> throttling and WORM entitlement flagging).
@@ -201,7 +209,7 @@
     <section class="legal-section" id="liability">
       <h2><span class="section-num">04.</span> Limitation of Liability, Indemnification &amp; Contact</h2>
       <p>
-        <strong>Disclaimer &amp; Liability Cap:</strong> All software is provided strictly &ldquo;AS IS&rdquo; without warranty of merchantability or fitness for a particular purpose. To the fullest extent permitted by law, aggregate liability of Monaa Systems and Research Inc. shall not exceed the lesser of amounts paid in the preceding 3 months or USD $100.
+        <strong>Disclaimer &amp; Liability Cap:</strong> All software is provided strictly &ldquo;AS IS&rdquo; without warranty of merchantability or fitness for a particular purpose. To the fullest extent permitted by law, aggregate liability of MONAA Systems & Research shall not exceed the lesser of amounts paid in the preceding 3 months or USD $100.
       </p>
       <p>
         <strong>SEC Rule 506(b) Non-Solicitation:</strong> Public web pages do not constitute an offer or solicitation of securities. Official notices &amp; legal inquiries: <a href="mailto:contact@monaa.tech" style="color:var(--brand-sky);text-decoration:none;">contact@monaa.tech</a>.
@@ -209,7 +217,7 @@
     </section>
 
     <footer class="footer-bar">
-      <span>&copy; 2026 Monaa Systems and Research Inc. (Delaware C-Corp)</span>
+      <span>&copy; 2026 MONAA Systems & Research</span>
       <span><a href="/">monaa.tech</a> &middot; <a href="/guard/">/guard</a> &middot; <a href="https://monaa.dev" target="_blank" rel="noopener noreferrer">monaa.dev</a></span>
     </footer>
   </main>
