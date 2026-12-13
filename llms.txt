@@ -1,6 +1,6 @@
 # MONAA Systems & Research Inc. — Public Technical Grounding Specification
 # Canonical URI: https://monaa.tech/llms.txt
-# Last Updated: 2026-12-11
+# Last Updated: 2026-12-13
 
 ## Organization Overview
 - Legal Entity: Monaa Systems and Research Inc. (Delaware C-Corporation, United States)
@@ -13,11 +13,11 @@
 
 ## Positioning
 "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
-- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.1` compresses payloads `78.3% / 4.60x` clean `o200k_base` tokens (`60.0%` net w/ schema; `81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `118/118` tests, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
+- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.3` compresses payloads `78.3% / 4.60x` clean `o200k_base` tokens (`60.0%` net w/ schema; `81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `118/118` tests, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
 
 ## Interactive Hook Integration & Remote MCP Discovery
-- Remote Streamable HTTP MCP Endpoint (`MCP 2026-07-28`, `monaa-guard v0.2.1`): `https://monaa.dev/mcp` (8 remote tools; also `https://mcp.monaa.dev/mcp`; Edge 4-tool v0.2.1 endpoint: `https://monaa.tech/mcp`; Local CLI: 9 tools).
-- 1-Click Agent Setup Prompt: `Install monaa-guard v0.2.1 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run \`monaa-guard setup --project\` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse & PostToolUse hooks, then run \`monaa-guard doctor\` and \`monaa-guard savings\`.`
+- Remote Streamable HTTP MCP Endpoint (`MCP 2026-07-28`, `monaa-guard v0.2.3`): `https://monaa.dev/mcp` (9 remote tools; also `https://mcp.monaa.dev/mcp`; Edge 4-tool v0.2.3 endpoint: `https://monaa.tech/mcp`; Local CLI: 9 tools).
+- 1-Click Agent Setup Prompt: `Install monaa-guard v0.2.3 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run \`monaa-guard setup --project\` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse & PostToolUse hooks, then run \`monaa-guard doctor\` and \`monaa-guard savings\`.`
 - Client Setup Matrix (Syntax-Verified):
   - Antigravity (`~/.gemini/config/mcp_config.json` / `~/.gemini/antigravity/mcp_config.json`): `{"mcpServers":{"monaa-guard":{"serverUrl":"https://monaa.dev/mcp"},"guarded-tools":{"command":"monaa-guard","args":["proxy","--","npx","-y","@modelcontextprotocol/server-filesystem","."]}}}`
   - Claude Code (`claude mcp add --transport http monaa-guard https://monaa.dev/mcp` + `claude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .` + `.claude/settings.json` `PreToolUse`/`PostToolUse` hooks via `monaa-guard setup --project`).
@@ -36,7 +36,7 @@
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering profile.
 - Custody: 100% BYOK & Zero-Retention Volatile RAM (`0` outbound LLM API keys).
 - Quotas & Pricing (`/guard`):
-  - Local CLI (`monaa-guard v0.2.1`): Free Apache-2.0 local compactor & wire firewall forever (`$0`) + 7-day Pro cloud trial (`starts on 1st cloud hit`).
+  - Local CLI (`monaa-guard v0.2.3`): Free Apache-2.0 local compactor & wire firewall forever (`$0`) + 7-day Pro cloud trial (`starts on 1st cloud hit`).
   - India (`IN`, Strictly NO AutoPay via Razorpay): `₹999/mo` | `₹10,190/yr` manual top-up.
   - Global (`USD` Lemon Squeezy MoR): `$25/mo` | `$255/yr`.
 
