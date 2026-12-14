@@ -471,6 +471,44 @@
       color: var(--muted);
     }
     .privacy-note strong { color: var(--ink); }
+    .boundary-summary {
+      margin: 2px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid rgba(20, 20, 19, 0.16);
+      font: 500 11.5px/1.5 var(--font-mono);
+      color: #3D3C38;
+    }
+    .boundary-summary strong { color: var(--ink); }
+    .boundary-summary a, .privacy-note a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0 0 14px;
+      font: 500 12px/1.48 var(--font-body);
+      color: #2B2A27;
+      cursor: pointer;
+    }
+    .consent-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 3px 0 0;
+      flex: none;
+      accent-color: #141413;
+      cursor: pointer;
+    }
+    .consent-check a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
     .status-box {
       display: none;
@@ -727,11 +765,20 @@
           <label class="field-label" for="user-email">Work / Developer Email</label>
           <input id="user-email" name="email" type="email" required placeholder="dev@company.com" autocomplete="email">
 
+          <div class="boundary-summary">
+            <strong>Payment &amp; Data Boundary Summary:</strong> India: ₹9 first 30 days &rarr; manual ₹999/30d Razorpay, strictly no AutoPay; Global: $3.90 Month 1 &rarr; $25/mo via Merchant of Record; Local Apache-2.0 CLI stays $0 forever. <a href="/legal.html#privacy-withdraw">Withdraw consent / erase</a>
+          </div>
+
+          <label class="consent-check" for="dpdpConsent">
+            <input type="checkbox" id="dpdpConsent" name="consent_accepted" required>
+            <span>I agree to MONAA Systems &amp; Research processing my GitHub ID and email strictly to issue my monaa-guard license certificate and billing receipt under the <a href="/legal.html" target="_blank" rel="noopener noreferrer">Legal &amp; Privacy Charter</a> (Notice v2026-12-15). I can withdraw consent or request erasure anytime.</span>
+          </label>
+
           <button class="btn btn-primary submit-btn" id="btn-checkout" type="submit">Claim 7-Day Cloud Trial — $0</button>
         </form>
 
         <p class="privacy-note">
-          <strong>DPDP Act 2023 § 6 / GDPR Art. 7:</strong> GitHub ID and email are hashed via <code>SHA-256</code> for 1-time trial deduplication, or run <code>monaa-guard trial &lt;email&gt; --github &lt;id&gt;</code> in your terminal.
+          <strong>DPDP Act 2023 § 6 / GDPR Art. 7:</strong> GitHub ID and email are hashed via <code>SHA-256</code> for 1-time trial deduplication, or run <code>monaa-guard trial &lt;email&gt; --github &lt;id&gt;</code> in your terminal. <a href="/legal.html#privacy-withdraw">Withdraw consent / erase</a>
         </p>
 
         <div class="status-box" id="checkout-status" aria-live="polite"></div>
@@ -769,6 +816,7 @@
       const form = document.getElementById('checkout-form');
       const githubInput = document.getElementById('github-id');
       const emailInput = document.getElementById('user-email');
+      const consentCheckbox = document.getElementById('dpdpConsent');
       const planSelect = document.getElementById('plan-select');
       const btn = document.getElementById('btn-checkout');
       const statusBox = document.getElementById('checkout-status');
@@ -936,6 +984,12 @@
         const emailVal = (emailInput.value || '').trim().toLowerCase();
 
         statusBox.style.display = 'block';
+        if (!consentCheckbox || !consentCheckbox.checked) {
+          statusBox.className = 'status-box is-warn';
+          statusBox.textContent = 'Tick the unbundled DPDP Act 2023 § 6 / GDPR Art. 7 consent checkbox before continuing.';
+          if (consentCheckbox) consentCheckbox.focus();
+          return;
+        }
         if (!ghId || /\s/.test(ghId)) {
           statusBox.className = 'status-box is-warn';
           statusBox.textContent = 'Enter a valid GitHub username or numeric ID (without spaces).';
@@ -958,6 +1012,8 @@
             github_id: ghId,
             email: emailVal,
             plan: planSelect.value,
+            consent_accepted: true,
+            notice_version: '2026-12-15-v1',
             response_mode: 'json'
           };
           if (selectedRegion) payload.region = selectedRegion;

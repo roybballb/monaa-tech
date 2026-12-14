@@ -6,7 +6,7 @@
   <title>Legal Charter, Statutory Safe-Harbor &amp; IP Protection | MONAA</title>
   <meta name="description" content="Official Statutory Safe-Harbor, DPDP § 6 / GDPR Art. 7 Zero-Retention Volatile RAM notice, Pure Software Publisher scope, and Anti-Reverse-Engineering terms for MONAA Systems & Research">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://monaa.tech/legal">
+  <link rel="canonical" href="https://monaa.tech/legal.html">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <link rel="apple-touch-icon" href="/assets/logo.jpg">
 
@@ -138,6 +138,47 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
     }
     .footer-bar a { color: var(--brand-sky); text-decoration: none; }
+    .skip-link {
+      position: fixed; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .skip-link:focus, .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; width: auto; height: auto; margin: 0; overflow: visible;
+      clip: auto; clip-path: none; white-space: normal; z-index: 9999; background: #111111; color: #FFFFFF;
+      padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 13px; text-decoration: none;
+    }
+    .withdraw-form {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px;
+    }
+    .withdraw-input {
+      flex: 1 1 280px; min-width: 0; padding: 10px 13px; border-radius: 9px;
+      border: 1px solid rgba(234, 231, 223, 0.24); background: var(--bg-canvas);
+      color: var(--text-primary); font: 500 0.88rem var(--font-mono);
+    }
+    .withdraw-input:focus { border-color: var(--brand-sky); outline: none; }
+    .btn-withdraw {
+      padding: 10px 16px; border-radius: 9px; border: 1px solid rgba(234, 231, 223, 0.32);
+      background: #FAF9F5; color: #141413; font: 600 0.9rem var(--font-body);
+      cursor: pointer; transition: background 220ms ease, transform 220ms ease;
+    }
+    .btn-withdraw:hover { background: #FFFFFF; transform: translateY(-1px); }
+    .btn-withdraw:disabled { opacity: 0.65; cursor: progress; transform: none; }
+    .withdraw-status {
+      display: none; margin-top: 12px; padding: 10px 13px; border-radius: 9px;
+      background: rgba(138, 180, 242, 0.14); border: 1px solid rgba(138, 180, 242, 0.45);
+      color: #EAE7DF; font: 500 0.82rem/1.45 var(--font-mono);
+    }
+    .withdraw-status.is-err {
+      background: rgba(203, 23, 30, 0.16); border-color: rgba(203, 23, 30, 0.55); color: #FDE8E8;
+    }
+    @media print {
+      html, body { background: #FFFFFF !important; color: #111111 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .top-nav { position: static !important; background: #FFFFFF !important; border-color: #DEDCD4 !important; }
+      .legal-section, .legal-callout { background: #FFFFFF !important; color: #111111 !important; border-color: #DEDCD4 !important; break-inside: avoid; page-break-inside: avoid; }
+      .legal-section p, ul.legal-list, .meta-tagline { color: #333333 !important; }
+      h1, h2, .legal-section strong { color: #111111 !important; }
+      .btn-withdraw:hover { transform: none !important; }
+    }
       /* monaa-typo-2d */
     body { font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, .brand-title, .logo, .proof-value { font-family: var(--font-display); letter-spacing: -0.015em; word-spacing: 0.05em; line-height: 1.14; }
@@ -149,7 +190,7 @@
   <header class="top-nav">
     <div class="nav-left">
       <a href="/" class="brand-link">
-        <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo">
+        <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo" width="32" height="32" decoding="async">
         <span class="brand-title">MONAA / LEGAL CHARTER</span>
       </a>
     </div>
@@ -165,7 +206,7 @@
     <div class="doc-meta">
       <div class="nav-left">
         <span class="enclave-badge">CANONICAL ANCHOR: MONAA.TECH/LEGAL</span>
-        <span class="enclave-badge">ENTITY: MONAA SYSTEMS AND RESEARCH INC. (DELAWARE C-CORP)</span>
+        <span class="enclave-badge">ENTITY: MONAA SYSTEMS &amp; RESEARCH ("MONAA")</span><!-- SWAP ON INCORPORATION DAY -->
       </div>
       <h1>Statutory Safe-Harbor, DPDP &sect; 6 Privacy Notice &amp; Intellectual Property Charter</h1>
       <p class="meta-tagline">
@@ -196,6 +237,19 @@
       </div>
     </section>
 
+    <section class="legal-section" id="privacy-withdraw">
+      <h2><span class="section-num">02b.</span> Withdraw Consent &amp; Erase Contact (DPDP Act 2023 &sect; 6(4) &amp; GDPR Art. 7)</h2>
+      <p>
+        Enter your email address or Telegram <code>@handle</code> to immediately delete active waitlist or priority-invoice KV entries at the Cloudflare Edge and replace them with a non-PII SHA-256 withdrawal tombstone.
+      </p>
+      <form class="withdraw-form" id="withdrawForm" novalidate>
+        <label class="skip-link" for="withdrawContact">Enter email or Telegram @handle</label>
+        <input class="withdraw-input" id="withdrawContact" name="contact" type="text" required placeholder="Enter email or Telegram @handle" autocomplete="email">
+        <button type="submit" class="btn-withdraw" id="withdrawSubmit">Withdraw &amp; Erase Now</button>
+      </form>
+      <div class="withdraw-status" id="withdrawStatus" aria-live="polite"></div>
+    </section>
+
     <section class="legal-section" id="anti-re">
       <h2><span class="section-num">03.</span> No Reverse Engineering, Open Reproducible Benchmarks &amp; No Model Distillation</h2>
       <p>
@@ -217,9 +271,54 @@
     </section>
 
     <footer class="footer-bar">
-      <span>&copy; 2026 MONAA Systems & Research</span>
+      <span>&copy; 2026 MONAA Systems &amp; Research</span>
       <span><a href="/">monaa.tech</a> &middot; <a href="/guard/">/guard</a> &middot; <a href="https://monaa.dev" target="_blank" rel="noopener noreferrer">monaa.dev</a></span>
     </footer>
   </main>
+  <script>
+    (function () {
+      const form = document.getElementById("withdrawForm");
+      const input = document.getElementById("withdrawContact");
+      const btn = document.getElementById("withdrawSubmit");
+      const status = document.getElementById("withdrawStatus");
+      if (!form || !input || !btn || !status) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const raw = (input.value || "").trim();
+        status.style.display = "block";
+        if (!raw) {
+          status.className = "withdraw-status is-err";
+          status.textContent = "Enter your email address or Telegram @handle to withdraw consent.";
+          input.focus();
+          return;
+        }
+        btn.disabled = true;
+        status.className = "withdraw-status";
+        status.textContent = "Erasing matching KV records at Cloudflare Edge...";
+        try {
+          const resp = await fetch("https://monaa.tech/v1/privacy/withdraw", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ contact: raw })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            status.className = "withdraw-status is-err";
+            status.textContent = data.reason || data.error || ("Withdrawal failed (" + resp.status + ")");
+            return;
+          }
+          status.className = "withdraw-status";
+          status.textContent = "Consent withdrawn & KV contact erased (non-PII SHA-256 tombstone: " + (data.sha256_contact || "").slice(0, 12) + "...).";
+          input.value = "";
+        } catch (err) {
+          status.className = "withdraw-status is-err";
+          status.textContent = "Network error while processing withdrawal: " + (err && err.message ? err.message : String(err));
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
