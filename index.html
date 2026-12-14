@@ -117,7 +117,7 @@
     .btn-dark{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
     .btn-small{padding:9px 13px;font-size:13px}
     .eyebrow{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:8px}
-    .eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
+    .eyebrow:before{content:"";width:24px;height:2px;background:currentColor;flex:none}
     .section{padding:84px 0}
     .section-sm{padding:52px 0}
     .section-dark{background:var(--dark);color:#FFFFFF}
@@ -166,74 +166,71 @@
     .copy-btn-accent:hover,.copy-btn-accent:active{background:var(--burgundy-crimson)}
     .demo-meter{height:7px;border-radius:10px;background:#363633;overflow:hidden;margin:10px 0}
     .demo-meter span{display:block;height:100%;width:78.3%;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .7s ease}
-    .compaction-viz-wrap{padding:0 0 36px}
-    .compaction-viz{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
-    .compaction-viz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
-    .compaction-viz-head h2{font-size:clamp(22px,2.5vw,30px);margin:8px 0 4px;line-height:1.15}
-    .compaction-viz-head p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
-    .viz-toggle{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
-    .viz-toggle-btn{border:0;background:transparent;color:#4E4C47;padding:8px 13px;border-radius:9px;font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:background .18s ease,color .18s ease}
-    .viz-toggle-btn[aria-pressed="true"]{background:#141413;color:#FFFFFF}
-    .viz-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 14px;background:#F4F1EA;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
-    .viz-workloads{display:flex;flex-wrap:wrap;gap:6px}
-    .viz-pill{border:1px solid var(--line);background:#FFFFFF;color:#4E4C47;padding:7px 12px;border-radius:999px;font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:border-color .16s ease,color .16s ease,background .16s ease}
-    .viz-pill:hover{border-color:var(--burgundy-crimson);color:var(--burgundy-crimson)}
-    .viz-pill[aria-pressed="true"]{background:#141413;color:#FFFFFF;border-color:#141413;border-top:2px solid var(--cardinal-red)}
-    .viz-pill[aria-pressed="true"]:hover{background:var(--burgundy-crimson);border-color:var(--burgundy-crimson)}
-    .viz-slider-wrap{display:flex;align-items:center;gap:10px;font:600 11.5px var(--mono);color:var(--ink)}
-    .viz-slider{accent-color:var(--cardinal-red);width:150px;cursor:pointer}
-    .viz-slider:hover,.viz-slider:active{accent-color:var(--burgundy-crimson)}
-    .mono-num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-    .viz-rows{display:grid;gap:14px}
-    .viz-row{padding:15px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-    .viz-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-    .viz-label{font:700 14px/1.3 var(--sans);color:var(--ink)}
-    .viz-stat{font-family:var(--mono);font-size:12px;font-weight:600;line-height:1.4;color:#141413;font-variant-numeric:tabular-nums;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
-    .viz-stat .badge-fail{color:var(--cardinal-red)}
-    .viz-stat .badge-pass{color:#141413}
-    .viz-track{position:relative;height:16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
-    .viz-track--output{background:transparent;border:0;overflow:visible}
-    .viz-bar-waste{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(90deg,#741822,#CB171E);border-right:2px solid var(--burgundy-crimson);transform-origin:left center;transform:scaleX(1);transition:transform 240ms cubic-bezier(0.22,1,0.36,1);will-change:transform;z-index:1}
-    .viz-bar-kept{position:absolute;inset:0;width:100%;height:100%;background:#141413;transform-origin:left center;transform:scaleX(var(--keep-ratio,.217));transition:transform 240ms cubic-bezier(0.22,1,0.36,1);will-change:transform;z-index:2}
-    .compaction-viz[data-state="with"] .viz-bar-waste{transform:scaleX(var(--keep-ratio,.217))}
-    .viz-bar-fill{width:100%;height:100%;border-radius:999px;transform-origin:left center;transform:scaleX(1)}
-    .viz-bar-fill--output{transform:scaleX(1);background:#8AB4F2;border:1.5px solid #5B89C8}
-    .viz-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-    .viz-kpi{background:#F4F1EA;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-    .viz-kpi span{display:block;font:600 10px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
-    .viz-kpi strong{display:block;font-size:19px;font-weight:700;color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
-    .viz-kpi small{display:block;font:500 11px/1.4 var(--mono);color:var(--muted);margin-top:2px}
-    .viz-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
-    .viz-note strong{color:var(--ink)}
-    .wire-gate-wrap{padding:0 0 54px}
-    .wire-gate{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px}
-    .wire-gate-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-    .wire-gate-head h2{font-size:clamp(20px,2.2vw,26px);margin:8px 0 4px}
-    .wire-chips{display:flex;flex-wrap:wrap;gap:8px}
-    .wire-chip{border:1px solid var(--line);background:#F4F1EA;color:#141413;padding:8px 12px;border-radius:9px;font:600 12px var(--mono);cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease}
-    .wire-chip:hover{border-color:var(--burgundy-crimson);color:var(--burgundy-crimson)}
-    .wire-chip[data-wire-cmd="cargo"]:hover{border-color:#5B89C8;color:#141413}
-    .wire-chip[aria-pressed="true"]{background:#141413;color:#FFFFFF;border-color:#141413;border-top:2px solid var(--cardinal-red)}
-    .wire-chip[aria-pressed="true"]:hover{background:var(--burgundy-crimson);border-color:var(--burgundy-crimson);color:#FFFFFF}
-    .wire-chip[data-wire-cmd="cargo"][aria-pressed="true"]{border-top:2px solid var(--tech-sky)}
-    .wire-chip[data-wire-cmd="cargo"][aria-pressed="true"]:hover{background:#141413;border-color:#5B89C8;color:#FFFFFF}
-    .wire-trace{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}
-    .wire-node{padding:14px 16px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);transition:border-color 220ms cubic-bezier(0.22,1,0.36,1),background-color 220ms cubic-bezier(0.22,1,0.36,1),color 220ms ease}
-    .wire-node small{display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
-    .wire-node strong{display:block;font:700 13px/1.35 var(--mono);color:#141413;word-break:break-word}
-    .wire-node.is-step{border-color:#141413;background:#F4F1EA}
-    .wire-node.is-halt{border-color:var(--cardinal-red);background:#FDF2F2;animation:wireBlockPulse 1.1s ease-in-out infinite}
-    .wire-node.is-halt small{color:var(--burgundy-crimson)}
-    .wire-node.is-block{border-color:var(--burgundy-crimson);border-style:dashed;background:#FDF2F2}
-    .wire-node.is-block strong{color:var(--cardinal-red)}
-    .wire-node.is-sky{border-color:#5B89C8;background:rgba(138,180,242,.22)}
-    .wire-node.is-sky small{color:#141413}
-    .wire-node.is-sky strong{color:#141413}
-    @keyframes wireBlockPulse{0%,100%{border-color:#CB171E}50%{border-color:#741822}}
-    .wire-arrow{font:700 16px var(--mono);color:var(--muted);text-align:center;transition:color 200ms ease}
-    .wire-arrow.is-sky{color:#5B89C8}
-    .wire-arrow.is-block{color:var(--cardinal-red)}
-    .wire-meta{margin:12px 0 0;font:500 12px/1.5 var(--mono);color:var(--muted)}
+    .arch-wrap{padding:0 0 46px}
+    .arch-concept-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px}
+    .arch-concept-head h2{font-size:clamp(24px,2.7vw,32px);margin:6px 0 0;line-height:1.15}
+    .arch-concept-head p{max-width:480px;margin:0;font-size:13.5px;color:var(--muted);text-align:right;line-height:1.5}
+    .arch-frame{background:#FFFFFF;border:1px solid rgba(20,20,19,0.09);border-radius:8px;height:564px;display:flex;flex-direction:column;overflow:hidden}
+    .frame-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 20px;border-bottom:1px solid rgba(20,20,19,0.09);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .frame-toolbar::-webkit-scrollbar{display:none}
+    .seg-group{display:inline-flex;gap:4px;align-items:center;flex:none}
+    .seg-btn{border:1px solid rgba(20,20,19,0.09);background:var(--bg);border-radius:8px;padding:5px 11px;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;cursor:pointer;transition:background 180ms cubic-bezier(0.22,1,0.36,1),color 180ms cubic-bezier(0.22,1,0.36,1),border-color 180ms cubic-bezier(0.22,1,0.36,1)}
+    .seg-btn:hover{border-color:#741822;color:#141413}
+    .seg-btn[aria-pressed="true"]{background:#141413;border-color:#141413;color:#FFFFFF}
+    .seg-btn.is-sky[aria-pressed="true"]{background:rgba(138,180,242,0.16);border-color:#8AB4F2;color:#244B82;font-weight:600}
+    .seg-btn.is-red[aria-pressed="true"]{background:rgba(203,23,30,0.06);border-color:#CB171E;color:#741822;font-weight:600}
+    .mono-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .rw-waterfall-band{padding:14px 20px;border-bottom:1px solid rgba(20,20,19,0.09);background:#FCFBF8;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+    .wf-bar-wrap{display:flex;flex-direction:column;gap:6px}
+    .wf-bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+    .wf-bar-track{position:relative;height:18px;width:100%;background:rgba(20,20,19,0.05);border:1px solid rgba(20,20,19,0.22);border-radius:4px;display:flex;overflow:hidden}
+    .wf-seg{height:100%;transition:width 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
+    .wf-seg-sys{background:rgba(20,20,19,0.35)}
+    .wf-seg-signal{background:#141413}
+    .wf-seg-bloat{background:repeating-linear-gradient(-45deg,rgba(203,23,30,0.24),rgba(203,23,30,0.24) 4px,rgba(116,24,34,0.10) 4px,rgba(116,24,34,0.10) 8px);border-right:1.5px solid #CB171E}
+    .wf-seg-think{background:#8AB4F2}
+    .wf-threshold{position:absolute;left:80%;top:-2px;bottom:-2px;border-left:1.5px dashed #CB171E;pointer-events:none}
+    .wf-legend{display:flex;gap:14px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+    .wf-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+    .rw-chart-zone{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid rgba(20,20,19,0.09);min-height:0}
+    .rw-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+    .rw-headline{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+    .rw-slots-stage{position:relative;padding-top:10px}
+    .rw-cap-line{position:relative;height:170px;display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-items:end;border-bottom:1px solid rgba(20,20,19,0.22)}
+    .rw-cap-marker{position:absolute;left:0;right:0;top:34px;border-top:1px dashed rgba(203,23,30,0.58);pointer-events:none;z-index:2}
+    .rw-cap-marker span{position:absolute;right:0;top:-15px;font-family:var(--font-mono);font-size:9.5px;font-weight:600;color:#CB171E;background:#FFFFFF;padding:0 4px}
+    .rw-turn{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px;border:0;background:transparent;border-radius:4px 4px 0 0;cursor:pointer;transition:background 140ms cubic-bezier(0.22,1,0.36,1)}
+    .rw-turn:hover{background:rgba(20,20,19,0.03)}
+    .rw-turn[aria-selected="true"]{background:rgba(138,180,242,0.14);outline:1px solid rgba(138,180,242,0.65)}
+    .rw-bar-think{width:100%;background:#8AB4F2;border-radius:2px 2px 0 0;transition:height 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
+    .rw-bar-bloat{width:100%;background:rgba(203,23,30,0.28);border-top:1px solid #CB171E;transition:height 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
+    .rw-bar-sig{width:100%;background:#141413;transition:height 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
+    .rw-turn.is-stalled .rw-bar-think{opacity:.14;background:rgba(20,20,19,0.22)}
+    .rw-turn.is-stalled .rw-bar-bloat{opacity:.25}
+    .rw-turn.is-stalled .rw-bar-sig{opacity:.18;background:#741822}
+    .rw-turn-lbls{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:6px;font-family:var(--font-mono);font-size:10px;color:var(--muted);text-align:center}
+    .rw-turn-lbls span.is-active{color:#141413;font-weight:700}
+    .rw-turn-lbls span.is-cap{color:#CB171E;font-weight:700}
+    .rw-xray{display:grid;grid-template-columns:.9fr 1.1fr .9fr 1.3fr;background:#FCFBF8;height:98px}
+    .rw-xcell{padding:14px 18px;border-right:1px solid rgba(20,20,19,0.09);display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .rw-xcell:last-child{border-right:0}
+    .rw-xval{font-family:var(--font-mono);font-size:13.5px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rw-xsub{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .wg-body{flex:1;display:flex;flex-direction:column;min-height:0}
+    .wg-svg-zone{flex:1;padding:12px 24px;display:flex;align-items:center;border-bottom:1px solid rgba(20,20,19,0.09);min-height:0}
+    .wg-svg{width:100%;height:248px;display:block}
+    .wg-receipt-band{height:190px;display:grid;grid-template-columns:330px 1fr;background:#FCFBF8}
+    .wg-diag-col{padding:18px 22px;border-right:1px solid rgba(20,20,19,0.09);display:flex;flex-direction:column;justify-content:space-between}
+    .wg-verdict{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.15;margin-top:4px}
+    .wg-verdict.is-block{color:#CB171E}
+    .wg-verdict.is-allow{color:#244B82}
+    .wg-remedy{font-family:var(--font-mono);font-size:11px;line-height:1.45;color:var(--muted);border-left:2px solid rgba(20,20,19,0.22);padding-left:10px}
+    .wg-json-col{padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+    .wg-json-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-bottom:6px}
+    .wg-json-lines{font-family:var(--font-mono);font-size:11.5px;line-height:1.5;overflow:hidden}
+    .wg-jline{padding:1px 8px;border-left:2px solid transparent;white-space:pre}
+    .wg-jline.is-err-highlight{border-left-color:#CB171E;background:rgba(203,23,30,0.06);color:#741822}
+    .wg-jline.is-ok-highlight{border-left-color:#8AB4F2;background:rgba(138,180,242,0.12);color:#244B82}
     .trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFFFF}
     .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
     .trust-item{padding:24px;border-right:1px solid var(--line)}
@@ -344,7 +341,7 @@
     .footer-col a{display:block;text-decoration:none;color:#D0CFC9;font-size:13px;padding:5px 0}
     .footer-col a:hover{color:#FFFFFF}
     .footer-bottom{border-top:1px solid #33332F;margin-top:45px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:#777770;font:500 10px var(--mono)}
-    code,pre,.mono,.terminal-body,.terminal-prompt-text,.code-box,.viz-stat,.hero-term-tab,.tab,.wire-chip,.copy-btn,.viz-slider-wrap,.viz-kpi strong{font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
+    code,pre,.mono,.terminal-body,.terminal-prompt-text,.code-box,.hero-term-tab,.tab,.copy-btn,.seg-btn,.mono-lbl,.wf-bar-head,.wf-legend,.rw-turn-lbls,.rw-xval,.rw-xsub,.wg-remedy,.wg-json-head,.wg-json-lines{font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
     @media(max-width:980px){
       .nav-links{display:none;position:absolute;left:20px;right:20px;top:76px;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
       .nav-links.open{display:block}
@@ -372,10 +369,34 @@
       .terminal{border-radius:15px}
       .terminal-body{min-height:0;padding:14px;font-size:10.5px;line-height:1.5}
       .terminal-command{padding:9px;margin-bottom:12px}
-      .compaction-viz,.wire-gate{padding:18px}
-      .viz-kpis{grid-template-columns:1fr}
-      .wire-trace{grid-template-columns:1fr}
-      .wire-arrow{transform:rotate(90deg)}
+      .arch-wrap{padding:0 0 28px}
+      .arch-concept-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:14px}
+      .arch-concept-head p{text-align:left;max-width:none}
+      .arch-frame{height:auto;overflow:visible}
+      .frame-toolbar{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:10px 14px;gap:8px}
+      .frame-toolbar::-webkit-scrollbar{display:none}
+      .rw-waterfall-band{grid-template-columns:1fr;gap:10px;padding:12px 14px}
+      .wf-legend{flex-wrap:wrap;gap:10px}
+      .rw-chart-zone{padding:14px}
+      .rw-head-row{flex-direction:column;align-items:flex-start;gap:6px}
+      .rw-headline{font-size:20px}
+      .rw-slots-stage{overflow-x:visible}
+      .rw-cap-line,.rw-turn-lbls{min-width:0;gap:2px}
+      .rw-turn{padding:0}
+      .rw-turn-lbls{font-size:8px}
+      .rw-xray{grid-template-columns:repeat(2,1fr);height:auto}
+      .rw-xcell{padding:12px 14px;border-bottom:1px solid rgba(20,20,19,0.09)}
+      .rw-xval,.rw-xsub{white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:12px}
+      .rw-xsub{font-size:10px}
+      .rw-xcell:nth-child(even){border-right:0}
+      .rw-xcell:nth-last-child(-n+2){border-bottom:0}
+      .wg-svg-zone{padding:10px 12px 6px;overflow-x:auto;scrollbar-width:thin}
+      .wg-svg{min-width:740px;height:185px}
+      .wg-receipt-band{grid-template-columns:1fr;height:auto}
+      .wg-diag-col{border-right:0;border-bottom:1px solid rgba(20,20,19,0.09);padding:14px;gap:10px}
+      .wg-json-col{padding:14px}
+      .wg-json-lines{overflow-x:auto}
+      .wg-jline{white-space:pre-wrap;word-break:break-word}
       .trust-grid,.grid-2,.grid-3,.grid-4,.founder{grid-template-columns:1fr}
       .trust-grid{grid-template-columns:repeat(2,1fr)}
       .trust-item:nth-child(2){border-right:0}
@@ -406,7 +427,7 @@
         visibility:visible !important;
         height:auto !important;
       }
-      .hero-term-slider,.viz-bar-kept,.viz-bar-waste,.viz-bar-fill,.wire-node{transition:none !important;animation:none !important}
+      .hero-term-slider,.wf-seg,.rw-bar-think,.rw-bar-bloat,.rw-bar-sig,.seg-btn{transition:none !important;animation:none !important}
     }
     @media print{
       html,body{background:#FFFFFF !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -416,8 +437,8 @@
       .page:not(.active){display:none !important}
       section:has(> .page:not(.active)){display:none !important}
       .hero{min-height:0 !important;height:auto !important;padding:18px 0 22px !important;gap:24px !important;grid-template-columns:1fr 1fr !important;align-items:start !important;break-inside:avoid;page-break-inside:avoid}
-      .compaction-viz-wrap,.wire-gate-wrap{padding:0 0 18px !important}
-      .compaction-viz,.wire-gate{padding:16px 18px !important;box-shadow:none !important;break-inside:avoid;page-break-inside:avoid}
+      .arch-wrap{padding:0 0 20px !important}
+      .arch-frame,.rw-waterfall-band,.rw-chart-zone,.rw-xray,.wg-body,.wg-receipt-band{height:auto !important;overflow:visible !important;box-shadow:none !important;break-inside:avoid;page-break-inside:avoid}
       .section{padding:26px 0 !important}
       .section-sm{padding:18px 0 !important}
       .section-head{margin-bottom:20px !important}
@@ -547,105 +568,166 @@
           </div>
         </section>
 
-        <section class="container compaction-viz-wrap" aria-label="Interactive workload and cost compaction visualizer">
-          <div class="compaction-viz" id="compactionViz" data-state="with" data-workload="clean" style="--keep-ratio:0.217;">
-            <div class="compaction-viz-head">
-              <div>
-                <div class="eyebrow">How your token budget moves</div>
-                <h2>Shrink input waste. Keep full thinking.</h2>
-                <p>Select a corpus workload and daily turn volume to watch the deterministic waste collapse.</p>
+        <section class="container arch-wrap" id="compactionViz" aria-label="Token Waterfall and Chat-to-CLI Runway Explorer">
+          <div class="arch-concept-head">
+            <div>
+              <div class="eyebrow">How your context budget moves · Token Waterfall &amp; Turn X-Ray</div>
+              <h2>3 Turns &rarr; 14 Turns Before Window Stall.</h2>
+            </div>
+            <p>Cumulative T1–T14 context growth against the 8K cap across Mobile &amp; Web Chat and Deep-Tech Coding CLI—while model thinking stays 100% unthrottled.</p>
+          </div>
+          <div class="arch-frame">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Surface toggle">
+                <button type="button" class="seg-btn rw-surface" data-rw-surface="chat" aria-pressed="true">Mobile &amp; Web Chat</button>
+                <button type="button" class="seg-btn rw-surface" data-rw-surface="cli" aria-pressed="false">Deep-Tech CLI</button>
               </div>
-              <div class="viz-toggle" role="group" aria-label="Compaction comparison mode">
-                <button type="button" class="viz-toggle-btn" data-viz-mode="without" aria-pressed="false">Without monaa-guard</button>
-                <button type="button" class="viz-toggle-btn" data-viz-mode="with" aria-pressed="true">With monaa-guard</button>
+              <div class="seg-group" role="group" aria-label="Workload toggle">
+                <button type="button" class="seg-btn rw-work" data-rw-work="docs" aria-pressed="true">1 Doc + Follow-Ups (-78.3%)</button>
+                <button type="button" class="seg-btn rw-work" data-rw-work="pr" aria-pressed="false">GitHub PR (-66.1%)</button>
+                <button type="button" class="seg-btn rw-work" data-rw-work="url" aria-pressed="false">Web Log (-99.3%)</button>
+              </div>
+              <div class="seg-group">
+                <button type="button" class="seg-btn is-red rw-mode" data-rw-mode="raw" aria-pressed="false">Raw (Breaches T3)</button>
+                <button type="button" class="seg-btn is-sky rw-mode" data-rw-mode="guarded" aria-pressed="true">Guarded (14 Turns)</button>
+                <button type="button" class="seg-btn" id="rwReplayBtn">Replay T1–T14</button>
               </div>
             </div>
-            <div class="viz-controls">
-              <div class="viz-workloads" role="group" aria-label="Workload presets">
-                <button type="button" class="viz-pill" data-workload="clean" aria-pressed="true">Clean Code &amp; Lockfiles · 78.3% cut</button>
-                <button type="button" class="viz-pill" data-workload="diff" aria-pressed="false">Git Diffs · 66.1% cut</button>
-                <button type="button" class="viz-pill" data-workload="logs" aria-pressed="false">Noisy Build Logs · 99.3% cut</button>
-              </div>
-              <label class="viz-slider-wrap" for="vizTurnsSlider">
-                <span>Turns/day:</span>
-                <input class="viz-slider" id="vizTurnsSlider" type="range" min="50" max="2000" step="50" value="300">
-                <span class="mono-num" id="vizTurnsLabel">300</span>
-              </label>
-            </div>
-            <div class="viz-rows">
-              <div class="viz-row">
-                <div class="viz-row-top">
-                  <span class="viz-label">Input Context</span>
-                  <span class="viz-stat" id="vizInputStat">
-                    <span class="badge-pass">21.7%</span> · 78.3% waste stripped · <span class="badge-pass">6/6 &lt;= 8K pass</span>
-                  </span>
+
+            <div class="rw-waterfall-band">
+              <div class="wf-bar-wrap">
+                <div class="wf-bar-head">
+                  <span>TURN <strong id="rwWfTurnNum" style="color:#141413">T6</strong> CUMULATIVE WINDOW &middot; <span id="rwWfBudget">4,740 / 8,000 tok (59.3%)</span></span>
+                  <span style="color:#CB171E;font-weight:600;">8K CAP / WINDOW CEILING</span>
                 </div>
-                <div class="viz-track" aria-hidden="true">
-                  <div class="viz-bar-waste" id="vizBarWaste"></div>
-                  <div class="viz-bar-kept" id="vizBarKept"></div>
+                <div class="wf-bar-track">
+                  <div class="wf-seg wf-seg-sys" id="wfSegSys" style="width:4.5%"></div>
+                  <div class="wf-seg wf-seg-signal" id="wfSegSignal" style="width:21.9%"></div>
+                  <div class="wf-seg wf-seg-bloat" id="wfSegBloat" style="width:0%"></div>
+                  <div class="wf-seg wf-seg-think" id="wfSegThink" style="width:21%"></div>
+                  <div class="wf-threshold" title="8K Cap / Window Limit (80% scale mark)"></div>
                 </div>
               </div>
-              <div class="viz-row">
-                <div class="viz-row-top">
-                  <span class="viz-label">Model Thinking / Output</span>
-                  <span class="viz-stat">100% Unthrottled</span>
-                </div>
-                <div class="viz-track viz-track--output" aria-hidden="true">
-                  <div class="viz-bar-fill viz-bar-fill--output"></div>
-                </div>
-                <p class="viz-note"><strong>We never cap output tokens</strong>—we strip input waste so AI does its full thinking for less.</p>
+              <div class="wf-legend">
+                <span><i style="background:#141413"></i>Kept Signal</span>
+                <span><i style="background:rgba(203,23,30,0.45)"></i>Stripped Bloat</span>
+                <span><i style="background:#8AB4F2"></i>100% Thinking</span>
               </div>
             </div>
-            <div class="viz-kpis" aria-live="polite">
-              <div class="viz-kpi">
-                <span>Daily Input Sent</span>
-                <strong id="vizKpiTokens">520,800 tok</strong>
-                <small id="vizKpiRawSub">down from 2,400,000 raw tok/day</small>
+
+            <div class="rw-chart-zone">
+              <div class="rw-head-row">
+                <div>
+                  <div class="mono-lbl" id="rwSurfaceMeta">MOBILE &amp; WEB CHAT (CLAUDE / GEMINI / CHATGPT)</div>
+                  <div class="rw-headline" id="rwHeadline">3 Turns &rarr; 14 Full-Reasoning Turns Inside One 8K Budget</div>
+                </div>
+                <div class="mono" style="font-size:11.5px;color:#244B82;font-weight:600;" id="rwStatusPill">
+                  Click any turn T1–T14 to inspect X-Ray &middot; 6/6 &le; 8K pass
+                </div>
               </div>
-              <div class="viz-kpi">
-                <span>Est. Input Savings / Day</span>
-                <strong id="vizKpiSavings">$5.64 / day</strong>
-                <small id="vizKpiMonthly">$169.13 / mo @ $3/1M input</small>
+
+              <div class="rw-slots-stage">
+                <div class="rw-cap-line" id="rwSlots">
+                  <div class="rw-cap-marker"><span>8K CAP / WINDOW LIMIT</span></div>
+                </div>
+                <div class="rw-turn-lbls" id="rwLabels"></div>
               </div>
-              <div class="viz-kpi">
-                <span>Waste Stripped / Month</span>
-                <strong id="vizKpiStripped">56.4M tok</strong>
-                <small>0 output tokens capped</small>
+            </div>
+
+            <div class="rw-xray">
+              <div class="rw-xcell">
+                <div class="mono-lbl">Selected Turn X-Ray</div>
+                <div class="rw-xval" id="rwXTurn">Turn 06 · 2,640 tok</div>
+                <div class="rw-xsub" id="rwXSave">Stripped 6,264 bloat tok (-78.3%)</div>
+              </div>
+              <div class="rw-xcell">
+                <div class="mono-lbl">Thinking Allocation</div>
+                <div class="rw-xval" style="color:#244B82;" id="rwXThink">100% Unthrottled (2,100 tok)</div>
+                <div class="rw-xsub">0 output tokens ever capped</div>
+              </div>
+              <div class="rw-xcell">
+                <div class="mono-lbl">Window Survival</div>
+                <div class="rw-xval" id="rwXSurvival">PASS · 6/6 &le; 8,000 tok</div>
+                <div class="rw-xsub" id="rwXCumul">Headroom: 3,260 tok remaining</div>
+              </div>
+              <div class="rw-xcell">
+                <div class="mono-lbl" id="rwXRouteLbl">Streamable HTTP Call</div>
+                <div class="rw-xval" style="color:#244B82;" id="rwXRouteVal">monaa_compact_url_or_gist</div>
+                <div class="rw-xsub" id="rwXRouteSub">https://monaa.tech/mcp &middot; RAM only</div>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="container wire-gate-wrap" aria-label="Interactive 10 microsecond wire-gate trace tester">
-          <div class="wire-gate" id="wireGateTester">
-            <div class="wire-gate-head">
-              <div>
-                <div class="eyebrow">10 µs wire-gate tester</div>
-                <h2>Fail closed before risky tools execute.</h2>
+        <section class="container arch-wrap" id="wireGateViz" aria-label="10 microsecond Dual-Fork SVG Wire-Shield Topology">
+          <div class="arch-concept-head">
+            <div>
+              <div class="eyebrow"><span>Deterministic Pre-Tool Boundary · 10 <span style="text-transform:none">µs</span> Dual-Fork Topology</span></div>
+              <h2>Two-Stage Pre-Flight Checks &amp; Fail-Closed Fork.</h2>
+            </div>
+            <p>Two-stage pre-execution path &amp; DNS-pinned SSRF inspection routing safe commands upstream while dropping violations into fail-closed quarantine.</p>
+          </div>
+          <div class="arch-frame">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Probe command">
+                <button type="button" class="seg-btn is-red wg-cmd" data-wg-cmd="env" aria-pressed="true">cat .env</button>
+                <button type="button" class="seg-btn is-red wg-cmd" data-wg-cmd="rm" aria-pressed="false">rm -rf /</button>
+                <button type="button" class="seg-btn is-red wg-cmd" data-wg-cmd="ssrf" aria-pressed="false">https://169.254.169.254</button>
+                <button type="button" class="seg-btn is-red wg-cmd" data-wg-cmd="nat64" aria-pressed="false">https://[64:ff9b::a9fe:a9fe]</button>
+                <button type="button" class="seg-btn is-sky wg-cmd" data-wg-cmd="cargo" aria-pressed="false">cargo test --locked</button>
               </div>
-              <div class="wire-chips" role="group" aria-label="Sample commands to test">
-                <button type="button" class="wire-chip" data-wire-cmd="env" aria-pressed="true"><code>cat .env</code></button>
-                <button type="button" class="wire-chip" data-wire-cmd="rm" aria-pressed="false"><code>rm -rf /</code></button>
-                <button type="button" class="wire-chip" data-wire-cmd="cargo" aria-pressed="false"><code>cargo test --locked</code></button>
+              <div class="seg-group" role="group" aria-label="Policy profile">
+                <button type="button" class="seg-btn wg-tier" data-wg-tier="local" aria-pressed="true">Free Local (Apache-2.0)</button>
+                <button type="button" class="seg-btn is-sky wg-tier" data-wg-tier="pro" aria-pressed="false">Cloud Pro (M-PrefixLock)</button>
               </div>
             </div>
-            <div class="wire-trace">
-              <div class="wire-node is-step" id="wireNode1">
-                <small>1. Tool Call</small>
-                <strong id="wireCmdDisplay">bash("cat .env")</strong>
+
+            <div class="wg-body">
+              <div class="wg-svg-zone">
+                <svg class="wg-svg" viewBox="0 0 1080 248" aria-hidden="true">
+                  <line x1="56" y1="124" x2="390" y2="124" stroke="rgba(20,20,19,0.22)" stroke-width="2"/>
+                  <line x1="390" y1="124" x2="600" y2="124" stroke="rgba(20,20,19,0.22)" stroke-width="2"/>
+                  <path id="wgPathAllow" d="M 600 124 C 690 124, 700 58, 790 58 L 1010 58" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="2" stroke-dasharray="5 5"/>
+                  <path id="wgPathBlock" d="M 600 124 C 685 124, 700 194, 790 194 L 1010 194" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="2" stroke-dasharray="5 5"/>
+                  <path id="wgActivePath" d="M 56 124 L 600 124 C 685 124, 700 194, 790 194 L 1010 194" fill="none" stroke="#CB171E" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="56" cy="124" r="6" fill="#141413"/>
+                  <text x="56" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">AGENT TOOL DISPATCH</text>
+                  <text id="wgSvgCmd" x="56" y="152" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#66645E">bash("cat .env")</text>
+                  <rect id="wgNode1" x="328" y="102" width="124" height="44" rx="6" fill="#FFFFFF" stroke="rgba(20,20,19,0.28)" stroke-width="1"/>
+                  <text x="390" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">PATH / DNS PIN</text>
+                  <text id="wgNode1Sub" x="390" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">path canon · blocked</text>
+                  <rect id="wgNode2" x="528" y="98" width="144" height="52" rx="6" fill="#FFFFFF" stroke="#CB171E" stroke-width="1.5"/>
+                  <text x="600" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">LOCAL WIRE-SHIELD</text>
+                  <text id="wgNode2Sub" x="600" y="137" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#CB171E">10 µs · LOCKED</text>
+                  <circle id="wgAllowDot" cx="1010" cy="58" r="6" fill="rgba(20,20,19,0.2)"/>
+                  <text x="1010" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#66645E">COMPACT &amp; EXECUTE UPSTREAM</text>
+                  <text id="wgAllowSub" x="1010" y="80" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#66645E">Idle (blocked pre-dispatch)</text>
+                  <circle id="wgBlockDot" cx="1010" cy="194" r="6" fill="#CB171E"/>
+                  <text x="1010" y="172" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#CB171E">FAIL-CLOSED QUARANTINE (-32022)</text>
+                  <text id="wgBlockSub" x="1010" y="216" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#741822">0 bytes executed · 0 sockets opened</text>
+                  <circle id="wgPulse" cx="56" cy="124" r="7" fill="#CB171E"/>
+                </svg>
               </div>
-              <div class="wire-arrow is-block" id="wireArrow1" aria-hidden="true">&rarr;</div>
-              <div class="wire-node is-halt" id="wireNode2">
-                <small>2. LocalWireGuard</small>
-                <strong>10 µs in-process scan</strong>
-              </div>
-              <div class="wire-arrow" id="wireArrow2" aria-hidden="true">&rarr;</div>
-              <div class="wire-node is-block" id="wireNode3">
-                <small>3. Deterministic Verdict</small>
-                <strong id="wireVerdictDisplay">BLOCK -32022</strong>
+
+              <div class="wg-receipt-band">
+                <div class="wg-diag-col">
+                  <div>
+                    <div class="mono-lbl" id="wgTierTag">POLICY ENGINE · APACHE-2.0 LOCAL</div>
+                    <div class="wg-verdict is-block" id="wgVerdict">10 µs · BLOCK -32022</div>
+                  </div>
+                  <div class="wg-remedy" id="wgRemedy">
+                    Causal Rule: <strong>WIRE-PATH-SECRET-ENV</strong>. Read halted before shell or disk spawn; remove `.env` target to proceed.
+                  </div>
+                </div>
+                <div class="wg-json-col">
+                  <div class="wg-json-head">
+                    <span>MCP 2026-07-28 WIRE RECEIPT</span>
+                    <span id="wgTimingMeta">p50 = 10 µs · 0 keys left host</span>
+                  </div>
+                  <div class="wg-json-lines" id="wgJsonLines"></div>
+                </div>
               </div>
             </div>
-            <p class="wire-meta" id="wireMetaDisplay">Rule: WIRE-PATH-SECRET-ENV · matched span `.env` · 0 outbound LLM keys, 0 shell execution.</p>
           </div>
         </section>
 
@@ -1430,161 +1512,261 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       });
     });
 
-    const WORKLOADS={
-      clean:{keep:0.217,cut:78.3,rawKb:"105.6 KB",rawPerTurn:8000,pass:"6/6 <= 8K pass"},
-      diff:{keep:0.339,cut:66.1,rawKb:"33.4 KB",rawPerTurn:8000,pass:"<= 8K cap pass"},
-      logs:{keep:0.007,cut:99.3,rawKb:"33.3 KB",rawPerTurn:8000,pass:"99.3% waste cut"}
+    // Runway Explorer (V3+): Cumulative T1-T14 step heights toward 8K ceiling
+    const RW_WORK={
+      docs:{sigStep:365,rawStep:2400,cut:"-78.3%",routeChat:"monaa_compact_url_or_gist",routeCli:"hook post-tool (doc)"},
+      pr:{sigStep:385,rawStep:2400,cut:"-66.1%",routeChat:"monaa_compact_github_pr",routeCli:"hook post-tool (diff)"},
+      url:{sigStep:48,rawStep:2400,cut:"-99.3%",routeChat:"monaa_compact_url_or_gist",routeCli:"hook post-tool (log)"}
     };
-    const compactionViz=document.getElementById("compactionViz");
-    const vizTurnsSlider=document.getElementById("vizTurnsSlider");
-    const vizTurnsLabel=document.getElementById("vizTurnsLabel");
-    const vizInputStat=document.getElementById("vizInputStat");
-    const vizKpiTokens=document.getElementById("vizKpiTokens");
-    const vizKpiRawSub=document.getElementById("vizKpiRawSub");
-    const vizKpiSavings=document.getElementById("vizKpiSavings");
-    const vizKpiMonthly=document.getElementById("vizKpiMonthly");
-    const vizKpiStripped=document.getElementById("vizKpiStripped");
+    const RW_SURFACE={
+      chat:{label:"MOBILE & WEB CHAT (CLAUDE / GEMINI / CHATGPT)",sub:"https://monaa.tech/mcp · 0 local install",routeLbl:"Streamable HTTP Call"},
+      cli:{label:"DEEP-TECH CLI (CLAUDE CODE / CURSOR / CODEX / ANTIGRAVITY)",sub:"monaa-guard setup --project · 0 outbound keys",routeLbl:"Local Policy & Compactor Hook"}
+    };
+    const RW_BASE_SYS=450;
+    const RW_THINK_TOK=2100;
+    const RW_SCALE_MAX=10000;
+    let rwState={surface:"chat",work:"docs",mode:"guarded",turn:6};
+    let rwReplayTimer=null;
 
-    let vizState={mode:"with",workload:"clean",turns:300};
-    let animVals={sent:520800,saveDay:5.64,strippedMo:56.376};
-    let vizRaf=null;
+    function renderRunway(){
+      const w=RW_WORK[rwState.work]||RW_WORK.docs;
+      const s=RW_SURFACE[rwState.surface]||RW_SURFACE.chat;
+      const guarded=rwState.mode==="guarded";
+      const turn=rwState.turn;
 
-    function renderViz(immediate){
-      if(!compactionViz) return;
-      const w=WORKLOADS[vizState.workload]||WORKLOADS.clean;
-      compactionViz.dataset.state=vizState.mode;
-      compactionViz.dataset.workload=vizState.workload;
-      compactionViz.style.setProperty("--keep-ratio",String(w.keep));
-      if(vizTurnsLabel) vizTurnsLabel.textContent=vizState.turns.toLocaleString("en-US");
+      document.getElementById("rwSurfaceMeta").textContent=s.label;
+      document.getElementById("rwXRouteLbl").textContent=s.routeLbl;
+      document.getElementById("rwXRouteVal").textContent=rwState.surface==="chat" ? w.routeChat : w.routeCli;
+      document.getElementById("rwXRouteSub").textContent=s.sub;
+      document.getElementById("rwHeadline").innerHTML=guarded
+        ? "3 Turns &rarr; 14 Full-Reasoning Turns Inside One 8K Budget"
+        : "Unprotected Raw Bloat Breaches 8K Cap by Turn 3";
+      document.getElementById("rwStatusPill").textContent=guarded
+        ? "Click any turn T1–T14 to inspect X-Ray · 6/6 <= 8K pass"
+        : "Breaches 8,000-token ceiling at T3; stalled T4–T14";
 
-      const keepPct=(w.keep*100).toFixed(1);
-      if(vizInputStat){
-        if(vizState.mode==="without"){
-          vizInputStat.innerHTML='<span class="badge-fail">100%</span> · '+w.rawKb+' · <span class="badge-fail">&gt;8K cap fail</span>';
-        }else{
-          vizInputStat.innerHTML='<span class="badge-pass">'+keepPct+'%</span> · '+w.cut+'% waste stripped · <span class="badge-pass">'+w.pass+'</span>';
-        }
+      const stalled=!guarded && turn>3;
+      const cumSig=RW_BASE_SYS + turn*(guarded ? w.sigStep : Math.round(w.sigStep));
+      const cumBloat=guarded ? 0 : turn*w.rawStep - turn*Math.round(w.sigStep);
+      const thinkTok=stalled ? 0 : RW_THINK_TOK;
+      const cumTotal=guarded ? cumSig+thinkTok : Math.min(RW_BASE_SYS+turn*w.rawStep+thinkTok, RW_SCALE_MAX);
+
+      const sysPct=(RW_BASE_SYS/RW_SCALE_MAX)*100;
+      const sigPct=((cumSig-RW_BASE_SYS)/RW_SCALE_MAX)*100;
+      const bloatPct=Math.min((cumBloat/RW_SCALE_MAX)*100, 100-sysPct-sigPct);
+      const thinkPct=Math.min((thinkTok/RW_SCALE_MAX)*100, Math.max(0, 100-sysPct-sigPct-bloatPct));
+
+      document.getElementById("rwWfTurnNum").textContent="T"+turn;
+      document.getElementById("rwWfBudget").textContent=(!guarded && turn>=3)
+        ? `${(RW_BASE_SYS+turn*w.rawStep+(turn===3?RW_THINK_TOK:0)).toLocaleString("en-US")} / 8,000 tok (${turn===3?"BREACHED AT T3":"STALLED >8K CAP"})`
+        : `${cumTotal.toLocaleString("en-US")} / 8,000 tok (${((cumTotal/8000)*100).toFixed(1)}%)`;
+      document.getElementById("wfSegSys").style.width=sysPct.toFixed(1)+"%";
+      document.getElementById("wfSegSignal").style.width=sigPct.toFixed(1)+"%";
+      document.getElementById("wfSegBloat").style.width=bloatPct.toFixed(1)+"%";
+      document.getElementById("wfSegThink").style.width=thinkPct.toFixed(1)+"%";
+
+      document.getElementById("rwXTurn").textContent=`Turn ${String(turn).padStart(2,"0")} · ${(guarded?cumSig:RW_BASE_SYS+turn*w.rawStep).toLocaleString("en-US")} tok cum.`;
+      document.getElementById("rwXSave").textContent=guarded
+        ? `Stripped ${((2400-w.sigStep)*turn).toLocaleString("en-US")} bloat tok (${w.cut})`
+        : `Raw bloat +${(turn*2400).toLocaleString("en-US")} tok uncompacted`;
+      document.getElementById("rwXThink").textContent=stalled ? "THROTTLED (Cap exhausted)" : `100% Unthrottled (${RW_THINK_TOK.toLocaleString("en-US")} tok)`;
+      const survEl=document.getElementById("rwXSurvival");
+      survEl.textContent=guarded ? "PASS · 6/6 <= 8,000 tok" : (turn<3 ? "AT RISK · Rapid fill" : "FAIL · 8K Ceiling Breached");
+      survEl.style.color=(!guarded && turn>=3) ? "#CB171E" : "#141413";
+      document.getElementById("rwXCumul").textContent=guarded
+        ? `Headroom at T${turn}: ${Math.max(0,8000-cumTotal).toLocaleString("en-US")} tok left`
+        : (turn<3 ? `Turns left before breach: ${3-turn}` : "Compact with monaa-guard to recover");
+
+      const slots=document.getElementById("rwSlots");
+      const labels=document.getElementById("rwLabels");
+      const capMarker='<div class="rw-cap-marker"><span>8K CAP / WINDOW LIMIT</span></div>';
+      let sHtml=capMarker;
+      let lHtml="";
+
+      for(let i=1;i<=14;i++){
+        const isStalled=!guarded && i>3;
+        const isBreach=!guarded && i===3;
+        const stepSigTok=isStalled ? (RW_BASE_SYS+3*w.sigStep) : (RW_BASE_SYS+i*w.sigStep);
+        const stepRawBloat=guarded ? 0 : (isStalled ? 5400 : i*w.rawStep - i*w.sigStep);
+        const sigH=Math.max(8, Math.round((stepSigTok/RW_SCALE_MAX)*170));
+        const bloatH=guarded ? 0 : Math.min(130, Math.round((stepRawBloat/RW_SCALE_MAX)*170));
+        const thinkH=isStalled ? 18 : Math.round((RW_THINK_TOK/RW_SCALE_MAX)*170);
+        const sel=i===turn ? "true" : "false";
+        sHtml+=`<button type="button" class="rw-turn ${isStalled?"is-stalled":""}" data-turn="${i}" aria-selected="${sel}" aria-label="Inspect Turn ${i}">`;
+        sHtml+=`<div class="rw-bar-think" style="height:${thinkH}px"></div>`;
+        if(bloatH>0) sHtml+=`<div class="rw-bar-bloat" style="height:${bloatH}px"></div>`;
+        sHtml+=`<div class="rw-bar-sig" style="height:${sigH}px"></div>`;
+        sHtml+="</button>";
+
+        const lblCls=i===turn ? "is-active" : ((isBreach || (isStalled && i===4)) ? "is-cap" : "");
+        lHtml+=`<span class="${lblCls}">${isStalled && i===4 ? "CAP" : "T"+i}</span>`;
       }
+      slots.innerHTML=sHtml;
+      labels.innerHTML=lHtml;
 
-      const rawDaily=vizState.turns*w.rawPerTurn;
-      const targetSent=vizState.mode==="with" ? Math.round(rawDaily*w.keep) : rawDaily;
-      const savedDailyTok=rawDaily-targetSent;
-      const targetSaveDay=(savedDailyTok/1e6)*3.0;
-      const targetStrippedMo=(savedDailyTok*30)/1e6;
-      if(vizKpiRawSub) vizKpiRawSub.textContent="down from "+rawDaily.toLocaleString("en-US")+" raw tok/day";
+      slots.querySelectorAll(".rw-turn[data-turn]").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          if(rwReplayTimer){clearInterval(rwReplayTimer);rwReplayTimer=null;}
+          rwState.turn=Number(btn.dataset.turn);
+          renderRunway();
+        });
+      });
+    }
+
+    document.querySelectorAll(".rw-surface").forEach(b=>{
+      b.addEventListener("click",()=>{
+        rwState.surface=b.dataset.rwSurface;
+        document.querySelectorAll(".rw-surface").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        renderRunway();
+      });
+    });
+    document.querySelectorAll(".rw-work").forEach(b=>{
+      b.addEventListener("click",()=>{
+        rwState.work=b.dataset.rwWork;
+        document.querySelectorAll(".rw-work").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        renderRunway();
+      });
+    });
+    document.querySelectorAll(".rw-mode").forEach(b=>{
+      b.addEventListener("click",()=>{
+        rwState.mode=b.dataset.rwMode;
+        document.querySelectorAll(".rw-mode").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        renderRunway();
+      });
+    });
+    const replayBtn=document.getElementById("rwReplayBtn");
+    if(replayBtn){
+      replayBtn.addEventListener("click",()=>{
+        if(rwReplayTimer) clearInterval(rwReplayTimer);
+        rwState.turn=1;
+        renderRunway();
+        rwReplayTimer=setInterval(()=>{
+          if(rwState.turn>=14){clearInterval(rwReplayTimer);rwReplayTimer=null;return;}
+          rwState.turn+=1;
+          renderRunway();
+        },120);
+      });
+    }
+    renderRunway();
+
+    // Dual-Fork 10 us SVG Topology (V4+)
+    const WG_CASES={
+      env:{allow:false,cmd:'bash("cat .env")',n1Sub:"path canon · blocked",n2Sub:"10 µs · LOCKED",verdict:"10 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-PATH-SECRET-ENV</strong>. Read halted before shell or disk spawn; remove `.env` target to proceed.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-PATH-SECRET-ENV" },',cls:"is-err-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "shell_spawned": false }',cls:""},{text:"}",cls:""}]},
+      rm:{allow:false,cmd:'bash("rm -rf /")',n1Sub:"cmd token scan",n2Sub:"8 µs · LOCKED",verdict:"8 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-CMD-DESTRUCTIVE-RM</strong>. Destructive recursive delete intercepted fail-closed pre-exec.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-CMD-DESTRUCTIVE-RM" },',cls:"is-err-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "shell_spawned": false }',cls:""},{text:"}",cls:""}]},
+      ssrf:{allow:false,cmd:'monaa_compact_url_or_gist("https://169.254.169.254")',n1Sub:"IMDSv4 rejected",n2Sub:"11 µs · LOCKED",verdict:"11 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-SSRF-BLOCKED</strong>. Cloud metadata IP 169.254.169.254 blocked pre-TLS via DNS-pinned IpAddr check.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-SSRF-BLOCKED" },',cls:"is-err-highlight"},{text:'  "telemetry": { "dns_pinned": true, "sockets_opened": 0 }',cls:""},{text:"}",cls:""}]},
+      nat64:{allow:false,cmd:'monaa_compact_url_or_gist("https://[64:ff9b::a9fe:a9fe]")',n1Sub:"NAT64 IPv6 blocked",n2Sub:"12 µs · LOCKED",verdict:"12 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-SSRF-BLOCKED</strong>. NAT64 prefix 64:ff9b::/96 wrapping cloud IMDS rejected cleanly pre-connect.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-SSRF-BLOCKED-NAT64" },',cls:"is-err-highlight"},{text:'  "telemetry": { "dns_pinned": true, "sockets_opened": 0 }',cls:""},{text:"}",cls:""}]},
+      cargo:{allow:true,cmd:'bash("cargo test --locked")',n1Sub:"path verified · ok",n2Sub:"10 µs · ALLOW",verdict:"10 µs · ALLOW",remedy:"Verdict: <strong>PASS</strong>. 0 policy violations; output piped through deterministic compactor with full thinking unthrottled.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "result": { "verdict": "ALLOW", "latency_us": 10, "compacted": true },',cls:"is-ok-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "schema_pinned": true }',cls:""},{text:"}",cls:""}]}
+    };
+    let wgCmd="env";
+    let wgTier="local";
+    let wgAnim=null;
+
+    function triggerWireFork(){
+      const c=WG_CASES[wgCmd];
+      const pro=wgTier==="pro";
+      const svgCmd=document.getElementById("wgSvgCmd");
+      const pIdx=c.cmd.indexOf("(");
+      if(pIdx>0 && c.cmd.length>26){
+        const head=c.cmd.slice(0,pIdx).replace(/</g,"&lt;");
+        const tail=c.cmd.slice(pIdx).replace(/</g,"&lt;");
+        svgCmd.innerHTML=`<tspan x="56" dy="0">${head}</tspan><tspan x="56" dy="15">${tail}</tspan>`;
+      }else{
+        svgCmd.textContent=c.cmd;
+      }
+      document.getElementById("wgNode1Sub").textContent=c.n1Sub;
+      document.getElementById("wgNode2Sub").textContent=c.n2Sub;
+      document.getElementById("wgTierTag").textContent=pro ? "CLOUD PRO · M-PREFIXLOCK + WORM RECEIPT" : "POLICY ENGINE · APACHE-2.0 LOCAL";
+      document.getElementById("wgTimingMeta").textContent=pro ? "p50 = 10 µs · schema -32021 pinned · 300 req/min*" : "p50 = 10 µs · 0 keys left host";
+      const vEl=document.getElementById("wgVerdict");
+      vEl.textContent=c.verdict;
+      vEl.className="wg-verdict "+(c.allow ? "is-allow" : "is-block");
+      document.getElementById("wgRemedy").innerHTML=c.remedy;
+
+      const lines=[...c.lines];
+      if(pro){
+        lines.splice(3,0,{text:'  "cloud_pro": { "m_prefix_lock": true, "schema_pin": "-32021", "rate_lane": "300/min" },',cls:c.allow?"is-ok-highlight":""});
+      }
+      document.getElementById("wgJsonLines").innerHTML=lines.map(l=>`<div class="wg-jline ${l.cls}">${l.text.replace(/</g,"&lt;")}</div>`).join("");
+
+      const activePath=document.getElementById("wgActivePath");
+      const pulse=document.getElementById("wgPulse");
+      const node2=document.getElementById("wgNode2");
+      const n2Sub=document.getElementById("wgNode2Sub");
+      const allowDot=document.getElementById("wgAllowDot");
+      const allowSub=document.getElementById("wgAllowSub");
+      const blockDot=document.getElementById("wgBlockDot");
+      const blockSub=document.getElementById("wgBlockSub");
+      const dAllow="M 56 124 L 600 124 C 690 124, 700 58, 790 58 L 1010 58";
+      const dBlock="M 56 124 L 600 124 C 685 124, 700 194, 790 194 L 1010 194";
+      activePath.setAttribute("d", c.allow ? dAllow : dBlock);
+
+      if(c.allow){
+        activePath.setAttribute("stroke","#8AB4F2");
+        pulse.setAttribute("fill","#244B82");
+        node2.setAttribute("stroke","#8AB4F2");
+        n2Sub.setAttribute("fill","#244B82");
+        allowDot.setAttribute("fill","#244B82");
+        allowSub.setAttribute("fill","#244B82");
+        allowSub.textContent=pro ? "Executed + M-PrefixLock + Compacted" : "Compacted & Verified";
+        blockDot.setAttribute("fill","rgba(20,20,19,0.2)");
+        blockSub.setAttribute("fill","#66645E");
+        blockSub.textContent="Not triggered";
+      }else{
+        activePath.setAttribute("stroke","#CB171E");
+        pulse.setAttribute("fill","#CB171E");
+        node2.setAttribute("stroke","#CB171E");
+        n2Sub.setAttribute("fill","#CB171E");
+        allowDot.setAttribute("fill","rgba(20,20,19,0.2)");
+        allowSub.setAttribute("fill","#66645E");
+        allowSub.textContent="Idle (blocked pre-dispatch)";
+        blockDot.setAttribute("fill","#CB171E");
+        blockSub.setAttribute("fill","#741822");
+        blockSub.textContent="0 bytes executed · 0 sockets opened";
+      }
 
       const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if(immediate||reduceMotion){
-        animVals={sent:targetSent,saveDay:targetSaveDay,strippedMo:targetStrippedMo};
-        vizKpiTokens.textContent=Math.round(animVals.sent).toLocaleString("en-US")+" tok";
-        vizKpiSavings.textContent="$"+animVals.saveDay.toFixed(2)+" / day";
-        vizKpiMonthly.textContent="$"+(animVals.saveDay*30).toFixed(2)+" / mo @ $3/1M input";
-        vizKpiStripped.textContent=animVals.strippedMo.toFixed(1)+"M tok";
+      const totalLen=activePath.getTotalLength();
+      if(wgAnim) cancelAnimationFrame(wgAnim);
+      if(reduceMotion){
+        activePath.style.strokeDasharray="none";
+        activePath.style.strokeDashoffset="0";
+        const pt=activePath.getPointAtLength(totalLen);
+        pulse.setAttribute("cx",String(pt.x.toFixed(1)));
+        pulse.setAttribute("cy",String(pt.y.toFixed(1)));
         return;
       }
-
-      if(vizRaf) cancelAnimationFrame(vizRaf);
-      const start={...animVals};
+      activePath.style.strokeDasharray=String(totalLen);
+      activePath.style.strokeDashoffset=String(totalLen);
       const t0=performance.now();
-      const dur=240;
+      const dur=420;
       function tick(now){
         const p=Math.min(1,(now-t0)/dur);
-        const e=1-Math.pow(1-p,3);
-        animVals.sent=start.sent+(targetSent-start.sent)*e;
-        animVals.saveDay=start.saveDay+(targetSaveDay-start.saveDay)*e;
-        animVals.strippedMo=start.strippedMo+(targetStrippedMo-start.strippedMo)*e;
-        vizKpiTokens.textContent=Math.round(animVals.sent).toLocaleString("en-US")+" tok";
-        vizKpiSavings.textContent="$"+animVals.saveDay.toFixed(2)+" / day";
-        vizKpiMonthly.textContent="$"+(animVals.saveDay*30).toFixed(2)+" / mo @ $3/1M input";
-        vizKpiStripped.textContent=animVals.strippedMo.toFixed(1)+"M tok";
-        if(p<1) vizRaf=requestAnimationFrame(tick);
+        const e=1-Math.pow(1-p,2);
+        const curLen=totalLen*e;
+        activePath.style.strokeDashoffset=String(totalLen-curLen);
+        const pt=activePath.getPointAtLength(curLen);
+        pulse.setAttribute("cx",String(pt.x.toFixed(1)));
+        pulse.setAttribute("cy",String(pt.y.toFixed(1)));
+        if(p<1) wgAnim=requestAnimationFrame(tick);
       }
-      vizRaf=requestAnimationFrame(tick);
+      wgAnim=requestAnimationFrame(tick);
     }
 
-    document.querySelectorAll(".viz-toggle-btn").forEach(button=>{
-      button.addEventListener("click",()=>{
-        vizState.mode=button.dataset.vizMode;
-        document.querySelectorAll(".viz-toggle-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-        renderViz(false);
+    document.querySelectorAll(".wg-cmd").forEach(b=>{
+      b.addEventListener("click",()=>{
+        wgCmd=b.dataset.wgCmd;
+        document.querySelectorAll(".wg-cmd").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        triggerWireFork();
       });
     });
-    document.querySelectorAll(".viz-pill").forEach(pill=>{
-      pill.addEventListener("click",()=>{
-        vizState.workload=pill.dataset.workload;
-        document.querySelectorAll(".viz-pill").forEach(p=>p.setAttribute("aria-pressed",String(p===pill)));
-        renderViz(false);
+    document.querySelectorAll(".wg-tier").forEach(b=>{
+      b.addEventListener("click",()=>{
+        wgTier=b.dataset.wgTier;
+        document.querySelectorAll(".wg-tier").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        triggerWireFork();
       });
     });
-    if(vizTurnsSlider){
-      vizTurnsSlider.addEventListener("input",()=>{
-        vizState.turns=Number(vizTurnsSlider.value)||300;
-        renderViz(false);
-      });
-    }
-    renderViz(true);
-
-    const WIRE_CASES={
-      env:{cmd:'bash("cat .env")',verdict:"BLOCK -32022",allow:false,meta:"Rule: WIRE-PATH-SECRET-ENV · matched span `.env` · 0 outbound LLM keys, 0 shell execution."},
-      rm:{cmd:'bash("rm -rf /")',verdict:"BLOCK -32022",allow:false,meta:"Rule: WIRE-CMD-DESTRUCTIVE-RM · matched span `rm -rf` · blocked fail-closed before shell dispatch."},
-      cargo:{cmd:'bash("cargo test --locked")',verdict:"ALLOW",allow:true,meta:"Rule: PASS · 0 policy violations · output routed through deterministic compactor."}
-    };
-    const wireNode1=document.getElementById("wireNode1");
-    const wireNode2=document.getElementById("wireNode2");
-    const wireNode3=document.getElementById("wireNode3");
-    const wireArrow1=document.getElementById("wireArrow1");
-    const wireArrow2=document.getElementById("wireArrow2");
-    const wireCmdDisplay=document.getElementById("wireCmdDisplay");
-    const wireVerdictDisplay=document.getElementById("wireVerdictDisplay");
-    const wireMetaDisplay=document.getElementById("wireMetaDisplay");
-    let wireTimer=null;
-
-    document.querySelectorAll(".wire-chip").forEach(chip=>{
-      chip.addEventListener("click",()=>{
-        const key=chip.dataset.wireCmd;
-        const c=WIRE_CASES[key]||WIRE_CASES.env;
-        document.querySelectorAll(".wire-chip").forEach(b=>b.setAttribute("aria-pressed",String(b===chip)));
-        if(wireTimer) clearTimeout(wireTimer);
-        wireCmdDisplay.textContent=c.cmd;
-        wireMetaDisplay.textContent=c.meta;
-        const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const applyFinal=()=>{
-          if(c.allow){
-            wireNode1.className="wire-node is-sky";
-            wireArrow1.className="wire-arrow is-sky";
-            wireNode2.className="wire-node is-sky";
-            wireArrow2.className="wire-arrow is-sky";
-            wireNode3.className="wire-node is-sky";
-          }else{
-            wireNode1.className="wire-node is-step";
-            wireArrow1.className="wire-arrow is-block";
-            wireNode2.className="wire-node is-halt";
-            wireArrow2.className="wire-arrow";
-            wireNode3.className="wire-node is-block";
-          }
-          wireVerdictDisplay.textContent=c.verdict;
-        };
-        if(reduceMotion){
-          applyFinal();
-          return;
-        }
-        wireNode1.className=c.allow ? "wire-node is-sky" : "wire-node is-step";
-        wireArrow1.className=c.allow ? "wire-arrow is-sky" : "wire-arrow is-block";
-        wireNode2.className="wire-node";
-        wireArrow2.className="wire-arrow";
-        wireNode3.className="wire-node";
-        wireVerdictDisplay.textContent="Scanning…";
-        wireTimer=setTimeout(()=>{
-          if(c.allow){
-            wireNode2.className="wire-node is-sky";
-            wireArrow2.className="wire-arrow is-sky";
-          }else{
-            wireNode2.className="wire-node is-halt";
-          }
-          wireTimer=setTimeout(applyFinal,120);
-        },90);
-      });
-    });
+    triggerWireFork();
 
     document.querySelectorAll(".tab").forEach(tab=>{
       tab.addEventListener("click",()=>{
