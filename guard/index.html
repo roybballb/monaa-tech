@@ -485,6 +485,38 @@
     .status-box.is-ready { border-color: #3B6DB3; background: rgba(138, 180, 242, 0.20); }
     .soothing-card { transition: transform var(--dur-micro) var(--ease-soothing), box-shadow var(--dur-micro) var(--ease-soothing); }
     .soothing-card:hover { transform: translateY(-1.5px); }
+    .verified-audit-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 20px;
+    }
+    .verified-audit-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 13px;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 19, 0.16);
+      border-radius: 8px;
+      text-decoration: none;
+      color: #141413;
+      transition: transform var(--dur-micro) var(--ease-soothing), border-color var(--dur-micro) var(--ease-soothing), box-shadow var(--dur-micro) var(--ease-soothing);
+    }
+    .verified-audit-pill:hover {
+      transform: translateY(-1px);
+      border-color: #141413;
+      box-shadow: 0 6px 18px rgba(20, 20, 19, 0.06);
+    }
+    .verified-audit-pill strong {
+      font: 600 12px/1.35 var(--font-body);
+      color: #141413;
+    }
+    .verified-audit-pill span {
+      font: 500 10.5px/1.4 var(--font-mono);
+      color: #4A4945;
+      font-variant-numeric: tabular-nums;
+    }
     .cmd-cursor { display: inline-block; width: 7px; height: 1.12em; background: #8AB4F2; vertical-align: -2px; margin-left: 2px; animation: cmdBlink 1.1s steps(1) infinite; }
     @keyframes cmdBlink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
     .status-box.is-warn { border-color: var(--cardinal-red); background: var(--red-soft); }
@@ -550,10 +582,14 @@
     @media (max-width: 900px) {
       .checkout-layout { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .verified-audit-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .verified-audit-strip { grid-template-columns: 1fr; }
     }
     @media print, (prefers-reduced-motion: reduce) {
-      section, .tier-card, .checkout-card, .soothing-card { opacity: 1 !important; transform: none !important; visibility: visible !important; transition: none !important; animation: none !important; }
-      .btn:hover, .tier-card:hover, .soothing-card:hover { transform: none !important; }
+      section, .tier-card, .checkout-card, .soothing-card, .verified-audit-pill { opacity: 1 !important; transform: none !important; visibility: visible !important; transition: none !important; animation: none !important; }
+      .btn:hover, .tier-card:hover, .soothing-card:hover, .verified-audit-pill:hover { transform: none !important; box-shadow: none !important; }
       .cmd-cursor { display: none !important; }
     }
     @media print {
@@ -603,6 +639,25 @@
       <div class="eyebrow">Trial &amp; Pro BYOK Checkout · v0.2.4</div>
       <h1>Claim your 7-day Cloud Pro trial or choose <span>Pro BYOK.</span></h1>
       <p>Keep the Apache-2.0 local compactor (<code>78.3%</code> clean <code>o200k_base</code> reduction) and Wire-Shield (<code>p50 = 8–12 µs</code>) free forever, or add cloud <code>M-PrefixLock</code> KV alignment, <code>-32021</code> schema pinning, and tamper-evident <code>M-ReceiptWORM</code> with <code>0</code> escrowed LLM keys.</p>
+    </div>
+
+    <div class="verified-audit-strip" aria-label="Independent Registry Verification">
+      <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
+        <strong>Official MCP Registry</strong>
+        <span>v0.2.4 &middot; 11 Tools</span>
+      </a>
+      <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
+        <strong>BOTERNITY MCP Index</strong>
+        <span>96/100 Grade A &middot; 100% Uptime</span>
+      </a>
+      <a class="verified-audit-pill" href="https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard" target="_blank" rel="noopener noreferrer">
+        <strong>MCP Marketplace</strong>
+        <span>9.6/10 Low Risk &middot; 0 CVEs</span>
+      </a>
+      <a class="verified-audit-pill" href="https://glama.ai/mcp/servers/monaa-research/monaa-guard" target="_blank" rel="noopener noreferrer">
+        <strong>Glama &amp; Crates.io</strong>
+        <span>Official Claimed &middot; Apache-2.0</span>
+      </a>
     </div>
 
     <div class="checkout-layout">

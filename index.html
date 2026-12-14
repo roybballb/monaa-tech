@@ -155,6 +155,12 @@
     .proof-line{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 11px/1.5 var(--mono);color:var(--muted)}
     .proof-line span{display:flex;align-items:center;gap:6px}
     .proof-line span:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%}
+    .verified-audit-wrap{margin:0 auto 28px}
+    .verified-audit-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .verified-audit-pill{display:flex;flex-direction:column;gap:3px;padding:11px 13px;background:#FFFFFF;border:1px solid rgba(20,20,19,0.16);border-radius:8px;text-decoration:none;color:#141413;transition:transform var(--dur-micro) var(--ease-soothing),border-color var(--dur-micro) var(--ease-soothing),box-shadow var(--dur-micro) var(--ease-soothing)}
+    .verified-audit-pill:hover{transform:translateY(-1px);border-color:#141413;box-shadow:0 6px 18px rgba(20,20,19,.06)}
+    .verified-audit-pill strong{font:600 12px/1.35 var(--font-body);color:#141413}
+    .verified-audit-pill span{font:500 10.5px/1.4 var(--mono);color:#4A4945;font-variant-numeric:tabular-nums}
     .terminal{background:#191918;color:#F8F7F2;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(20,20,19,.2);border:1px solid #30302D}
     .terminal-bar{min-height:46px;border-bottom:1px solid #323230;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;flex-wrap:nowrap}
     .dots{display:flex;gap:5px;align-items:center;flex:none}.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#656560}.dots i:first-child{background:#E05454}.dots i:nth-child(2){background:#D7A62D}.dots i:nth-child(3){background:#4EA767}
@@ -468,6 +474,10 @@
       .footer-bottom{display:block}
       .footer-bottom span{display:block;margin-top:8px}
       .comparison{display:block;overflow:auto;white-space:nowrap}
+      .verified-audit-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:520px){
+      .verified-audit-strip{grid-template-columns:1fr}
     }
     @media print, (prefers-reduced-motion: reduce){
       [data-reveal], .reveal, section, .tab-panel{
@@ -476,8 +486,8 @@
         visibility:visible !important;
         height:auto !important;
       }
-      .hero-term-slider,.wf-seg,.rw-col-stack,.rw-bar-think,.rw-bar-bloat,.rw-bar-sig,.seg-btn,.hero-check-line,.cmd-line,.wg-jline,.demo-meter span,.soothing-card,.flow-node,.dispatch-popover{transition:none !important;animation:none !important}
-      .btn:hover,.soothing-card:hover,.seg-btn:hover,.tab:hover,.flow-node.is-pulsing{transform:none !important}
+      .hero-term-slider,.wf-seg,.rw-col-stack,.rw-bar-think,.rw-bar-bloat,.rw-bar-sig,.seg-btn,.hero-check-line,.cmd-line,.wg-jline,.demo-meter span,.soothing-card,.flow-node,.dispatch-popover,.verified-audit-pill{transition:none !important;animation:none !important}
+      .btn:hover,.soothing-card:hover,.seg-btn:hover,.tab:hover,.flow-node.is-pulsing,.verified-audit-pill:hover{transform:none !important;box-shadow:none !important}
       .typed-live,.term-cursor,.cmd-cursor,.hero-prompt-ghost{display:none !important}
       .typed-print-full{display:inline !important}
       .hero-check-line,.cmd-line,.wg-jline{opacity:1 !important;transform:none !important}
@@ -627,6 +637,27 @@
             </div>
           </div>
         </section>
+
+        <div class="container verified-audit-wrap" aria-label="Independent Registry Verification">
+          <div class="verified-audit-strip">
+            <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
+              <strong>Official MCP Registry</strong>
+              <span>v0.2.4 · 11 Tools</span>
+            </a>
+            <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
+              <strong>BOTERNITY MCP Index</strong>
+              <span>96/100 Grade A · 100% Uptime</span>
+            </a>
+            <a class="verified-audit-pill" href="https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard" target="_blank" rel="noopener noreferrer">
+              <strong>MCP Marketplace</strong>
+              <span>9.6/10 Low Risk · 0 CVEs</span>
+            </a>
+            <a class="verified-audit-pill" href="https://glama.ai/mcp/servers/monaa-research/monaa-guard" target="_blank" rel="noopener noreferrer">
+              <strong>Glama &amp; Crates.io</strong>
+              <span>Official Claimed · Apache-2.0</span>
+            </a>
+          </div>
+        </div>
 
         <section class="container arch-wrap" id="compactionViz" aria-label="Token Waterfall and Chat-to-CLI Runway Explorer">
           <div class="arch-concept-head">
@@ -1182,6 +1213,26 @@ cd monaa-guard
         </section>
 
         <section class="section">
+          <div class="container verified-audit-wrap" aria-label="Independent Registry Verification">
+            <div class="verified-audit-strip">
+              <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
+                <strong>Official MCP Registry</strong>
+                <span>v0.2.4 · 11 Tools</span>
+              </a>
+              <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
+                <strong>BOTERNITY MCP Index</strong>
+                <span>96/100 Grade A · 100% Uptime</span>
+              </a>
+              <a class="verified-audit-pill" href="https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard" target="_blank" rel="noopener noreferrer">
+                <strong>MCP Marketplace</strong>
+                <span>9.6/10 Low Risk · 0 CVEs</span>
+              </a>
+              <a class="verified-audit-pill" href="https://glama.ai/mcp/servers/monaa-research/monaa-guard" target="_blank" rel="noopener noreferrer">
+                <strong>Glama &amp; Crates.io</strong>
+                <span>Official Claimed · Apache-2.0</span>
+              </a>
+            </div>
+          </div>
           <div class="container pricing-grid">
             <article class="price-card featured">
               <span class="tag red">Start here</span>
@@ -1404,7 +1455,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
             <div class="section-head"><div class="eyebrow" style="color:#8AB4F2">Product architecture</div><h2>One company. Two clearly separated paths.</h2></div>
             <div class="grid-2">
               <article class="card dark"><span class="tag red">Public developer &amp; chat product</span><h3 style="font-size:28px;margin-top:18px">monaa-guard</h3><p>Free local &amp; remote context compaction and wire protection from everyday frontier chatting to deep-tech coding (<code>v0.2.4</code>, <code>11</code> tools, <code>144/144</code> tests), with optional Cloud Pro controls.</p><a class="btn btn-secondary page-link" href="#page:Product">Explore monaa-guard</a></article>
-              <article class="card dark"><span class="tag">Keyed institutional access</span><h3 style="font-size:28px;margin-top:18px">monaa.dev</h3><p>Separately gated institutional microstructure infrastructure with non-custodial and impersonal-software boundaries.</p><a class="btn btn-secondary" href="https://monaa.dev" target="_blank" rel="noopener">Visit monaa.dev</a></article>
+              <article class="card dark"><span class="tag">Early access &amp; multi-region MCP hub</span><h3 style="font-size:28px;margin-top:18px">monaa.dev</h3><p>Sovereign consumer-hardware reasoning research dispatch, fail-closed risk infrastructure, and active 11-tool Multi-Region Streamable HTTP MCP endpoints across US, EU, and IN.</p><a class="btn btn-secondary" href="https://monaa.dev" target="_blank" rel="noopener">Visit monaa.dev</a></article>
             </div>
           </div>
         </section>
@@ -1471,7 +1522,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
         <div class="footer-col">
           <h3>Company &amp; Social</h3>
           <a class="page-link" href="#page:Company">Mission</a>
-          <a href="https://monaa.dev" target="_blank" rel="noopener">Institutional</a>
+          <a href="https://monaa.dev" target="_blank" rel="noopener">monaa.dev Research</a>
           <a href="https://x.com/MONAAResearch" target="_blank" rel="noopener">X (@MONAAResearch)</a>
           <a href="https://www.linkedin.com/company/monaa-systems-research/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="page-link" href="#page:Legal">Legal</a>

@@ -54,6 +54,13 @@
 - Privacy: DPDP Act 2023 § 6 & GDPR Art. 7 unbundled Zero-Retention Volatile RAM notice.
 - IP Covenant: No Reverse Engineering of closed cloud endpoints, Open Reproducible Benchmarks (`Apache-2.0 ./bench.sh`), and No Model Distillation (`>30` oracle probes/min throttled `429` & WORM flagged).
 
+## Independent Third-Party Audits & Registry Verification
+- **Official MCP Registry (`v0.2.4 · 11 tools`):** `https://registry.modelcontextprotocol.io/?search=monaa-guard` (`v0.1` API: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.monaa-research%2Fmonaa-guard/versions/latest`).
+- **BOTERNITY MCP Index (`96/100 Grade A · 100% Uptime`):** `https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard`.
+- **MCP Marketplace (`9.6/10 Low Risk · 0 CVEs`):** `https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard`.
+- **Glama & Crates.io (`Official Claimed · Apache-2.0`):** `https://glama.ai/mcp/servers/monaa-research/monaa-guard` & `https://crates.io/crates/monaa-guard`.
+- **Tool-Safety Annotation Guarantee (`MCP 2026-07-28`):** All `11` exposed tools declare `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` (`openWorldHint: false` on all 9 local tools; `openWorldHint: true` on SSRF-hardened `monaa_compact_github_pr` & `monaa_compact_url_or_gist`).
+
 ## Provenance & Entity Disambiguation
 - Pre-incorporation software & research organization operating exclusively under `MONAA Systems & Research` (short name: `MONAA`).
 - Verified web properties: `https://monaa.tech` (developer platform) and `https://monaa.dev` (institutional & multi-region MCP enclave).
