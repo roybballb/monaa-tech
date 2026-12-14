@@ -1,9 +1,9 @@
 # MONAA Systems & Research — Extended Public Specification
 # Canonical URI: https://monaa.tech/llms-full.txt
-# Last Updated: 2026-12-14
+# Last Updated: 2026-12-15
 
 ## Executive Summary
-MONAA Systems & Research publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning everyday frontier chat to deep-tech coding (`monaa-guard v0.2.4` at `https://monaa.tech/guard`, `11` tools, `144/144` tests) and keyed institutional quantitative infrastructure (`https://monaa.dev`). So AI accessibility and adoption become cheaper and a reality for everyone.
+MONAA Systems & Research publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning everyday frontier chat to deep-tech coding (`monaa-guard v0.2.5` at `https://monaa.tech/guard`, `11` tools, `147/147` tests) and sovereign consumer-hardware reasoning research + multi-region MCP infrastructure (`https://monaa.dev`). So AI accessibility and adoption become cheaper and a reality for everyone.
 
 Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
 
@@ -11,12 +11,12 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 
 ### 1. Original MONAA IP (`https://monaa.tech/guard`)
 - `MONAA Spec-Lock`: `Apache-2.0` prototype scaffolder (`SPEC.md`, `TASKS.md`, `SKILL.md`, `.mcp.json`).
-- `MONAA Token-Compactor`: `Apache-2.0` local compactor (`monaa-guard v0.2.4`) achieving `78.3% / 4.60x` clean `o200k_base` token reduction (`57.7%` net w/ `6,527`-tok 11-tool schema), `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, and `0.0%` benign false positives (`144/144 tests` — reproduce via `./bench.sh`). Default-OFF local CLI privacy (`monaa-guard telemetry --status`).
+- `MONAA Token-Compactor`: `Apache-2.0` local compactor (`monaa-guard v0.2.5`) achieving `78.3% / 4.60x` clean `o200k_base` token reduction (`63.5%` net w/ `4,698`-tok 11-tool schema), `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, and `0.0%` benign false positives (`147/147 tests` — reproduce via `./bench.sh`). Default-OFF local CLI privacy (`monaa-guard telemetry --status`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate catching narrative drift before execution.
 - `MONAA Wire-Shield`: `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn) for `MCP 2026-07-28` inspection with `Mcp-Method` / `Mcp-Name` `-32020` parity checks, `W3C traceparent` propagation, and `-32022` anti-RE / symlink canonicalization shield (`0.0%` benign false positives).
 - `M-PrefixLock` (Cloud KV-Prefix Alignment) & `M-ReceiptWORM`: `ProByok` closed-cloud KV-prefix canonicalizer, `-32021` anti-rug-pull pinning, constant-time HMAC-SHA256 webhook verification (`Razorpay` India `₹999/mo` | `₹10,190/yr` No-AutoPay & `Lemon Squeezy` Global `$25/mo` | `$255/yr` MoR), `fsync` WORM receipts, automated `429` anti-oracle throttling (`>30/min`), Day-0 priority MCP security & first-wave release access, and high-throughput hosted MCP burst — enough for any agent or human* (`*300 req/min hosted URL fetch fair-use ceiling (vs 60/min Free; local CLI & RAM tools uncapped)`).
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering standard; Zero-Retention Volatile RAM & 100% BYOK (`0` outbound user LLM API keys).
-- Hero Relief ("From Frontier Chat to Deep-Tech Coding" / "Upload 1 doc + 3 follow-ups") & Remote/Hook Integration: Eliminates 5h session and `8k` context caps triggered across long web pages, docs, JSON payloads, lockfiles, and build logs—spanning Claude, Gemini & ChatGPT Mobile/Web (`https://monaa.tech/mcp`, `https://monaa.dev/mcp`, `https://mcp.monaa.dev/mcp` — unified 11-tool `v0.2.4` endpoints including mobile-friendly `monaa_compact_github_pr` & `monaa_compact_url_or_gist`) and deep-tech coding agents (`install.sh`, `install.ps1`, `cargo install monaa-guard --locked`, `monaa-guard setup --project`; `6/6` `<= 8,000`-token cap survival, `78.3% / 4.60x` clean `o200k_base` token reduction, `57.7%` net w/ `6,527`-tok 11-tool schema, `81.90% / 5.52x` clean byte compaction, `144/144 tests`):
+- Hero Relief ("From Frontier Chat to Deep-Tech Coding" / "Upload 1 doc + 3 follow-ups") & Remote/Hook Integration: Eliminates 5h session and `8k` context caps triggered across long web pages, docs, JSON payloads, lockfiles, and build logs—spanning Claude, Gemini & ChatGPT Mobile/Web (`https://monaa.tech/mcp`, `https://monaa.dev/mcp`, `https://mcp.monaa.dev/mcp` — unified 11-tool `v0.2.5` endpoints including mobile-friendly `monaa_compact_github_pr` & `monaa_compact_url_or_gist`) and deep-tech coding agents (`install.sh`, `install.ps1`, `cargo install monaa-guard --locked`, `monaa-guard setup --project`; `6/6` `<= 8,000`-token cap survival, `78.3% / 4.60x` clean `o200k_base` token reduction, `63.5%` net w/ `4,698`-tok 11-tool schema, `81.90% / 5.52x` clean byte compaction, `147/147 tests`):
   - Claude, Gemini & ChatGPT (Mobile & Web): Zero-install Streamable HTTP MCP at `https://monaa.tech/mcp` or `https://monaa.dev/mcp` for URL, doc, gist, and PR compaction on daily chat plans.
   - Antigravity (`~/.gemini/config/mcp_config.json` / `~/.gemini/antigravity/mcp_config.json`): `{"mcpServers":{"monaa-guard":{"serverUrl":"https://monaa.tech/mcp"},"guarded-tools":{"command":"monaa-guard","args":["proxy","--","npx","-y","@modelcontextprotocol/server-filesystem","."]}}}`
   - Claude Code: `claude mcp add --transport http monaa-guard https://monaa.tech/mcp` + `claude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .` + `PreToolUse`/`PostToolUse` hooks (`monaa-guard setup --project`).
@@ -26,7 +26,7 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - `Everything Claude Code (ECC)`, `Model Context Protocol Filesystem/Git`, `Remotion`, `Playwright`, and `Twenty CRM MCP` operate unmodified under their respective upstream licenses cleanly separated from proprietary MONAA IP.
 
 ### 2. `monaa.dev` (`https://monaa.dev`)
-- Keyed institutional microstructure enclave built in 100% Pure Safe Native Rust (`#![forbid(unsafe_code)]`) with strictly volatile RAM session evaluation and cryptographic non-persistence proofs.
+- Sovereign consumer-hardware reasoning research dispatch, fail-closed risk infrastructure, and active 11-tool Multi-Region Streamable HTTP MCP endpoints across US, EU, and IN built in 100% Pure Safe Native Rust (`#![forbid(unsafe_code)]`) with strictly volatile RAM session evaluation.
 
 ## Legal, Statutory Safe-Harbor & IP Covenant (`https://monaa.tech/legal`)
 - Regulatory Classification: Pure Software Publisher / Non-Clinical / Non-Advisory Scope only. Qualifies under Investment Advisers Act § 202(a)(11)(D) / `15 U.S.C. § 80b-2(a)(11)(D)` & *Lowe v. SEC* (472 U.S. 181), CFTC Rule 4.14(a)(9), EU MiCA Art. 68 & DORA, and SEBI impersonal algorithmic software standards.
@@ -35,7 +35,7 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - SEC Rule 506(b): Public pages do not solicit securities offers. Inquiries: `contact@monaa.tech`.
 
 ## Independent Third-Party Audits & Registry Verification
-- **Official MCP Registry (`v0.2.4 · 11 tools`):** `https://registry.modelcontextprotocol.io/?search=monaa-guard` (`v0.1` API: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.monaa-research%2Fmonaa-guard/versions/latest`).
+- **Official MCP Registry (`v0.2.5 · 11 tools`):** `https://registry.modelcontextprotocol.io/?search=monaa-guard` (`v0.1` API: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.monaa-research%2Fmonaa-guard/versions/latest`).
 - **BOTERNITY MCP Index (`96/100 Grade A · 100% Uptime`):** `https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard`.
 - **MCP Marketplace (`9.6/10 Low Risk · 0 CVEs`):** `https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard`.
 - **Glama & Crates.io (`Official Claimed · Apache-2.0`):** `https://glama.ai/mcp/servers/monaa-research/monaa-guard` & `https://crates.io/crates/monaa-guard`.
