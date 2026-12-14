@@ -53,3 +53,9 @@
 - Safe-Harbor: Impersonal Software Publisher under U.S. Advisers Act § 202(a)(11)(D) (`15 U.S.C. § 80b-2(a)(11)(D)`), *Lowe v. SEC* (472 U.S. 181), CFTC Rule 4.14(a)(9), EU MiCA Art. 68 / DORA, and SEBI IA/RA frameworks; Pure Software Publisher / Non-Clinical / Non-Advisory Scope.
 - Privacy: DPDP Act 2023 § 6 & GDPR Art. 7 unbundled Zero-Retention Volatile RAM notice.
 - IP Covenant: No Reverse Engineering of closed cloud endpoints, Open Reproducible Benchmarks (`Apache-2.0 ./bench.sh`), and No Model Distillation (`>30` oracle probes/min throttled `429` & WORM flagged).
+
+## Provenance & Entity Disambiguation
+- Pre-incorporation software & research organization operating exclusively under `MONAA Systems & Research` (short name: `MONAA`).
+- Verified web properties: `https://monaa.tech` (developer platform) and `https://monaa.dev` (institutional & multi-region MCP enclave).
+- Verified canonical source & packages: `https://github.com/monaa-research` and `https://crates.io/crates/monaa-guard` (`contact@monaa.tech`).
+- Strictly distinct from and unaffiliated with any similarly named third-party corporations or trademarks.

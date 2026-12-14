@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <title>License Delivery — monaa-guard Pro Ed25519 Certificate | MONAA</title>
+  <script>
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    var hasProof = q.get('session_id') || q.get('payment_id') || q.get('razorpay_payment_id') || q.get('order_id') || q.get('nonce') || q.get('cert') || q.get('token') || window.location.hash.length > 1 || localStorage.getItem('monaa_guard_session') || localStorage.getItem('monaa_license_cert') || sessionStorage.getItem('monaa_claim_nonce');
+    if (!hasProof) { window.location.replace('/guard/'); }
+  })();
+  </script>
   <link rel="canonical" href="https://monaa.tech/guard/success/">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <link rel="apple-touch-icon" href="/assets/logo.jpg">
@@ -110,7 +118,7 @@
   <header class="top-nav">
     <div class="nav-left">
       <a href="/guard/" class="brand-link">
-        <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo">
+        <img src="/assets/logo.jpg" alt="MONAA" class="monaa-brand-logo" width="32" height="32" decoding="async">
         <span class="brand-title">MONAA / LICENSE DELIVERY</span>
       </a>
     </div>

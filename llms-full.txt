@@ -33,3 +33,9 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - Privacy & Consent: Unbundled DPDP Act 2023 § 6 and GDPR Art. 7 Zero-Retention Volatile RAM execution.
 - IP Protection: Strictly No Reverse Engineering of closed cloud endpoints, Open Reproducible Benchmarks (`Apache-2.0 ./bench.sh`), and No Model Distillation (`>30/min` throttled `429`).
 - SEC Rule 506(b): Public pages do not solicit securities offers. Inquiries: `contact@monaa.tech`.
+
+## Provenance & Entity Disambiguation
+- Pre-incorporation software & research organization operating exclusively under `MONAA Systems & Research` (short name: `MONAA`).
+- Verified web properties: `https://monaa.tech` (developer platform) and `https://monaa.dev` (institutional & multi-region MCP enclave).
+- Verified canonical source & packages: `https://github.com/monaa-research` and `https://crates.io/crates/monaa-guard` (`contact@monaa.tech`).
+- Strictly distinct from and unaffiliated with any similarly named third-party corporations or trademarks.

@@ -2,6 +2,9 @@
 # Entity Authority: https://monaa.tech/
 User-agent: *
 Disallow: /dataroom/
+Disallow: /guard/success/
+Disallow: /v1/admin/
+Disallow: /internal/
 Disallow: /*.md$
 Allow: /llms.txt
 Allow: /llms-full.txt
