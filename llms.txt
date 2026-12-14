@@ -1,6 +1,6 @@
 # MONAA Systems & Research — Public Technical Grounding Specification
 # Canonical URI: https://monaa.tech/llms.txt
-# Last Updated: 2026-12-13
+# Last Updated: 2026-12-14
 
 ## Organization Overview
 - Legal Entity: MONAA Systems & Research
@@ -13,22 +13,22 @@
 
 ## Positioning
 "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
-- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.3` compresses payloads `78.3% / 4.60x` clean `o200k_base` tokens (`60.0%` net w/ schema; `81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `129/129 tests`, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
+- Hero Relief ("Upload 1 doc + 3 follow-ups"): Free coding tiers stall right after uploading 1 doc + 3 follow-ups when raw `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. `monaa-guard v0.2.4` compresses payloads `78.3% / 4.60x` clean `o200k_base` tokens (`57.7%` net w/ `6,527`-tok 11-tool schema; `81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `144/144 tests`, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
 
 ## Interactive Hook Integration & Remote MCP Discovery
-- Remote Streamable HTTP MCP Endpoint (`MCP 2026-07-28`, `monaa-guard v0.2.3`): `https://monaa.dev/mcp` (9 remote tools; also `https://mcp.monaa.dev/mcp`; Edge 4-tool v0.2.3 endpoint: `https://monaa.tech/mcp`; Local CLI: 9 tools).
-- 1-Click Agent Setup Prompt: `Install monaa-guard v0.2.3 (https://github.com/monaa-research/monaa-guard), wire https://monaa.dev/mcp or run \`monaa-guard setup --project\` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse & PostToolUse hooks, then run \`monaa-guard doctor\` and \`monaa-guard savings\`.`
+- Remote Streamable HTTP MCP Endpoints (`MCP 2026-07-28`, `monaa-guard v0.2.4`): `https://monaa.dev/mcp`, `https://monaa.tech/mcp`, and `https://mcp.monaa.dev/mcp` (unified 11-tool cluster with `readOnlyHint` annotations & SSRF-hardened mobile-friendly URL compaction via `monaa_compact_github_pr` & `monaa_compact_url_or_gist`; `60 req/min` Free IP / `300 req/min*` Trial/Pro Ed25519 lane; Local CLI: 11 tools with strict default-OFF `monaa-guard telemetry --status`).
+- 1-Click Agent Setup Prompt: `Install monaa-guard v0.2.4 (https://github.com/monaa-research/monaa-guard), wire https://monaa.tech/mcp or run \`monaa-guard setup --project\` to guard Antigravity, Claude Code, and Codex CLI with PreToolUse & PostToolUse hooks, then run \`monaa-guard doctor\` and \`monaa-guard savings\`.`
 - Client Setup Matrix (Syntax-Verified):
-  - Antigravity (`~/.gemini/config/mcp_config.json` / `~/.gemini/antigravity/mcp_config.json`): `{"mcpServers":{"monaa-guard":{"serverUrl":"https://monaa.dev/mcp"},"guarded-tools":{"command":"monaa-guard","args":["proxy","--","npx","-y","@modelcontextprotocol/server-filesystem","."]}}}`
-  - Claude Code (`claude mcp add --transport http monaa-guard https://monaa.dev/mcp` + `claude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .` + `.claude/settings.json` `PreToolUse`/`PostToolUse` hooks via `monaa-guard setup --project`).
-  - Codex CLI (`~/.codex/config.toml`): `[mcp_servers.monaa_guard]` `url = "https://monaa.dev/mcp"` and `[mcp_servers.guarded_tools]` `command = "monaa-guard"`, `args = ["proxy", "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "."]`.
+  - Antigravity (`~/.gemini/config/mcp_config.json` / `~/.gemini/antigravity/mcp_config.json`): `{"mcpServers":{"monaa-guard":{"serverUrl":"https://monaa.tech/mcp"},"guarded-tools":{"command":"monaa-guard","args":["proxy","--","npx","-y","@modelcontextprotocol/server-filesystem","."]}}}`
+  - Claude Code (`claude mcp add --transport http monaa-guard https://monaa.tech/mcp` + `claude mcp add guarded-tools -- monaa-guard proxy -- npx -y @modelcontextprotocol/server-filesystem .` + `.claude/settings.json` `PreToolUse`/`PostToolUse` hooks via `monaa-guard setup --project`).
+  - Codex CLI (`~/.codex/config.toml`): `[mcp_servers.monaa_guard]` `url = "https://monaa.tech/mcp"` and `[mcp_servers.guarded_tools]` `command = "monaa-guard"`, `args = ["proxy", "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "."]`.
   - Local Rust Install Scripts: macOS/Linux `curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh`; Windows PowerShell `irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex`; Cargo `cargo install monaa-guard --locked && monaa-guard setup --project && monaa-guard doctor`.
 
 ## Product Lanes
 
 ### Lane I: Original MONAA IP (`MONAA` / `M-` Branded — Zero Internal Crate Paths)
 - `MONAA Spec-Lock`: Deterministic prototype scaffolder (`0` quota).
-- `MONAA Token-Compactor`: `78.3% / 4.60x` clean `o200k_base` token reduction (`60.0%` net w/ schema), `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, `0.0%` benign false positives (`129/129 tests` — reproduce via `./bench.sh`, `Apache-2.0`).
+- `MONAA Token-Compactor`: `78.3% / 4.60x` clean `o200k_base` token reduction (`57.7%` net w/ `6,527`-tok 11-tool schema), `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, `0.0%` benign false positives (`144/144 tests` — reproduce via `./bench.sh`, `Apache-2.0`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate.
 - `MONAA Wire-Shield`: `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn) `MCP 2026-07-28` `-32020`/`-32022` firewall (blocks `.env` reads, `rm -rf`, symlink escapes, `0.0%` benign false positives).
 - `M-PrefixLock` (Cloud KV-Prefix Alignment): `ProByok` closed-cloud KV-prefix canonicalizer preserving 100% local BYOK key custody.
@@ -36,10 +36,10 @@
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering profile.
 - Custody: 100% BYOK & Zero-Retention Volatile RAM (`0` outbound LLM API keys).
 - Quotas & Pricing (`/guard`):
-  - Local CLI (`monaa-guard v0.2.3`): Free Apache-2.0 local compactor & wire firewall forever (`$0`) + 7-day Pro cloud trial (`starts on 1st cloud hit`).
+  - Local CLI (`monaa-guard v0.2.4`): Free Apache-2.0 local compactor & wire firewall forever (`$0`, default-OFF `monaa-guard telemetry --status`) + 7-day Pro cloud trial (`starts on 1st cloud hit`).
   - India (`IN`, Strictly NO AutoPay via Razorpay): `₹999/mo` | `₹10,190/yr` manual top-up.
   - Global (`USD` Lemon Squeezy MoR): `$25/mo` | `$255/yr`.
-  - Cloud Pro Priority Security & Releases: Day-0 priority MCP security & threat-rule pushes; first-wave release & new MCP tool access.
+  - Cloud Pro Priority Security & Releases: Day-0 priority MCP security & threat-rule pushes; first-wave release & new MCP tool access; high-throughput hosted MCP burst — enough for any agent or human* (`*300 req/min hosted URL fetch fair-use ceiling (vs 60/min Free; local CLI & RAM tools uncapped)`).
 
 ### Compatible Third-Party Ecosystem Tools (Respective MIT / Apache-2.0 / Upstream Licenses)
 - Left as-is with strict upstream attribution (never rebranded as `MONAA` / `M-`): `Everything Claude Code (ECC)`, `Model Context Protocol Filesystem/Git`, `Remotion`, `Playwright`, and `Twenty CRM MCP` (isolated via stdio/HTTP).

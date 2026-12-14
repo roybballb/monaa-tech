@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MONAA | Make AI Coding Access Go Further">
-  <meta property="og:description" content="Free local context compaction and fail-closed MCP wire protection for AI coding tools. Built in Pure Safe Rust (129/129 tests, 9 MCP tools).">
+  <meta property="og:description" content="Free local context compaction and fail-closed MCP wire protection for AI coding tools. Built in Pure Safe Rust (144/144 tests, 11 MCP tools).">
   <meta property="og:url" content="https://monaa.tech">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
   <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
@@ -50,7 +50,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://monaa.tech/#monaa-guard",
         "name": "monaa-guard",
-        "softwareVersion": "0.2.3",
+        "softwareVersion": "0.2.4",
         "operatingSystem": "macOS, Linux, Windows",
         "applicationCategory": "DeveloperApplication",
         "license": "https://opensource.org/licenses/Apache-2.0",
@@ -452,7 +452,7 @@
   </svg>
 
   <div class="announcement">
-    <span>monaa-guard v0.2.3 · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
+    <span>monaa-guard v0.2.4 · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
   </div>
 
   <header class="site-header">
@@ -497,7 +497,7 @@
               <span>$0 forever local path</span>
               <span>No card</span>
               <span>0 outbound LLM keys</span>
-              <span>Pure Safe Rust · 129/129 tests</span>
+              <span>Pure Safe Rust · 144/144 tests</span>
             </div>
           </div>
           <div class="terminal" aria-label="Interactive monaa-guard installation and Remote MCP demonstration">
@@ -516,7 +516,7 @@
                   <code id="heroCommand"><span class="prompt">$</span> curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
                 </div>
                 <div id="demoOutput">
-                  <div><span class="ok">✓</span> installed monaa-guard v0.2.3</div>
+                  <div><span class="ok">✓</span> installed monaa-guard v0.2.4</div>
                   <div><span class="ok">✓</span> local LLM key custody: 0 keys transmitted</div>
                   <div><span class="ok">✓</span> .env and destructive-command policy active</div>
                   <br>
@@ -529,19 +529,19 @@
               <div class="hero-term-panel" data-hero-panel="remote" role="tabpanel">
                 <div class="remote-endpoint-pill">
                   <span>Streamable HTTP:</span>
-                  <code>https://monaa.dev/mcp</code>
-                  <b>9 tools</b>
+                  <code>https://monaa.dev/mcp</code> / <code>monaa.tech/mcp</code>
+                  <b>11 tools</b>
                 </div>
                 <div class="terminal-prompt-box">
                   <div class="terminal-prompt-head">
                     <span>1-Click Copy Prompt</span>
                     <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt">Copy prompt</button>
                   </div>
-                  <pre class="terminal-prompt-text" id="heroRemotePrompt">Connect to https://monaa.dev and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a sample build log via monaa_compact_payload.</pre>
+                  <pre class="terminal-prompt-text" id="heroRemotePrompt">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.</pre>
                 </div>
                 <div><span class="ok">✓</span> <code>monaa_doctor</code> · 10 µs p50 wire check · 0 keys sent</div>
                 <div><span class="ok">✓</span> <code>monaa_check_command_safety</code> · BLOCK (-32022) <code>WIRE-CMD-DESTRUCTIVE-RM</code></div>
-                <div><span class="ok">✓</span> <code>monaa_compact_payload</code> · deterministic bloat stripped, errors kept</div>
+                <div><span class="ok">✓</span> <code>monaa_compact_payload</code> / <code>monaa_compact_github_pr</code> / <code>monaa_compact_url_or_gist</code> · mobile-ready compaction</div>
               </div>
             </div>
           </div>
@@ -973,7 +973,7 @@ Run: monaa-guard savings</pre>
         <section class="section-sm">
           <div class="container grid-4">
             <div class="metric"><b>78.3%</b><span>clean token reduction</span><small>4.60x on o200k_base.</small></div>
-            <div class="metric"><b>60.0%</b><span>net token reduction</span><small>After 5,786-token tool schema.</small></div>
+            <div class="metric"><b>57.7%</b><span>net token reduction</span><small>After 6,527-token 11-tool schema.</small></div>
             <div class="metric"><b>81.90%</b><span>clean byte reduction</span><small>5.52x aggregate.</small></div>
             <div class="metric"><b>6 / 6</b><span>cap survival</span><small>At or below 8,000 tokens.</small></div>
           </div>
@@ -1047,7 +1047,7 @@ cd monaa-guard
                 <li>Local context compactor</li>
                 <li>Fail-closed Wire-Shield</li>
                 <li>Project hooks and MCP proxy</li>
-                <li>Doctor and savings reports</li>
+                <li>Doctor, savings &amp; default-OFF telemetry (<code>monaa-guard telemetry --status</code>)</li>
                 <li>Apache-2.0 local core</li>
               </ul>
               <a class="btn btn-primary page-link" href="#page:Install">Install free</a>
@@ -1065,6 +1065,7 @@ cd monaa-guard
                 <li>Manual Razorpay renewal</li>
                 <li>Day-0 priority MCP security &amp; threat-rule pushes</li>
                 <li>First-wave release &amp; new MCP tool access</li>
+                <li>High-throughput hosted MCP burst — enough for any agent or human* (<code>300 req/min*</code>)</li>
               </ul>
               <a class="btn btn-secondary" href="https://monaa.tech/guard">Start seven-day trial</a>
             </article>
@@ -1081,11 +1082,12 @@ cd monaa-guard
                 <li>VAT/GST invoicing</li>
                 <li>Day-0 priority MCP security &amp; threat-rule pushes</li>
                 <li>First-wave release &amp; new MCP tool access</li>
+                <li>High-throughput hosted MCP burst — enough for any agent or human* (<code>300 req/min*</code>)</li>
               </ul>
               <a class="btn btn-secondary" href="https://monaa.tech/guard">Start seven-day trial</a>
             </article>
           </div>
-          <p class="micro" style="margin-top:17px">Introductory prices shown from the current public repository. Checkout displays the controlling price before payment.</p>
+          <p class="micro" style="margin-top:17px">*300 req/min hosted URL fetch fair-use ceiling (vs 60/min Free; local CLI &amp; RAM tools uncapped). Local CLI privacy stays default-OFF (<code>monaa-guard telemetry --status</code>). Introductory prices shown from the current public repository. Checkout displays the controlling price before payment.</p>
         </section>
 
         <section class="section section-green">
@@ -1151,7 +1153,8 @@ monaa-guard savings</pre></div>
                     <tr><td><code>setup --project</code></td><td>Wire supported project hooks and configuration.</td></tr>
                     <tr><td><code>doctor</code></td><td>Check installation, policies, key custody and local measurements.</td></tr>
                     <tr><td><code>savings</code></td><td>Print a local context-savings report.</td></tr>
-                    <tr><td><code>mcp</code></td><td>Run the standalone local MCP stdio server.</td></tr>
+                    <tr><td><code>telemetry --status</code></td><td>Confirm default-OFF local telemetry state (0 network calls unless opted in).</td></tr>
+                    <tr><td><code>mcp</code></td><td>Run the standalone local MCP stdio server (11 tools).</td></tr>
                     <tr><td><code>hook pre-tool</code></td><td>Inspect a tool request before execution.</td></tr>
                     <tr><td><code>hook post-tool</code></td><td>Compact and inspect tool output.</td></tr>
                   </tbody>
@@ -1160,10 +1163,10 @@ monaa-guard savings</pre></div>
               <article id="docs-mcp">
                 <div class="eyebrow">03 · Remote MCP</div>
                 <h2>Zero-install connection path.</h2>
-                <p class="lede">Use the hosted Streamable HTTP endpoint when local installation is unavailable. Local installation gives the strongest local tool boundary.</p>
-                <div class="code-box"><pre>Primary: https://monaa.dev/mcp (9 tools)
-Geo-routed: https://mcp.monaa.dev/mcp
-Edge: https://monaa.tech/mcp (4 tools)</pre></div>
+                <p class="lede">Both <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> serve all 11 tools (<code>v0.2.4</code>), including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
+                <div class="code-box"><pre>Primary: https://monaa.dev/mcp (11 tools)
+Unified Edge: https://monaa.tech/mcp (11 tools)
+Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
               </article>
               <article id="docs-config">
                 <div class="eyebrow">04 · Configuration</div>
