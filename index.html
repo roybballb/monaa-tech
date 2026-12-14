@@ -165,31 +165,41 @@
     .copy-btn-accent{background:var(--cardinal-red);color:#FFFFFF}
     .copy-btn-accent:hover,.copy-btn-accent:active{background:var(--burgundy-crimson)}
     .demo-meter{height:7px;border-radius:10px;background:#363633;overflow:hidden;margin:10px 0}
-    .demo-meter span{display:block;height:100%;width:78.3%;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .7s ease}
+    .demo-meter span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--green),var(--blue));transition:transform 550ms cubic-bezier(0.22,1,0.36,1);will-change:transform}
+    .term-cursor{display:inline-block;width:7px;height:1.12em;background:#8AB4F2;vertical-align:-2px;margin-left:2px;animation:termBlink .9s steps(1) infinite}
+    @keyframes termBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
+    .typed-print-full{display:none}
+    .hero-prompt-stack{display:grid}
+    .hero-prompt-stack>.terminal-prompt-text{grid-area:1/1}
+    .hero-prompt-ghost{visibility:hidden;pointer-events:none;user-select:none}
+    .hero-check-line{opacity:0;transform:translateY(4px);transition:opacity 240ms cubic-bezier(0.22,1,0.36,1),transform 240ms cubic-bezier(0.22,1,0.36,1)}
+    .hero-check-line.is-visible{opacity:1;transform:translateY(0)}
     .arch-wrap{padding:0 0 46px}
     .arch-concept-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px}
     .arch-concept-head h2{font-size:clamp(24px,2.7vw,32px);margin:6px 0 0;line-height:1.15}
     .arch-concept-head p{max-width:480px;margin:0;font-size:13.5px;color:var(--muted);text-align:right;line-height:1.5}
     .arch-frame{background:#FFFFFF;border:1px solid rgba(20,20,19,0.09);border-radius:8px;height:564px;display:flex;flex-direction:column;overflow:hidden}
-    .frame-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 20px;border-bottom:1px solid rgba(20,20,19,0.09);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .frame-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(20,20,19,0.09);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .frame-toolbar::-webkit-scrollbar{display:none}
-    .seg-group{display:inline-flex;gap:4px;align-items:center;flex:none}
-    .seg-btn{border:1px solid rgba(20,20,19,0.09);background:var(--bg);border-radius:8px;padding:5px 11px;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;cursor:pointer;transition:background 180ms cubic-bezier(0.22,1,0.36,1),color 180ms cubic-bezier(0.22,1,0.36,1),border-color 180ms cubic-bezier(0.22,1,0.36,1)}
+    .seg-group{display:inline-flex;gap:3px;align-items:center;flex:none}
+    .seg-btn{border:1px solid rgba(20,20,19,0.09);background:var(--bg);border-radius:8px;padding:5px 8.5px;font-family:var(--font-mono);font-size:10.5px;font-weight:500;color:var(--muted);white-space:nowrap;cursor:pointer;transition:background 180ms cubic-bezier(0.22,1,0.36,1),color 180ms cubic-bezier(0.22,1,0.36,1),border-color 180ms cubic-bezier(0.22,1,0.36,1)}
     .seg-btn:hover{border-color:#741822;color:#141413}
     .seg-btn[aria-pressed="true"]{background:#141413;border-color:#141413;color:#FFFFFF}
+    .seg-btn.rw-surface[aria-pressed="true"]{background:#F1EFE8;border-color:#141413;color:#141413;font-weight:600}
     .seg-btn.is-sky[aria-pressed="true"]{background:rgba(138,180,242,0.16);border-color:#8AB4F2;color:#244B82;font-weight:600}
     .seg-btn.is-red[aria-pressed="true"]{background:rgba(203,23,30,0.06);border-color:#CB171E;color:#741822;font-weight:600}
     .mono-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
     .rw-waterfall-band{padding:14px 20px;border-bottom:1px solid rgba(20,20,19,0.09);background:#FCFBF8;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
     .wf-bar-wrap{display:flex;flex-direction:column;gap:6px}
     .wf-bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
-    .wf-bar-track{position:relative;height:18px;width:100%;background:rgba(20,20,19,0.05);border:1px solid rgba(20,20,19,0.22);border-radius:4px;display:flex;overflow:hidden}
-    .wf-seg{height:100%;transition:width 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
-    .wf-seg-sys{background:rgba(20,20,19,0.35)}
-    .wf-seg-signal{background:#141413}
-    .wf-seg-bloat{background:repeating-linear-gradient(-45deg,rgba(203,23,30,0.24),rgba(203,23,30,0.24) 4px,rgba(116,24,34,0.10) 4px,rgba(116,24,34,0.10) 8px);border-right:1.5px solid #CB171E}
-    .wf-seg-think{background:#8AB4F2}
-    .wf-threshold{position:absolute;left:80%;top:-2px;bottom:-2px;border-left:1.5px dashed #CB171E;pointer-events:none}
+    .wf-bar-track{position:relative;height:18px;width:100%;background:rgba(20,20,19,0.05);border:1px solid rgba(20,20,19,0.22);border-radius:4px;overflow:hidden}
+    .wf-seg{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left center;transform:scaleX(0);transition:transform 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1);will-change:transform}
+    .arch-frame.is-scrubbing .wf-seg{transition:none}
+    .wf-seg-think{z-index:2;background:#8AB4F2}
+    .wf-seg-bloat{z-index:3;background:repeating-linear-gradient(-45deg,rgba(203,23,30,0.24),rgba(203,23,30,0.24) 4px,rgba(116,24,34,0.10) 4px,rgba(116,24,34,0.10) 8px);box-shadow:inset -1.5px 0 0 #CB171E}
+    .wf-seg-signal{z-index:4;background:#141413}
+    .wf-seg-sys{z-index:5;background:#595852}
+    .wf-threshold{position:absolute;left:80%;top:-2px;bottom:-2px;border-left:1.5px dashed #CB171E;pointer-events:none;z-index:8}
     .wf-legend{display:flex;gap:14px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
     .wf-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
     .rw-chart-zone{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid rgba(20,20,19,0.09);min-height:0}
@@ -199,9 +209,14 @@
     .rw-cap-line{position:relative;height:170px;display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-items:end;border-bottom:1px solid rgba(20,20,19,0.22)}
     .rw-cap-marker{position:absolute;left:0;right:0;top:34px;border-top:1px dashed rgba(203,23,30,0.58);pointer-events:none;z-index:2}
     .rw-cap-marker span{position:absolute;right:0;top:-15px;font-family:var(--font-mono);font-size:9.5px;font-weight:600;color:#CB171E;background:#FFFFFF;padding:0 4px}
-    .rw-turn{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px;border:0;background:transparent;border-radius:4px 4px 0 0;cursor:pointer;transition:background 140ms cubic-bezier(0.22,1,0.36,1)}
+    .rw-turn{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 2px;border:0;background:transparent;border-radius:4px 4px 0 0;cursor:pointer;transition:background 140ms cubic-bezier(0.22,1,0.36,1)}
     .rw-turn:hover{background:rgba(20,20,19,0.03)}
-    .rw-turn[aria-selected="true"]{background:rgba(138,180,242,0.14);outline:1px solid rgba(138,180,242,0.65)}
+    .rw-turn[aria-selected="true"]{background:rgba(138,180,242,0.16);box-shadow:0 0 0 1.5px #8AB4F2}
+    .rw-turn.is-stalled[aria-selected="true"]{background:rgba(203,23,30,0.08);box-shadow:0 0 0 1.5px #CB171E}
+    .rw-col-stack{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform-origin:bottom center;transform:scaleY(1);transition:transform 260ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1);will-change:transform}
+    .rw-bar-cap{width:100%;height:3px;border-radius:2px 2px 0 0;background:transparent;margin-bottom:1px;transition:background 140ms ease}
+    .rw-turn[aria-selected="true"] .rw-bar-cap{background:#244B82}
+    .rw-turn.is-stalled[aria-selected="true"] .rw-bar-cap{background:#CB171E}
     .rw-bar-think{width:100%;background:#8AB4F2;border-radius:2px 2px 0 0;transition:height 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
     .rw-bar-bloat{width:100%;background:rgba(203,23,30,0.28);border-top:1px solid #CB171E;transition:height 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
     .rw-bar-sig{width:100%;background:#141413;transition:height 220ms cubic-bezier(0.22,1,0.36,1),opacity 220ms cubic-bezier(0.22,1,0.36,1)}
@@ -228,7 +243,8 @@
     .wg-json-col{padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
     .wg-json-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-bottom:6px}
     .wg-json-lines{font-family:var(--font-mono);font-size:11.5px;line-height:1.5;overflow:hidden}
-    .wg-jline{padding:1px 8px;border-left:2px solid transparent;white-space:pre}
+    .wg-jline{padding:1px 8px;border-left:2px solid transparent;white-space:pre;opacity:0;transform:translateX(4px);transition:opacity 140ms cubic-bezier(0.22,1,0.36,1),transform 140ms cubic-bezier(0.22,1,0.36,1)}
+    .wg-jline.is-visible{opacity:1;transform:translateX(0)}
     .wg-jline.is-err-highlight{border-left-color:#CB171E;background:rgba(203,23,30,0.06);color:#741822}
     .wg-jline.is-ok-highlight{border-left-color:#8AB4F2;background:rgba(138,180,242,0.12);color:#244B82}
     .trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFFFF}
@@ -427,7 +443,14 @@
         visibility:visible !important;
         height:auto !important;
       }
-      .hero-term-slider,.wf-seg,.rw-bar-think,.rw-bar-bloat,.rw-bar-sig,.seg-btn{transition:none !important;animation:none !important}
+      .hero-term-slider,.wf-seg,.rw-col-stack,.rw-bar-think,.rw-bar-bloat,.rw-bar-sig,.seg-btn,.hero-check-line,.wg-jline,.demo-meter span{transition:none !important;animation:none !important}
+      .typed-live,.term-cursor,.hero-prompt-ghost{display:none !important}
+      .typed-print-full{display:inline !important}
+      .hero-check-line,.wg-jline{opacity:1 !important;transform:none !important}
+      #heroMeterFill{transform:scaleX(0.783) !important}
+      .rw-col-stack{transform:scaleY(1) !important;opacity:1 !important}
+      #wgActivePath{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
+      #wgPacketTrail,#wgPulseHalo{display:none !important}
     }
     @media print{
       html,body{background:#FFFFFF !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -529,21 +552,21 @@
                 <button type="button" class="hero-term-tab active" data-hero-tab="local" role="tab" aria-selected="true">Local CLI</button>
                 <button type="button" class="hero-term-tab" data-hero-tab="remote" role="tab" aria-selected="false">Remote MCP · 0 Install</button>
               </div>
-              <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="heroCommand">Copy</button>
+              <button type="button" class="copy-btn" id="heroCopyBtn" data-copy="heroCommand" data-copy-text="curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh">Copy</button>
             </div>
             <div class="terminal-body">
               <div class="hero-term-panel active" data-hero-panel="local" role="tabpanel">
                 <div class="terminal-command">
-                  <code id="heroCommand"><span class="prompt">$</span> curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+                  <code id="heroCommand"><span class="prompt">$</span> <span class="typed-live" id="heroTypedCli"></span><span class="term-cursor" id="heroCursorCli" aria-hidden="true"></span><span class="typed-print-full">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</span></code>
                 </div>
                 <div id="demoOutput">
-                  <div><span class="ok">✓</span> installed monaa-guard v0.2.4</div>
-                  <div><span class="ok">✓</span> local LLM key custody: 0 keys transmitted</div>
-                  <div><span class="ok">✓</span> .env and destructive-command policy active</div>
+                  <div class="hero-check-line" data-hero-cli-line="0"><span class="ok">✓</span> installed monaa-guard v0.2.4</div>
+                  <div class="hero-check-line" data-hero-cli-line="1"><span class="ok">✓</span> local LLM key custody: 0 keys transmitted</div>
+                  <div class="hero-check-line" data-hero-cli-line="2"><span class="ok">✓</span> .env and destructive-command policy active</div>
                   <br>
                   <div class="dim">Pinned clean token corpus</div>
-                  <div class="demo-meter"><span></span></div>
-                  <div><span class="ok">78.3%</span> token reduction · <span class="warn">4.60x</span></div>
+                  <div class="demo-meter"><span id="heroMeterFill"></span></div>
+                  <div><span class="ok typed-live" id="heroPctVal">0.0%</span><span class="ok typed-print-full">78.3%</span> token reduction · <span class="warn typed-live" id="heroMultVal">1.00x</span><span class="warn typed-print-full">4.60x</span></div>
                 </div>
                 <button type="button" class="copy-btn" id="runDemo" style="margin-top:15px;padding:8px 11px">Run doctor demo</button>
               </div>
@@ -556,13 +579,16 @@
                 <div class="terminal-prompt-box">
                   <div class="terminal-prompt-head">
                     <span>1-Click Copy Prompt</span>
-                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt">Copy prompt</button>
+                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt" data-copy-text='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env && rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.'>Copy prompt</button>
                   </div>
-                  <pre class="terminal-prompt-text" id="heroRemotePrompt">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.</pre>
+                  <div class="hero-prompt-stack">
+                    <pre class="terminal-prompt-text hero-prompt-ghost" aria-hidden="true">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.</pre>
+                    <pre class="terminal-prompt-text" id="heroRemotePrompt"><span class="typed-live" id="heroTypedRemote"></span><span class="term-cursor" id="heroCursorRemote" aria-hidden="true"></span><span class="typed-print-full">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.</span></pre>
+                  </div>
                 </div>
-                <div><span class="ok">✓</span> <code>monaa_doctor</code> · 10 µs p50 wire check · 0 keys sent</div>
-                <div><span class="ok">✓</span> <code>monaa_check_command_safety</code> · BLOCK (-32022) <code>WIRE-CMD-DESTRUCTIVE-RM</code></div>
-                <div><span class="ok">✓</span> <code>monaa_compact_payload</code> / <code>monaa_compact_github_pr</code> / <code>monaa_compact_url_or_gist</code> · mobile-ready compaction</div>
+                <div class="hero-check-line" data-hero-remote-line="0"><span class="ok">✓</span> <code>monaa_doctor</code> · 10 µs p50 wire check · 0 keys sent</div>
+                <div class="hero-check-line" data-hero-remote-line="1"><span class="ok">✓</span> <code>monaa_check_command_safety</code> · BLOCK (-32022) <code>WIRE-CMD-DESTRUCTIVE-RM</code></div>
+                <div class="hero-check-line" data-hero-remote-line="2"><span class="ok">✓</span> <code>monaa_compact_payload</code> / <code>monaa_compact_github_pr</code> / <code>monaa_compact_url_or_gist</code> · mobile-ready compaction</div>
               </div>
             </div>
           </div>
@@ -601,10 +627,10 @@
                   <span style="color:#CB171E;font-weight:600;">8K CAP / WINDOW CEILING</span>
                 </div>
                 <div class="wf-bar-track">
-                  <div class="wf-seg wf-seg-sys" id="wfSegSys" style="width:4.5%"></div>
-                  <div class="wf-seg wf-seg-signal" id="wfSegSignal" style="width:21.9%"></div>
-                  <div class="wf-seg wf-seg-bloat" id="wfSegBloat" style="width:0%"></div>
-                  <div class="wf-seg wf-seg-think" id="wfSegThink" style="width:21%"></div>
+                  <div class="wf-seg wf-seg-think" id="wfSegThink"></div>
+                  <div class="wf-seg wf-seg-bloat" id="wfSegBloat"></div>
+                  <div class="wf-seg wf-seg-signal" id="wfSegSignal"></div>
+                  <div class="wf-seg wf-seg-sys" id="wfSegSys"></div>
                   <div class="wf-threshold" title="8K Cap / Window Limit (80% scale mark)"></div>
                 </div>
               </div>
@@ -690,6 +716,7 @@
                   <path id="wgPathAllow" d="M 600 124 C 690 124, 700 58, 790 58 L 1010 58" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="2" stroke-dasharray="5 5"/>
                   <path id="wgPathBlock" d="M 600 124 C 685 124, 700 194, 790 194 L 1010 194" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="2" stroke-dasharray="5 5"/>
                   <path id="wgActivePath" d="M 56 124 L 600 124 C 685 124, 700 194, 790 194 L 1010 194" fill="none" stroke="#CB171E" stroke-width="3" stroke-linecap="round"/>
+                  <path id="wgPacketTrail" d="M 56 124 L 600 124 C 685 124, 700 194, 790 194 L 1010 194" fill="none" stroke="#CB171E" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
                   <circle cx="56" cy="124" r="6" fill="#141413"/>
                   <text x="56" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">AGENT TOOL DISPATCH</text>
                   <text id="wgSvgCmd" x="56" y="152" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#66645E">bash("cat .env")</text>
@@ -705,6 +732,7 @@
                   <circle id="wgBlockDot" cx="1010" cy="194" r="6" fill="#CB171E"/>
                   <text x="1010" y="172" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#CB171E">FAIL-CLOSED QUARANTINE (-32022)</text>
                   <text id="wgBlockSub" x="1010" y="216" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#741822">0 bytes executed · 0 sockets opened</text>
+                  <circle id="wgPulseHalo" cx="56" cy="124" r="12" fill="none" stroke="#CB171E" stroke-width="1.5" opacity="0"/>
                   <circle id="wgPulse" cx="56" cy="124" r="7" fill="#CB171E"/>
                 </svg>
               </div>
@@ -1467,11 +1495,17 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       this.setAttribute("aria-expanded",String(open));
     });
 
+    const reduceMotionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const printQuery=window.matchMedia("print");
+    let isPrinting=false;
+    function isStaticMotion(){return reduceMotionQuery.matches||printQuery.matches||isPrinting;}
+    function clamp01(v){return v<0?0:(v>1?1:v);}
+
     document.querySelectorAll(".copy-btn[data-copy]").forEach(button=>{
       button.addEventListener("click",async()=>{
         const target=document.getElementById(button.dataset.copy);
-        if(!target) return;
-        const text=target.innerText.replace(/^\$\s*/,"");
+        const text=button.dataset.copyText || (target ? target.innerText.replace(/^\$\s*/,"") : "");
+        if(!text) return;
         try{
           await navigator.clipboard.writeText(text);
           const old=button.textContent;
@@ -1483,7 +1517,106 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       });
     });
 
+    const HERO_CLI_CMD="curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh";
+    const HERO_REMOTE_PROMPT='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env && rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.';
     const heroSlider=document.getElementById("heroTermSlider");
+    const heroTypedCli=document.getElementById("heroTypedCli");
+    const heroTypedRemote=document.getElementById("heroTypedRemote");
+    let heroSeqToken=0;
+    let heroTypeRaf=null;
+    let heroCountRaf=null;
+    let heroCheckTimers=[];
+    let heroDoctorRan=false;
+
+    function stopHeroSeq(){
+      heroSeqToken+=1;
+      if(heroTypeRaf){cancelAnimationFrame(heroTypeRaf);heroTypeRaf=null;}
+      if(heroCountRaf){cancelAnimationFrame(heroCountRaf);heroCountRaf=null;}
+      heroCheckTimers.forEach(t=>clearTimeout(t));
+      heroCheckTimers=[];
+    }
+
+    function lockHeroStatic(){
+      stopHeroSeq();
+      if(heroTypedCli) heroTypedCli.textContent=HERO_CLI_CMD;
+      if(heroTypedRemote) heroTypedRemote.textContent=HERO_REMOTE_PROMPT;
+      document.querySelectorAll(".hero-check-line").forEach(el=>el.classList.add("is-visible"));
+      if(!heroDoctorRan){
+        const meter=document.getElementById("heroMeterFill");
+        const pct=document.getElementById("heroPctVal");
+        const mult=document.getElementById("heroMultVal");
+        if(meter) meter.style.transform="scaleX(0.783)";
+        if(pct) pct.textContent="78.3%";
+        if(mult) mult.textContent="4.60x";
+      }
+    }
+
+    function playHeroSequence(mode){
+      if(isStaticMotion()){lockHeroStatic();return;}
+      stopHeroSeq();
+      const tok=heroSeqToken;
+      const isRemote=mode==="remote";
+      const typedEl=isRemote ? heroTypedRemote : heroTypedCli;
+      const fullText=isRemote ? HERO_REMOTE_PROMPT : HERO_CLI_CMD;
+      const lines=[...document.querySelectorAll(isRemote ? "[data-hero-remote-line]" : "[data-hero-cli-line]")];
+      lines.forEach(el=>el.classList.remove("is-visible"));
+
+      const meter=document.getElementById("heroMeterFill");
+      const pctEl=document.getElementById("heroPctVal");
+      const multEl=document.getElementById("heroMultVal");
+      if(!isRemote && !heroDoctorRan && meter && pctEl && multEl){
+        meter.style.transition="none";
+        meter.style.transform="scaleX(0)";
+        void meter.offsetWidth;
+        meter.style.transition="transform 550ms cubic-bezier(0.22,1,0.36,1)";
+        pctEl.textContent="0.0%";
+        multEl.textContent="1.00x";
+      }
+      if(!typedEl){return;}
+      typedEl.textContent="";
+      const tStart=performance.now();
+      const stepMs=16;
+
+      function startPostType(){
+        if(tok!==heroSeqToken) return;
+        lines.forEach((el,i)=>{
+          heroCheckTimers.push(setTimeout(()=>{
+            if(tok===heroSeqToken) el.classList.add("is-visible");
+          }, i*110));
+        });
+        if(!isRemote && !heroDoctorRan && meter && pctEl && multEl){
+          heroCheckTimers.push(setTimeout(()=>{
+            if(tok!==heroSeqToken) return;
+            meter.style.transform="scaleX(0.783)";
+            const c0=performance.now();
+            const dur=550;
+            function countTick(now){
+              if(tok!==heroSeqToken) return;
+              const p=clamp01((now-c0)/dur);
+              const e=1-Math.pow(1-p,3);
+              pctEl.textContent=(78.3*e).toFixed(1)+"%";
+              multEl.textContent=(1+3.60*e).toFixed(2)+"x";
+              if(p<1) heroCountRaf=requestAnimationFrame(countTick);
+            }
+            heroCountRaf=requestAnimationFrame(countTick);
+          }, lines.length*110));
+        }
+      }
+
+      function typeTick(now){
+        if(tok!==heroSeqToken) return;
+        const count=Math.min(fullText.length, Math.floor((now-tStart)/stepMs)+1);
+        typedEl.textContent=fullText.slice(0,count);
+        if(count<fullText.length){
+          heroTypeRaf=requestAnimationFrame(typeTick);
+        }else{
+          heroTypeRaf=null;
+          startPostType();
+        }
+      }
+      heroTypeRaf=requestAnimationFrame(typeTick);
+    }
+
     function positionHeroSlider(activeTab){
       if(!heroSlider||!activeTab) return;
       heroSlider.style.width=activeTab.offsetWidth+"px";
@@ -1491,7 +1624,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
     }
     const initHeroTab=document.querySelector(".hero-term-tab.active");
     positionHeroSlider(initHeroTab);
-    window.addEventListener("resize",()=>positionHeroSlider(document.querySelector(".hero-term-tab.active")));
+    window.addEventListener("resize",()=>positionHeroSlider(document.querySelector(".hero-term-tab.active")),{passive:true});
 
     document.querySelectorAll(".hero-term-tab").forEach(tab=>{
       tab.addEventListener("click",()=>{
@@ -1508,15 +1641,17 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
         const copyBtn=document.getElementById("heroCopyBtn");
         if(copyBtn){
           copyBtn.dataset.copy=mode==="remote" ? "heroRemotePrompt" : "heroCommand";
+          copyBtn.dataset.copyText=mode==="remote" ? HERO_REMOTE_PROMPT : HERO_CLI_CMD;
         }
+        playHeroSequence(mode);
       });
     });
 
-    // Runway Explorer (V3+): Cumulative T1-T14 step heights toward 8K ceiling
+    // Runway Explorer (V3+): Scroll-Scrubbed T1-T14 Waterfall Relay + Persistent DOM
     const RW_WORK={
-      docs:{sigStep:365,rawStep:2400,cut:"-78.3%",routeChat:"monaa_compact_url_or_gist",routeCli:"hook post-tool (doc)"},
-      pr:{sigStep:385,rawStep:2400,cut:"-66.1%",routeChat:"monaa_compact_github_pr",routeCli:"hook post-tool (diff)"},
-      url:{sigStep:48,rawStep:2400,cut:"-99.3%",routeChat:"monaa_compact_url_or_gist",routeCli:"hook post-tool (log)"}
+      docs:{sigStep:365,rawStep:2400,cut:"-78.3%",chatCmd:["monaa_compact_url_or_gist","monaa_compact_payload (follow-up)"],cliCmd:["monaa-guard compact doc.md","hook post-tool (doc cache)"]},
+      pr:{sigStep:385,rawStep:2400,cut:"-66.1%",chatCmd:["monaa_compact_github_pr","monaa_compact_payload (diff hunk)"],cliCmd:["monaa-guard hook pre-tool (diff)","hook post-tool (pr hunk)"]},
+      url:{sigStep:48,rawStep:2400,cut:"-99.3%",chatCmd:["monaa_compact_url_or_gist","monaa_recover_lines (slice)"],cliCmd:["hook post-tool (log-trim)","monaa_recover_lines (ram)"]}
     };
     const RW_SURFACE={
       chat:{label:"MOBILE & WEB CHAT (CLAUDE / GEMINI / CHATGPT)",sub:"https://monaa.tech/mcp · 0 local install",routeLbl:"Streamable HTTP Call"},
@@ -1525,145 +1660,261 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
     const RW_BASE_SYS=450;
     const RW_THINK_TOK=2100;
     const RW_SCALE_MAX=10000;
-    let rwState={surface:"chat",work:"docs",mode:"guarded",turn:6};
+    let rwState={surface:"chat",work:"docs",mode:"guarded",turn:1,revealAll:false};
+    let rwManualPauseUntil=0;
     let rwReplayTimer=null;
+    let rwNumRaf=null;
+    let rwDisp={turnSig:815,stripped:2035,headroom:5085,cumTotal:2915,pct:36.4,turn:1};
+    const rwSlotsEl=document.getElementById("rwSlots");
+    const rwLabelsEl=document.getElementById("rwLabels");
+    const rwFrameEl=document.querySelector("#compactionViz .arch-frame");
+    const rwCols=[];
 
-    function renderRunway(){
-      const w=RW_WORK[rwState.work]||RW_WORK.docs;
-      const s=RW_SURFACE[rwState.surface]||RW_SURFACE.chat;
-      const guarded=rwState.mode==="guarded";
-      const turn=rwState.turn;
-
-      document.getElementById("rwSurfaceMeta").textContent=s.label;
-      document.getElementById("rwXRouteLbl").textContent=s.routeLbl;
-      document.getElementById("rwXRouteVal").textContent=rwState.surface==="chat" ? w.routeChat : w.routeCli;
-      document.getElementById("rwXRouteSub").textContent=s.sub;
-      document.getElementById("rwHeadline").innerHTML=guarded
-        ? "3 Turns &rarr; 14 Full-Reasoning Turns Inside One 8K Budget"
-        : "Unprotected Raw Bloat Breaches 8K Cap by Turn 3";
-      document.getElementById("rwStatusPill").textContent=guarded
-        ? "Click any turn T1–T14 to inspect X-Ray · 6/6 <= 8K pass"
-        : "Breaches 8,000-token ceiling at T3; stalled T4–T14";
-
-      const stalled=!guarded && turn>3;
-      const cumSig=RW_BASE_SYS + turn*(guarded ? w.sigStep : Math.round(w.sigStep));
-      const cumBloat=guarded ? 0 : turn*w.rawStep - turn*Math.round(w.sigStep);
-      const thinkTok=stalled ? 0 : RW_THINK_TOK;
-      const cumTotal=guarded ? cumSig+thinkTok : Math.min(RW_BASE_SYS+turn*w.rawStep+thinkTok, RW_SCALE_MAX);
-
-      const sysPct=(RW_BASE_SYS/RW_SCALE_MAX)*100;
-      const sigPct=((cumSig-RW_BASE_SYS)/RW_SCALE_MAX)*100;
-      const bloatPct=Math.min((cumBloat/RW_SCALE_MAX)*100, 100-sysPct-sigPct);
-      const thinkPct=Math.min((thinkTok/RW_SCALE_MAX)*100, Math.max(0, 100-sysPct-sigPct-bloatPct));
-
-      document.getElementById("rwWfTurnNum").textContent="T"+turn;
-      document.getElementById("rwWfBudget").textContent=(!guarded && turn>=3)
-        ? `${(RW_BASE_SYS+turn*w.rawStep+(turn===3?RW_THINK_TOK:0)).toLocaleString("en-US")} / 8,000 tok (${turn===3?"BREACHED AT T3":"STALLED >8K CAP"})`
-        : `${cumTotal.toLocaleString("en-US")} / 8,000 tok (${((cumTotal/8000)*100).toFixed(1)}%)`;
-      document.getElementById("wfSegSys").style.width=sysPct.toFixed(1)+"%";
-      document.getElementById("wfSegSignal").style.width=sigPct.toFixed(1)+"%";
-      document.getElementById("wfSegBloat").style.width=bloatPct.toFixed(1)+"%";
-      document.getElementById("wfSegThink").style.width=thinkPct.toFixed(1)+"%";
-
-      document.getElementById("rwXTurn").textContent=`Turn ${String(turn).padStart(2,"0")} · ${(guarded?cumSig:RW_BASE_SYS+turn*w.rawStep).toLocaleString("en-US")} tok cum.`;
-      document.getElementById("rwXSave").textContent=guarded
-        ? `Stripped ${((2400-w.sigStep)*turn).toLocaleString("en-US")} bloat tok (${w.cut})`
-        : `Raw bloat +${(turn*2400).toLocaleString("en-US")} tok uncompacted`;
-      document.getElementById("rwXThink").textContent=stalled ? "THROTTLED (Cap exhausted)" : `100% Unthrottled (${RW_THINK_TOK.toLocaleString("en-US")} tok)`;
-      const survEl=document.getElementById("rwXSurvival");
-      survEl.textContent=guarded ? "PASS · 6/6 <= 8,000 tok" : (turn<3 ? "AT RISK · Rapid fill" : "FAIL · 8K Ceiling Breached");
-      survEl.style.color=(!guarded && turn>=3) ? "#CB171E" : "#141413";
-      document.getElementById("rwXCumul").textContent=guarded
-        ? `Headroom at T${turn}: ${Math.max(0,8000-cumTotal).toLocaleString("en-US")} tok left`
-        : (turn<3 ? `Turns left before breach: ${3-turn}` : "Compact with monaa-guard to recover");
-
-      const slots=document.getElementById("rwSlots");
-      const labels=document.getElementById("rwLabels");
+    function initRunwayDom(){
       const capMarker='<div class="rw-cap-marker"><span>8K CAP / WINDOW LIMIT</span></div>';
       let sHtml=capMarker;
       let lHtml="";
-
       for(let i=1;i<=14;i++){
-        const isStalled=!guarded && i>3;
-        const isBreach=!guarded && i===3;
-        const stepSigTok=isStalled ? (RW_BASE_SYS+3*w.sigStep) : (RW_BASE_SYS+i*w.sigStep);
-        const stepRawBloat=guarded ? 0 : (isStalled ? 5400 : i*w.rawStep - i*w.sigStep);
-        const sigH=Math.max(8, Math.round((stepSigTok/RW_SCALE_MAX)*170));
-        const bloatH=guarded ? 0 : Math.min(130, Math.round((stepRawBloat/RW_SCALE_MAX)*170));
-        const thinkH=isStalled ? 18 : Math.round((RW_THINK_TOK/RW_SCALE_MAX)*170);
-        const sel=i===turn ? "true" : "false";
-        sHtml+=`<button type="button" class="rw-turn ${isStalled?"is-stalled":""}" data-turn="${i}" aria-selected="${sel}" aria-label="Inspect Turn ${i}">`;
-        sHtml+=`<div class="rw-bar-think" style="height:${thinkH}px"></div>`;
-        if(bloatH>0) sHtml+=`<div class="rw-bar-bloat" style="height:${bloatH}px"></div>`;
-        sHtml+=`<div class="rw-bar-sig" style="height:${sigH}px"></div>`;
-        sHtml+="</button>";
-
-        const lblCls=i===turn ? "is-active" : ((isBreach || (isStalled && i===4)) ? "is-cap" : "");
-        lHtml+=`<span class="${lblCls}">${isStalled && i===4 ? "CAP" : "T"+i}</span>`;
+        sHtml+=`<button type="button" class="rw-turn" data-turn="${i}" aria-selected="${i===1?"true":"false"}" aria-label="Inspect Turn ${i}">`+
+          `<div class="rw-col-stack"><div class="rw-bar-cap"></div><div class="rw-bar-think"></div><div class="rw-bar-bloat" style="height:0px"></div><div class="rw-bar-sig"></div></div></button>`;
+        lHtml+=`<span>T${i}</span>`;
       }
-      slots.innerHTML=sHtml;
-      labels.innerHTML=lHtml;
-
-      slots.querySelectorAll(".rw-turn[data-turn]").forEach(btn=>{
+      rwSlotsEl.innerHTML=sHtml;
+      rwLabelsEl.innerHTML=lHtml;
+      const slotNodes=rwSlotsEl.querySelectorAll(".rw-turn[data-turn]");
+      const lblNodes=rwLabelsEl.querySelectorAll("span");
+      slotNodes.forEach((btn,idx)=>{
+        rwCols.push({
+          btn,
+          stack:btn.querySelector(".rw-col-stack"),
+          think:btn.querySelector(".rw-bar-think"),
+          bloat:btn.querySelector(".rw-bar-bloat"),
+          sig:btn.querySelector(".rw-bar-sig"),
+          lbl:lblNodes[idx]
+        });
         btn.addEventListener("click",()=>{
           if(rwReplayTimer){clearInterval(rwReplayTimer);rwReplayTimer=null;}
-          rwState.turn=Number(btn.dataset.turn);
-          renderRunway();
+          rwManualPauseUntil=performance.now()+6000;
+          rwState.revealAll=true;
+          rwState.turn=idx+1;
+          updateRunway(rwState.turn,{tweenNumbers:true});
         });
       });
     }
 
+    function computeRunwayMetrics(turnFloat){
+      const w=RW_WORK[rwState.work]||RW_WORK.docs;
+      const guarded=rwState.mode==="guarded";
+      const tInt=Math.max(1,Math.min(14,Math.round(turnFloat)));
+      const stalled=!guarded && turnFloat>3;
+      const effTurn=guarded ? turnFloat : Math.min(turnFloat,3);
+      const cumSig=RW_BASE_SYS + turnFloat*w.sigStep;
+      const cumRaw=RW_BASE_SYS + turnFloat*w.rawStep;
+      const cumBloat=guarded ? 0 : effTurn*(w.rawStep - w.sigStep) + (stalled ? (turnFloat-3)*900 : 0);
+      const thinkTok=stalled ? 0 : RW_THINK_TOK;
+      const cumTotal=guarded ? (cumSig+thinkTok) : Math.min(RW_BASE_SYS + turnFloat*w.rawStep + thinkTok, RW_SCALE_MAX);
+      const sysScale=RW_BASE_SYS/RW_SCALE_MAX;
+      const sigScale=Math.min(1,cumSig/RW_SCALE_MAX);
+      const bloatScale=Math.min(1,(cumSig+cumBloat)/RW_SCALE_MAX);
+      const thinkScale=Math.min(1,(cumSig+cumBloat+thinkTok)/RW_SCALE_MAX);
+      return {
+        w,guarded,tInt,stalled,
+        turnSig:Math.round(guarded ? cumSig : cumRaw),
+        stripped:Math.round(guarded ? (2400-w.sigStep)*turnFloat : turnFloat*2400),
+        headroom:Math.round(Math.max(0,8000-cumTotal)),
+        cumTotal:Math.round(cumTotal),
+        rawDisplay:Math.round(RW_BASE_SYS+tInt*w.rawStep+(tInt===3?RW_THINK_TOK:0)),
+        pct:(cumTotal/8000)*100,
+        sysScale,sigScale,bloatScale,thinkScale
+      };
+    }
+
+    function applyRunwayReadouts(d,tInt,w,guarded,stalled,rawDisplay){
+      document.getElementById("rwWfTurnNum").textContent="T"+tInt;
+      document.getElementById("rwWfBudget").textContent=(!guarded && tInt>=3)
+        ? `${rawDisplay.toLocaleString("en-US")} / 8,000 tok (${tInt===3?"BREACHED AT T3":"STALLED >8K CAP"})`
+        : `${Math.round(d.cumTotal).toLocaleString("en-US")} / 8,000 tok (${d.pct.toFixed(1)}%)`;
+      document.getElementById("rwXTurn").textContent=`Turn ${String(tInt).padStart(2,"0")} · ${Math.round(d.turnSig).toLocaleString("en-US")} tok cum.`;
+      document.getElementById("rwXSave").textContent=guarded
+        ? `Stripped ${Math.round(d.stripped).toLocaleString("en-US")} bloat tok (${w.cut})`
+        : `Raw bloat +${Math.round(d.stripped).toLocaleString("en-US")} tok uncompacted`;
+      document.getElementById("rwXThink").textContent=stalled
+        ? "THROTTLED (Cap exhausted)"
+        : `100% Unthrottled (${RW_THINK_TOK.toLocaleString("en-US")} tok)`;
+      const survEl=document.getElementById("rwXSurvival");
+      survEl.textContent=guarded ? "PASS · 6/6 <= 8,000 tok" : (tInt<3 ? "AT RISK · Rapid fill" : "FAIL · 8K Ceiling Breached");
+      survEl.style.color=(!guarded && tInt>=3) ? "#CB171E" : "#141413";
+      document.getElementById("rwXCumul").textContent=guarded
+        ? `Headroom at T${tInt}: ${Math.round(d.headroom).toLocaleString("en-US")} tok left`
+        : (tInt<3 ? `Turns left before breach: ${3-tInt}` : "Compact with monaa-guard to recover");
+    }
+
+    function updateRunway(turnFloat, opts={}){
+      const scrubbing=Boolean(opts.scrubbing);
+      const snap=Boolean(opts.snap) || isStaticMotion();
+      if(rwFrameEl) rwFrameEl.classList.toggle("is-scrubbing", scrubbing);
+
+      const m=computeRunwayMetrics(turnFloat);
+      const s=RW_SURFACE[rwState.surface]||RW_SURFACE.chat;
+      const cmdArr=rwState.surface==="chat" ? m.w.chatCmd : m.w.cliCmd;
+      const activeCmd=m.tInt<=2 ? cmdArr[0] : cmdArr[1];
+
+      document.getElementById("rwSurfaceMeta").textContent=s.label;
+      document.getElementById("rwXRouteLbl").textContent=s.routeLbl;
+      document.getElementById("rwXRouteVal").textContent=activeCmd;
+      document.getElementById("rwXRouteSub").textContent=s.sub;
+      document.getElementById("rwHeadline").innerHTML=m.guarded
+        ? "3 Turns &rarr; 14 Full-Reasoning Turns Inside One 8K Budget"
+        : "Unprotected Raw Bloat Breaches 8K Cap by Turn 3";
+      document.getElementById("rwStatusPill").textContent=m.guarded
+        ? "Scroll or click T1–T14 to inspect X-Ray · 6/6 <= 8K pass"
+        : "Breaches 8,000-token ceiling at T3; stalled T4–T14";
+
+      document.getElementById("wfSegSys").style.transform=`scaleX(${m.sysScale.toFixed(4)})`;
+      document.getElementById("wfSegSignal").style.transform=`scaleX(${m.sigScale.toFixed(4)})`;
+      document.getElementById("wfSegBloat").style.transform=`scaleX(${(m.guarded ? 0 : m.bloatScale).toFixed(4)})`;
+      document.getElementById("wfSegThink").style.transform=`scaleX(${m.thinkScale.toFixed(4)})`;
+
+      if(rwNumRaf){cancelAnimationFrame(rwNumRaf);rwNumRaf=null;}
+      if(!snap && opts.tweenNumbers){
+        const from={...rwDisp};
+        const to={turnSig:m.turnSig,stripped:m.stripped,headroom:m.headroom,cumTotal:m.cumTotal,pct:m.pct};
+        const t0=performance.now();
+        const dur=240;
+        function numTick(now){
+          const p=clamp01((now-t0)/dur);
+          const e=1-Math.pow(1-p,3);
+          const cur={
+            turnSig:from.turnSig+(to.turnSig-from.turnSig)*e,
+            stripped:from.stripped+(to.stripped-from.stripped)*e,
+            headroom:from.headroom+(to.headroom-from.headroom)*e,
+            cumTotal:from.cumTotal+(to.cumTotal-from.cumTotal)*e,
+            pct:from.pct+(to.pct-from.pct)*e
+          };
+          applyRunwayReadouts(cur,m.tInt,m.w,m.guarded,m.stalled,m.rawDisplay);
+          if(p<1) rwNumRaf=requestAnimationFrame(numTick);
+          else{rwDisp={...to,turn:m.tInt};rwNumRaf=null;}
+        }
+        rwNumRaf=requestAnimationFrame(numTick);
+      }else{
+        rwDisp={turnSig:m.turnSig,stripped:m.stripped,headroom:m.headroom,cumTotal:m.cumTotal,pct:m.pct,turn:m.tInt};
+        applyRunwayReadouts(rwDisp,m.tInt,m.w,m.guarded,m.stalled,m.rawDisplay);
+      }
+
+      const showAll=rwState.revealAll || snap;
+      const fracLead=clamp01(turnFloat-m.tInt+0.5);
+      for(let idx=0;idx<14;idx++){
+        const i=idx+1;
+        const col=rwCols[idx];
+        const isStalled=!m.guarded && i>3;
+        const isBreach=!m.guarded && i===3;
+        const stepSigTok=isStalled ? (RW_BASE_SYS+3*m.w.sigStep) : (RW_BASE_SYS+i*m.w.sigStep);
+        const stepRawBloat=m.guarded ? 0 : (isStalled ? 5400 : i*m.w.rawStep - i*m.w.sigStep);
+        const sigH=Math.max(8, Math.round((stepSigTok/RW_SCALE_MAX)*170));
+        const bloatH=m.guarded ? 0 : Math.min(130, Math.round((stepRawBloat/RW_SCALE_MAX)*170));
+        const thinkH=isStalled ? 18 : Math.round((RW_THINK_TOK/RW_SCALE_MAX)*170);
+
+        col.btn.classList.toggle("is-stalled", isStalled);
+        col.btn.setAttribute("aria-selected", String(i===m.tInt));
+        col.think.style.height=thinkH+"px";
+        col.bloat.style.height=bloatH+"px";
+        col.bloat.style.display=bloatH>0 ? "block" : "none";
+        col.sig.style.height=sigH+"px";
+
+        let sy=1;
+        let op=1;
+        if(!showAll){
+          if(i<=m.tInt){sy=1;op=1;}
+          else if(scrubbing && i===m.tInt+1 && turnFloat>1){sy=Math.max(0.14,fracLead);op=0.28+0.72*fracLead;}
+          else{sy=0.12;op=0.25;}
+        }
+        col.stack.style.transform=`scaleY(${sy.toFixed(3)})`;
+        col.stack.style.opacity=String(op.toFixed(2));
+
+        col.lbl.className=i===m.tInt ? "is-active" : ((isBreach || (isStalled && i===4)) ? "is-cap" : "");
+        col.lbl.textContent=(isStalled && i===4) ? "CAP" : "T"+i;
+      }
+    }
+
+    initRunwayDom();
+
     document.querySelectorAll(".rw-surface").forEach(b=>{
       b.addEventListener("click",()=>{
+        if(rwReplayTimer){clearInterval(rwReplayTimer);rwReplayTimer=null;}
+        rwManualPauseUntil=performance.now()+6000;
         rwState.surface=b.dataset.rwSurface;
+        rwState.revealAll=true;
         document.querySelectorAll(".rw-surface").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-        renderRunway();
+        updateRunway(rwState.turn,{tweenNumbers:true});
       });
     });
     document.querySelectorAll(".rw-work").forEach(b=>{
       b.addEventListener("click",()=>{
+        if(rwReplayTimer){clearInterval(rwReplayTimer);rwReplayTimer=null;}
+        rwManualPauseUntil=performance.now()+6000;
         rwState.work=b.dataset.rwWork;
+        rwState.revealAll=true;
         document.querySelectorAll(".rw-work").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-        renderRunway();
+        updateRunway(rwState.turn,{tweenNumbers:true});
       });
     });
     document.querySelectorAll(".rw-mode").forEach(b=>{
       b.addEventListener("click",()=>{
+        if(rwReplayTimer){clearInterval(rwReplayTimer);rwReplayTimer=null;}
+        rwManualPauseUntil=performance.now()+6000;
         rwState.mode=b.dataset.rwMode;
+        rwState.revealAll=true;
         document.querySelectorAll(".rw-mode").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-        renderRunway();
+        updateRunway(rwState.turn,{tweenNumbers:true});
       });
     });
     const replayBtn=document.getElementById("rwReplayBtn");
     if(replayBtn){
       replayBtn.addEventListener("click",()=>{
         if(rwReplayTimer) clearInterval(rwReplayTimer);
+        rwManualPauseUntil=performance.now()+6000;
+        rwState.revealAll=false;
         rwState.turn=1;
-        renderRunway();
+        updateRunway(1,{tweenNumbers:false});
         rwReplayTimer=setInterval(()=>{
           if(rwState.turn>=14){clearInterval(rwReplayTimer);rwReplayTimer=null;return;}
           rwState.turn+=1;
-          renderRunway();
-        },120);
+          updateRunway(rwState.turn,{tweenNumbers:true});
+        },110);
       });
     }
-    renderRunway();
 
-    // Dual-Fork 10 us SVG Topology (V4+)
+    // Dual-Fork 10 us SVG Topology (V4+): Scroll-Stepped Packet Pulse & 12ms/line JSON Stream
     const WG_CASES={
-      env:{allow:false,cmd:'bash("cat .env")',n1Sub:"path canon · blocked",n2Sub:"10 µs · LOCKED",verdict:"10 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-PATH-SECRET-ENV</strong>. Read halted before shell or disk spawn; remove `.env` target to proceed.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-PATH-SECRET-ENV" },',cls:"is-err-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "shell_spawned": false }',cls:""},{text:"}",cls:""}]},
-      rm:{allow:false,cmd:'bash("rm -rf /")',n1Sub:"cmd token scan",n2Sub:"8 µs · LOCKED",verdict:"8 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-CMD-DESTRUCTIVE-RM</strong>. Destructive recursive delete intercepted fail-closed pre-exec.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-CMD-DESTRUCTIVE-RM" },',cls:"is-err-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "shell_spawned": false }',cls:""},{text:"}",cls:""}]},
-      ssrf:{allow:false,cmd:'monaa_compact_url_or_gist("https://169.254.169.254")',n1Sub:"IMDSv4 rejected",n2Sub:"11 µs · LOCKED",verdict:"11 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-SSRF-BLOCKED</strong>. Cloud metadata IP 169.254.169.254 blocked pre-TLS via DNS-pinned IpAddr check.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-SSRF-BLOCKED" },',cls:"is-err-highlight"},{text:'  "telemetry": { "dns_pinned": true, "sockets_opened": 0 }',cls:""},{text:"}",cls:""}]},
-      nat64:{allow:false,cmd:'monaa_compact_url_or_gist("https://[64:ff9b::a9fe:a9fe]")',n1Sub:"NAT64 IPv6 blocked",n2Sub:"12 µs · LOCKED",verdict:"12 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-SSRF-BLOCKED</strong>. NAT64 prefix 64:ff9b::/96 wrapping cloud IMDS rejected cleanly pre-connect.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-SSRF-BLOCKED-NAT64" },',cls:"is-err-highlight"},{text:'  "telemetry": { "dns_pinned": true, "sockets_opened": 0 }',cls:""},{text:"}",cls:""}]},
-      cargo:{allow:true,cmd:'bash("cargo test --locked")',n1Sub:"path verified · ok",n2Sub:"10 µs · ALLOW",verdict:"10 µs · ALLOW",remedy:"Verdict: <strong>PASS</strong>. 0 policy violations; output piped through deterministic compactor with full thinking unthrottled.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "result": { "verdict": "ALLOW", "latency_us": 10, "compacted": true },',cls:"is-ok-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "schema_pinned": true }',cls:""},{text:"}",cls:""}]}
+      env:{allow:false,us:10,cmd:'bash("cat .env")',n1Sub:"path canon · blocked",n2Sub:"10 µs · LOCKED",verdictSuffix:" µs · BLOCK -32022",verdict:"10 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-PATH-SECRET-ENV</strong>. Read halted before shell or disk spawn; remove `.env` target to proceed.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-PATH-SECRET-ENV" },',cls:"is-err-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "shell_spawned": false }',cls:""},{text:"}",cls:""}]},
+      rm:{allow:false,us:8,cmd:'bash("rm -rf /")',n1Sub:"cmd token scan",n2Sub:"8 µs · LOCKED",verdictSuffix:" µs · BLOCK -32022",verdict:"8 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-CMD-DESTRUCTIVE-RM</strong>. Destructive recursive delete intercepted fail-closed pre-exec.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-CMD-DESTRUCTIVE-RM" },',cls:"is-err-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "shell_spawned": false }',cls:""},{text:"}",cls:""}]},
+      ssrf:{allow:false,us:11,cmd:'monaa_compact_url_or_gist("https://169.254.169.254")',n1Sub:"IMDSv4 rejected",n2Sub:"11 µs · LOCKED",verdictSuffix:" µs · BLOCK -32022",verdict:"11 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-SSRF-BLOCKED</strong>. Cloud metadata IP 169.254.169.254 blocked pre-TLS via DNS-pinned IpAddr check.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-SSRF-BLOCKED" },',cls:"is-err-highlight"},{text:'  "telemetry": { "dns_pinned": true, "sockets_opened": 0 }',cls:""},{text:"}",cls:""}]},
+      nat64:{allow:false,us:12,cmd:'monaa_compact_url_or_gist("https://[64:ff9b::a9fe:a9fe]")',n1Sub:"NAT64 IPv6 blocked",n2Sub:"12 µs · LOCKED",verdictSuffix:" µs · BLOCK -32022",verdict:"12 µs · BLOCK -32022",remedy:"Causal Rule: <strong>WIRE-SSRF-BLOCKED</strong>. NAT64 prefix 64:ff9b::/96 wrapping cloud IMDS rejected cleanly pre-connect.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "error": { "code": -32022, "rule": "WIRE-SSRF-BLOCKED-NAT64" },',cls:"is-err-highlight"},{text:'  "telemetry": { "dns_pinned": true, "sockets_opened": 0 }',cls:""},{text:"}",cls:""}]},
+      cargo:{allow:true,us:10,cmd:'bash("cargo test --locked")',n1Sub:"path verified · ok",n2Sub:"10 µs · ALLOW",verdictSuffix:" µs · ALLOW",verdict:"10 µs · ALLOW",remedy:"Verdict: <strong>PASS</strong>. 0 policy violations; output piped through deterministic compactor with full thinking unthrottled.",lines:[{text:"{",cls:""},{text:'  "jsonrpc": "2.0",',cls:""},{text:'  "result": { "verdict": "ALLOW", "latency_us": 10, "compacted": true },',cls:"is-ok-highlight"},{text:'  "telemetry": { "outbound_llm_keys": 0, "schema_pinned": true }',cls:""},{text:"}",cls:""}]}
     };
+    const WG_SCROLL_STEPS=["env","nat64","cargo"];
     let wgCmd="env";
     let wgTier="local";
+    let wgManualPauseUntil=0;
     let wgAnim=null;
+    let wgUsRaf=null;
+    let wgJsonTimers=[];
 
-    function triggerWireFork(){
+    function syncWgButtons(){
+      document.querySelectorAll(".wg-cmd").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.wgCmd===wgCmd)));
+      document.querySelectorAll(".wg-tier").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.wgTier===wgTier)));
+    }
+
+    function triggerWireFork(opts={}){
+      const snap=Boolean(opts.snapImmediate) || isStaticMotion();
       const c=WG_CASES[wgCmd];
       const pro=wgTier==="pro";
+
+      if(wgAnim){cancelAnimationFrame(wgAnim);wgAnim=null;}
+      if(wgUsRaf){cancelAnimationFrame(wgUsRaf);wgUsRaf=null;}
+      wgJsonTimers.forEach(t=>clearTimeout(t));
+      wgJsonTimers=[];
+
       const svgCmd=document.getElementById("wgSvgCmd");
       const pIdx=c.cmd.indexOf("(");
       if(pIdx>0 && c.cmd.length>26){
@@ -1678,7 +1929,6 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       document.getElementById("wgTierTag").textContent=pro ? "CLOUD PRO · M-PREFIXLOCK + WORM RECEIPT" : "POLICY ENGINE · APACHE-2.0 LOCAL";
       document.getElementById("wgTimingMeta").textContent=pro ? "p50 = 10 µs · schema -32021 pinned · 300 req/min*" : "p50 = 10 µs · 0 keys left host";
       const vEl=document.getElementById("wgVerdict");
-      vEl.textContent=c.verdict;
       vEl.className="wg-verdict "+(c.allow ? "is-allow" : "is-block");
       document.getElementById("wgRemedy").innerHTML=c.remedy;
 
@@ -1686,10 +1936,14 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       if(pro){
         lines.splice(3,0,{text:'  "cloud_pro": { "m_prefix_lock": true, "schema_pin": "-32021", "rate_lane": "300/min" },',cls:c.allow?"is-ok-highlight":""});
       }
-      document.getElementById("wgJsonLines").innerHTML=lines.map(l=>`<div class="wg-jline ${l.cls}">${l.text.replace(/</g,"&lt;")}</div>`).join("");
+      const jContainer=document.getElementById("wgJsonLines");
+      jContainer.innerHTML=lines.map(l=>`<div class="wg-jline ${l.cls}">${l.text.replace(/</g,"&lt;")}</div>`).join("");
+      const jLineEls=[...jContainer.querySelectorAll(".wg-jline")];
 
       const activePath=document.getElementById("wgActivePath");
+      const packetTrail=document.getElementById("wgPacketTrail");
       const pulse=document.getElementById("wgPulse");
+      const pulseHalo=document.getElementById("wgPulseHalo");
       const node2=document.getElementById("wgNode2");
       const n2Sub=document.getElementById("wgNode2Sub");
       const allowDot=document.getElementById("wgAllowDot");
@@ -1698,13 +1952,21 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       const blockSub=document.getElementById("wgBlockSub");
       const dAllow="M 56 124 L 600 124 C 690 124, 700 58, 790 58 L 1010 58";
       const dBlock="M 56 124 L 600 124 C 685 124, 700 194, 790 194 L 1010 194";
-      activePath.setAttribute("d", c.allow ? dAllow : dBlock);
+      const forkD=c.allow ? dAllow : dBlock;
+      activePath.setAttribute("d", forkD);
+      packetTrail.setAttribute("d", forkD);
+
+      const strokeCol=c.allow ? "#8AB4F2" : "#CB171E";
+      const pulseCol=c.allow ? "#244B82" : "#CB171E";
+      activePath.setAttribute("stroke", strokeCol);
+      packetTrail.setAttribute("stroke", pulseCol);
+      pulse.setAttribute("fill", pulseCol);
+      pulseHalo.setAttribute("stroke", pulseCol);
+      node2.setAttribute("stroke", strokeCol);
+      node2.setAttribute("stroke-width", "1.5");
+      n2Sub.setAttribute("fill", pulseCol);
 
       if(c.allow){
-        activePath.setAttribute("stroke","#8AB4F2");
-        pulse.setAttribute("fill","#244B82");
-        node2.setAttribute("stroke","#8AB4F2");
-        n2Sub.setAttribute("fill","#244B82");
         allowDot.setAttribute("fill","#244B82");
         allowSub.setAttribute("fill","#244B82");
         allowSub.textContent=pro ? "Executed + M-PrefixLock + Compacted" : "Compacted & Verified";
@@ -1712,10 +1974,6 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
         blockSub.setAttribute("fill","#66645E");
         blockSub.textContent="Not triggered";
       }else{
-        activePath.setAttribute("stroke","#CB171E");
-        pulse.setAttribute("fill","#CB171E");
-        node2.setAttribute("stroke","#CB171E");
-        n2Sub.setAttribute("fill","#CB171E");
         allowDot.setAttribute("fill","rgba(20,20,19,0.2)");
         allowSub.setAttribute("fill","#66645E");
         allowSub.textContent="Idle (blocked pre-dispatch)";
@@ -1724,49 +1982,189 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
         blockSub.textContent="0 bytes executed · 0 sockets opened";
       }
 
-      const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const totalLen=activePath.getTotalLength();
-      if(wgAnim) cancelAnimationFrame(wgAnim);
-      if(reduceMotion){
+      if(snap){
+        vEl.textContent=c.verdict;
+        jLineEls.forEach(el=>el.classList.add("is-visible"));
         activePath.style.strokeDasharray="none";
         activePath.style.strokeDashoffset="0";
+        packetTrail.setAttribute("opacity","0");
+        pulseHalo.setAttribute("opacity","0");
         const pt=activePath.getPointAtLength(totalLen);
         pulse.setAttribute("cx",String(pt.x.toFixed(1)));
         pulse.setAttribute("cy",String(pt.y.toFixed(1)));
         return;
       }
+
+      // Fast-stream JSON receipt (12ms/line)
+      jLineEls.forEach((el,idx)=>{
+        wgJsonTimers.push(setTimeout(()=>el.classList.add("is-visible"), 16 + idx*12));
+      });
+
+      // Smooth verdict latency counter (0 -> 8..12 us)
+      vEl.textContent="0"+c.verdictSuffix;
+      const u0=performance.now();
+      function usTick(now){
+        const p=clamp01((now-u0)/280);
+        const e=1-Math.pow(1-p,3);
+        vEl.textContent=Math.round(c.us*e)+c.verdictSuffix;
+        if(p<1) wgUsRaf=requestAnimationFrame(usTick);
+        else{vEl.textContent=c.verdict;wgUsRaf=null;}
+      }
+      wgUsRaf=requestAnimationFrame(usTick);
+
+      // SVG stroke-dasharray / stroke-dashoffset packet pulse + moving circle
+      const trailLen=58;
       activePath.style.strokeDasharray=String(totalLen);
       activePath.style.strokeDashoffset=String(totalLen);
+      packetTrail.style.strokeDasharray=`${trailLen} ${totalLen}`;
+      packetTrail.style.strokeDashoffset=String(trailLen);
+
       const t0=performance.now();
-      const dur=420;
+      const dur=c.allow ? 440 : 500;
+      const shieldFrac=0.57;
+
       function tick(now){
-        const p=Math.min(1,(now-t0)/dur);
-        const e=1-Math.pow(1-p,2);
-        const curLen=totalLen*e;
+        const p=clamp01((now-t0)/dur);
+        let progressLen;
+        if(!c.allow){
+          if(p<0.44){
+            const sub=p/0.44;
+            progressLen=(1-Math.pow(1-sub,2))*shieldFrac;
+            node2.setAttribute("stroke-width","1.5");
+          }else if(p<0.56){
+            progressLen=shieldFrac;
+            node2.setAttribute("stroke-width","2.6");
+          }else{
+            const sub=(p-0.56)/0.44;
+            progressLen=shieldFrac + (1-Math.pow(1-sub,2))*(1-shieldFrac);
+            node2.setAttribute("stroke-width","1.8");
+          }
+        }else{
+          progressLen=1-Math.pow(1-p,2);
+        }
+        const curLen=totalLen*progressLen;
         activePath.style.strokeDashoffset=String(totalLen-curLen);
+        packetTrail.style.strokeDashoffset=String(trailLen-curLen);
+        packetTrail.setAttribute("opacity", String((Math.sin(p*Math.PI)*0.85).toFixed(3)));
+
         const pt=activePath.getPointAtLength(curLen);
         pulse.setAttribute("cx",String(pt.x.toFixed(1)));
         pulse.setAttribute("cy",String(pt.y.toFixed(1)));
-        if(p<1) wgAnim=requestAnimationFrame(tick);
+        pulseHalo.setAttribute("cx",String(pt.x.toFixed(1)));
+        pulseHalo.setAttribute("cy",String(pt.y.toFixed(1)));
+        pulseHalo.setAttribute("r", String((10 + 7*Math.sin(p*Math.PI)).toFixed(1)));
+        pulseHalo.setAttribute("opacity", String(((1-Math.pow(p,3))*0.55).toFixed(3)));
+
+        if(p<1){
+          wgAnim=requestAnimationFrame(tick);
+        }else{
+          activePath.style.strokeDasharray="none";
+          activePath.style.strokeDashoffset="0";
+          packetTrail.setAttribute("opacity","0");
+          pulseHalo.setAttribute("opacity","0");
+          node2.setAttribute("stroke-width","1.5");
+          wgAnim=null;
+        }
       }
       wgAnim=requestAnimationFrame(tick);
     }
 
     document.querySelectorAll(".wg-cmd").forEach(b=>{
       b.addEventListener("click",()=>{
+        wgManualPauseUntil=performance.now()+6000;
         wgCmd=b.dataset.wgCmd;
-        document.querySelectorAll(".wg-cmd").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        syncWgButtons();
         triggerWireFork();
       });
     });
     document.querySelectorAll(".wg-tier").forEach(b=>{
       b.addEventListener("click",()=>{
+        wgManualPauseUntil=performance.now()+6000;
         wgTier=b.dataset.wgTier;
-        document.querySelectorAll(".wg-tier").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        syncWgButtons();
         triggerWireFork();
       });
     });
-    triggerWireFork();
+
+    // Single { passive: true } scroll + requestAnimationFrame controller (zero wheel hijacking)
+    const rwSection=document.getElementById("compactionViz");
+    const wgSection=document.getElementById("wireGateViz");
+    let scrollRafPending=false;
+
+    function handleScrollFrame(){
+      scrollRafPending=false;
+      if(isStaticMotion()) return;
+      const homeActive=document.querySelector('.page[data-page="Home"].active');
+      if(!homeActive) return;
+
+      const now=performance.now();
+      const vh=window.innerHeight || 900;
+      const docY=window.scrollY || window.pageYOffset || 0;
+
+      if(rwSection && now>=rwManualPauseUntil && !rwReplayTimer){
+        const r=rwSection.getBoundingClientRect();
+        const secTop=r.top+docY;
+        const startY=Math.min(vh*0.75, secTop);
+        const endY=Math.min(vh*0.10, startY-180);
+        const pRw=clamp01((startY - r.top)/Math.max(1, startY - endY));
+        const turnFloat=1 + pRw*13;
+        rwState.revealAll=false;
+        rwState.turn=Math.max(1,Math.min(14,Math.round(turnFloat)));
+        updateRunway(turnFloat,{scrubbing:true,tweenNumbers:false});
+      }
+
+      if(wgSection && now>=wgManualPauseUntil){
+        const r=wgSection.getBoundingClientRect();
+        const secTop=r.top+docY;
+        const startY=Math.min(vh*0.78, secTop);
+        const endY=Math.min(vh*0.12, startY-180);
+        const pWg=clamp01((startY - r.top)/Math.max(1, startY - endY));
+        const stepIdx=pWg<0.34 ? 0 : (pWg<0.68 ? 1 : 2);
+        const targetCmd=WG_SCROLL_STEPS[stepIdx];
+        if(targetCmd!==wgCmd){
+          wgCmd=targetCmd;
+          syncWgButtons();
+          triggerWireFork();
+        }
+      }
+    }
+
+    function onPassiveScroll(){
+      if(!scrollRafPending){
+        scrollRafPending=true;
+        requestAnimationFrame(handleScrollFrame);
+      }
+    }
+    window.addEventListener("scroll", onPassiveScroll, {passive:true});
+    window.addEventListener("resize", onPassiveScroll, {passive:true});
+
+    function lockStaticFinalState(){
+      if(rwReplayTimer){clearInterval(rwReplayTimer);rwReplayTimer=null;}
+      lockHeroStatic();
+      rwState.revealAll=true;
+      rwState.turn=14;
+      updateRunway(14,{snap:true});
+      triggerWireFork({snapImmediate:true});
+    }
+    window.addEventListener("beforeprint", ()=>{ isPrinting=true; lockStaticFinalState(); });
+    window.addEventListener("afterprint", ()=>{ isPrinting=false; });
+    if(printQuery.addEventListener){
+      printQuery.addEventListener("change",e=>{if(e.matches){isPrinting=true;lockStaticFinalState();}else isPrinting=false;});
+    }
+    if(reduceMotionQuery.addEventListener){
+      reduceMotionQuery.addEventListener("change",e=>{if(e.matches) lockStaticFinalState();});
+    }
+
+    // Initial Boot Sequence
+    if(isStaticMotion()){
+      lockStaticFinalState();
+    }else{
+      playHeroSequence("local");
+      updateRunway(1,{snap:true});
+      triggerWireFork({snapImmediate:false});
+      onPassiveScroll();
+    }
 
     document.querySelectorAll(".tab").forEach(tab=>{
       tab.addEventListener("click",()=>{
@@ -1778,10 +2176,12 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
     });
 
     document.getElementById("runDemo").addEventListener("click",function(){
+      heroDoctorRan=true;
+      stopHeroSeq();
       const output=document.getElementById("demoOutput");
       this.disabled=true;
       this.textContent="Checking…";
-      output.innerHTML='<div class="dim">Running local checks…</div><div class="demo-meter"><span style="width:20%"></span></div>';
+      output.innerHTML='<div class="dim">Running local checks…</div><div class="demo-meter"><span style="transform:scaleX(0.3)"></span></div>';
       setTimeout(()=>{
         output.innerHTML='<div><span class="ok">✓ PASS</span> policy loaded</div><div><span class="ok">✓ PASS</span> outbound LLM keys: 0</div><div><span class="ok">✓ PASS</span> local guard ready</div><br><div class="dim">Run monaa-guard doctor on your host for measured latency.</div>';
         this.textContent="Doctor demo complete";
