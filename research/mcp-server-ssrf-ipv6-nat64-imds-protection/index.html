@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF | MONAA Research</title>
+  <meta name="description" content="How MONAA-Guard blocks 169.254.169.254 IMDS and RFC 6052/8215 IPv6 NAT64 bypasses ([64:ff9b::a9fe:a9fe]) with DNS-pinned HTTPS :443 resolution, scoring 10.0/10 Security on MCP Marketplace.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF">
+  <meta property="og:description" content="Animated 3-lens DNS-pinned SSRF optical shield and live IPv6 NAT64 probe against https://monaa.tech/mcp.">
+  <meta property="og:url" content="https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF",
+        "description": "Architecture of MONAA-Guard's 3-lens HTTPS :443 DNS-pinned URL compactor defending against IPv4/IPv6 IMDS, RFC 6052 NAT64 mapping, DNS rebinding, and redirect hops.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do naive IPv4-only SSRF regex filters fail on IPv6 NAT64 hosts?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cloud resolvers can synthesize RFC 6052 prefix 64:ff9b::/96 wrapping 169.254.169.254 as [64:ff9b::a9fe:a9fe], bypassing string checks that only look for dotted-quad 169.254.169.254." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does DNS-pinned resolution stop TOCTOU DNS rebinding?",
+            "acceptedAnswer": { "@type": "Answer", "text": "monaa-guard resolves host A/AAAA records once, validates every returned IP against loopback, RFC 1918, link-local, CGNAT, and NAT64 prefixes, and pins the validated IP directly onto the TCP socket with Policy::none redirects." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does URL compaction persist fetched pages or inline API tokens?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Fetches cap at 2 MiB in volatile RAM, scrub sensitive bearer/API tokens inline with redaction placeholders, and leave zero files on disk." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "IPv6 NAT64 SSRF Shield", "item": "https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 03 / 06 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>IPv6 NAT64 SSRF Shield</span>
+        </div>
+        <span class="eyebrow">Pillar 03 · Network &amp; URL Security</span>
+        <h1>Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>MCP Marketplace Security: 10.0/10 (0 CVEs)</span>
+          <span>Tools: <code>monaa_compact_url_or_gist</code> · <code>monaa_compact_github_pr</code></span>
+          <span>6 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>Earning <strong>10.0/10 Security</strong> on MCP Marketplace, <code>monaa-guard v0.2.5</code> pairs <strong>78.3%</strong> clean compaction with a DNS-pinned <code>HTTPS :443</code> resolver that validates every A/AAAA address against IMDS, RFC 1918, and NAT64 (<code>[64:ff9b::a9fe:a9fe]</code>), enforcing <strong>0 outbound SSRF packets</strong> and a <code>2 MiB</code> RAM cap.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 03 · 3-LENS DNS-PINNED SSRF OPTICAL SHIELD</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p3-ssrf">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p3-ssrf" data-viz="p3-ssrf">
+            <svg viewBox="0 0 820 210" width="820" height="210" role="img" aria-label="Three-lens SSRF shield diagram showing Lens 1 HTTPS 443 validation, Lens 2 DNS IP pinning blocking NAT64 IMDS [64:ff9b::a9fe:a9fe] with code -32022 and zero outbound packets, and Lens 3 2 MiB volatile-RAM compactor for public HTTPS docs.">
+              <rect x="16" y="20" width="220" height="168" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="30" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">LENS 1 · SCHEME &amp; PORT PARSE</text>
+              <text x="30" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Require: https:// on :443</text>
+              <text x="30" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Block: metadata hostnames</text>
+              <text x="30" y="114" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Manual Redirects: &lt;= 3 hops</text>
+              <rect x="30" y="132" width="192" height="38" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1"/>
+              <text x="40" y="155" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#741822">[64:ff9b::a9fe:a9fe]</text>
+
+              <path d="M 236 104 L 296 104" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="294,99 304,104 294,109" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="306" y="20" width="234" height="168" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="320" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">LENS 2 · DNS PIN &amp; BOGON CHECK</text>
+              <text x="320" y="68" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Unwrap v4-mapped &amp; NAT64</text>
+              <text x="320" y="88" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Reject 169.254/16, 127/8, fd00::</text>
+              <rect x="320" y="106" width="206" height="66" rx="4" fill="#FFFFFF" stroke="#CB171E" stroke-width="1.3" class="svg-reveal"/>
+              <text x="330" y="128" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#CB171E">DEFLECTED (-32022)</text>
+              <text x="330" y="146" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#741822">WIRE-SSRF-BLOCKED</text>
+              <text x="330" y="162" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Outbound packets: <tspan font-weight="600" data-count-to="0">0</tspan></text>
+
+              <path d="M 540 104 L 594 104" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="592,99 602,104 592,109" fill="#198754" class="svg-reveal"/>
+
+              <rect x="604" y="20" width="200" height="168" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.2"/>
+              <text x="618" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">LENS 3 · RAM COMPACTOR</text>
+              <text x="618" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Socket pinned to DNS IP</text>
+              <text x="618" y="94" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Stream cap: 2 MiB RAM</text>
+              <text x="618" y="116" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">HTML strip + secret scrub</text>
+              <rect x="618" y="136" width="172" height="24" rx="4" fill="#0F5132"/>
+              <text x="630" y="152" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">ALLOW · 200 COMPACT</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 03: Every DNS answer and manual redirect hop re-runs NAT64/RFC 6052/8215 IP checks before opening a pinned TLS connection.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p3-ssrf-shield" aria-label="Live SSRF Shield and URL Compaction Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: NAT64 IMDS Probe vs. Public README (/mcp)</h2>
+            <span class="wire-bench-meta">Runs live <code>monaa_compact_url_or_gist</code> at https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-ssrf-mode="block">Probe IPv6 NAT64 IMDS [BLOCK -32022]</button>
+            <button type="button" class="btn btn-secondary" data-ssrf-mode="allow">Compact Public README [ALLOW 200]</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Decision</span>
+              <span class="wire-metric-val tabular" data-m="1">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Status / RPC</span>
+              <span class="wire-metric-val tabular" data-m="2">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Traffic / Savings</span>
+              <span class="wire-metric-val tabular" data-m="3">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Probe an RFC 6052 NAT64 metadata bypass or compact the public MONAA-Guard README live from volatile RAM.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why Regex SSRF Blocklists Break Under IPv6 &amp; NAT64</h2>
+          <p>Remote MCP tools that accept URLs to fetch documentation, gists, or pull requests run inside cloud VPCs with network adjacency to instance metadata endpoints (<code>169.254.169.254</code>) and internal control planes. A server that only checks whether a hostname equals <code>localhost</code> or starts with <code>169.254.</code> leaves wide blind spots:</p>
+          <ul>
+            <li><strong>IPv6 NAT64 Mapping (RFC 6052 / 8215):</strong> Writing <code>https://[64:ff9b::a9fe:a9fe]/latest/meta-data/</code> embeds the 32-bit metadata IPv4 inside the well-known <code>64:ff9b::/96</code> or <code>64:ff9b:1::/48</code> prefix, bypassing string-matched IPv4 deny lists.</li>
+            <li><strong>DNS Rebinding (TOCTOU):</strong> Checking <code>getaddrinfo</code> once and letting an HTTP client resolve again when opening the socket allows a malicious domain with TTL=0 to return a public IP during validation and <code>127.0.0.1</code> during the actual fetch.</li>
+            <li><strong>Open Redirect Hopping:</strong> Following <code>HTTP 302</code> responses automatically lets a public URL redirect straight into an internal service.</li>
+          </ul>
+
+          <h2>How MONAA-Guard Pins Every Socket &amp; Redirect Hop</h2>
+          <p>In <code>url_fetch.rs</code>, both <code>monaa_compact_url_or_gist</code> and <code>monaa_compact_github_pr</code> enforce four fail-closed invariants before touching the wire:</p>
+          <ol>
+            <li>Restrict URL schemes strictly to <code>https://</code>, forbid embedded credentials, and enforce port <code>443</code> with explicit blocklists for internal domains (<code>metadata.google.internal</code>, <code>.local</code>, <code>.internal</code>).</li>
+            <li>Resolve DNS up front and unwrap IPv4-mapped IPv6 (<code>::ffff:0:0/96</code>), IPv4-compatible IPv6, and both NAT64 prefixes (<code>64:ff9b::/96</code> and <code>64:ff9b:1::/48</code>) before testing loopback, RFC 1918, CGNAT, link-local, and multicast ranges.</li>
+            <li>Pin the exact validated socket address directly onto the HTTP client with redirects disabled (<code>Policy::none()</code>), manually repeating full DNS + IP checks up to a maximum of <strong>3 redirects</strong>.</li>
+            <li>Read at most <strong>2 MiB</strong> in volatile RAM, strip HTML boilerplate, redact inline credentials, and enforce strict <code>compacted_bytes &lt;= raw_bytes</code> output limits alongside per-IP amplification rate caps (<code>60 req/min</code> free, <code>300 req/min*</code> Cloud Pro).</li>
+          </ol>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Why do naive IPv4-only SSRF regex filters fail on IPv6 NAT64 hosts?</h3>
+              <p>Because resolvers can map <code>169.254.169.254</code> into <code>[64:ff9b::a9fe:a9fe]</code> under RFC 6052, evading literal IPv4 string filters unless embedded v4 addresses are extracted and validated.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How does DNS-pinned resolution stop TOCTOU DNS rebinding?</h3>
+              <p><code>monaa-guard</code> resolves DNS once, rejects any disallowed IP across all records, and forces the TLS socket to connect to that exact verified address with redirects handled manually.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does URL compaction persist fetched pages or inline API tokens?</h3>
+              <p>No. Fetches run strictly inside a 2 MiB volatile-RAM ceiling, scrub sensitive tokens inline, and store nothing on host disks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Audit URL &amp; PR Compaction Safely</h2>
+            <div class="cli-snippet">
+              <code id="p3Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p3Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/extend-ai-context-window-3-to-14-turns/">&larr; Prev: 02 Extend 3 to 14 Turns</a>
+        <a href="/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/">Next: 04 8–12 us Wire Firewall &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

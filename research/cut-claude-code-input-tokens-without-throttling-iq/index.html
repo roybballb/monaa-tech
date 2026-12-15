@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning | MONAA Research</title>
+  <meta name="description" content="Why input bloat drives over 90% of AI coding token spend and how deterministic Rust o200k_base folding eliminates 78.3% (4.60x) clean input waste and 98.67% Cargo log bloat without cutting model output IQ.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning">
+  <meta property="og:description" content="Benchmark analysis and live JSON-RPC 2.0 wire test showing deterministic build-log and AST compaction in Pure Safe Rust.">
+  <meta property="og:url" content="https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning",
+        "description": "Why input payloads account for more than 90% of agentic token spend and how deterministic Rust compaction cuts 78.3% clean o200k_base tokens and 98.67% build logs while keeping model reasoning unthrottled.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does monaa-guard ever rewrite or shorten the LLM's own output response?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. monaa-guard folds redundant tool outputs, lockfiles, AST function bodies, and repeated logs before they enter the prompt history so the model retains 100% of its output reasoning budget." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does monaa-guard save net of its own 11-tool MCP schema?",
+            "acceptedAnswer": { "@type": "Answer", "text": "On the pinned Cycle 16D o200k_base corpus (./bench.sh), clean compaction saves 78.3% (4.60x) gross and 63.5% net after including the full 4,698-token 11-tool MCP schema." }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to compiler errors like Rust error[E0308] during log compaction?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Diagnostic anchors including error codes, file:line:col spans, stack traces, and FAIL lines bypass dedup and boilerplate stripping verbatim." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Cut Input Tokens 78.3%", "item": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 01 / 06 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Cut Input Tokens 78.3%</span>
+        </div>
+        <span class="eyebrow">Pillar 01 · Token Economics &amp; Compaction</span>
+        <h1>Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.5</span>
+          <span>Tool: <code>monaa_compact_payload</code></span>
+          <span>6 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>In Cycle 16D benchmarks (Manifest <code>105b97f6...</code>), <code>monaa-guard v0.2.5</code> eliminates <strong>78.3% (4.60x)</strong> clean <code>o200k_base</code> tokens (<strong>63.5%</strong> net after its <code>4,698</code>-tok schema), <strong>81.90%</strong> clean bytes, and <strong>98.67%</strong> Cargo build logs while keeping <strong>100% Full-IQ output</strong> and adding an <strong>8–12 us</strong> wire shield bonus.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 01 · 90/10 TOKEN BILL ANATOMY &amp; OPTICAL INPUT FUNNEL</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p1-funnel">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p1-funnel" data-viz="p1-funnel">
+            <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Comparison between output-terse prompt hacks leaving 90% raw input bloat untouched vs MONAA-Guard stripping 78.3% input waste while keeping 100% unthrottled model output reasoning.">
+              <text x="18" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">APPROACH A · OUTPUT-TERSE PROMPT HACK (THROTTLES LESS THAN 10% OF THE BILL)</text>
+              <rect x="18" y="34" width="784" height="58" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <rect x="30" y="48" width="620" height="28" rx="4" fill="#F1EFE8"/>
+              <rect x="30" y="48" width="620" height="28" rx="4" fill="#741822" class="svg-bar-x" style="--stagger:0"/>
+              <text x="42" y="66" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">RAW INPUT BLOAT (~90%): Cargo logs, Cargo.lock hashes, AST bodies untouched</text>
+              <rect x="658" y="48" width="132" height="28" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1"/>
+              <rect x="658" y="48" width="54" height="28" rx="4" fill="#CB171E" class="svg-bar-x" style="--stagger:2"/>
+              <text x="720" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="#741822">Throttled IQ</text>
+
+              <text x="18" y="122" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">APPROACH B · MONAA-GUARD DETERMINISTIC FUNNEL (STRIPS 78.3% INPUT BLOAT · FULL-IQ REASONING)</text>
+              <rect x="18" y="132" width="784" height="72" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <rect x="30" y="148" width="166" height="32" rx="4" fill="#3B6DB3" class="svg-bar-x" style="--stagger:4"/>
+              <text x="40" y="168" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">COMPACT (<tspan data-count-to="21.7" data-decimals="1" data-suffix="%">0.0%</tspan>)</text>
+
+              <path d="M 200 164 L 274 164" fill="none" stroke="#141413" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="272,159 282,164 272,169" fill="#141413" class="svg-reveal"/>
+
+              <rect x="286" y="146" width="212" height="36" rx="4" fill="#FFFFFF" stroke="#3B6DB3" stroke-width="1.2"/>
+              <text x="298" y="162" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">78.3% Clean / 98.67% Build</text>
+              <text x="298" y="176" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Anchors + Error Spans Locked</text>
+
+              <path d="M 502 164 L 552 164" fill="none" stroke="#141413" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="550,159 560,164 550,169" fill="#141413" class="svg-reveal"/>
+
+              <rect x="564" y="146" width="226" height="36" rx="4" fill="#0F5132"/>
+              <text x="576" y="168" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">100% Unthrottled Full-IQ Output</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 01: Compressing redundant input tokens upstream eliminates up to 85%–99% of noise while preserving full model output depth and 8–12 us wire protection.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p1-build-log" aria-label="Live Cargo Build-Log Compaction Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Compact 13 KB Cargo Build Log (/mcp)</h2>
+            <span class="wire-bench-meta">Runs real <code>monaa_compact_payload</code> on https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Run Live Build-Log Compaction (/mcp)</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Reduction</span>
+              <span class="wire-metric-val tabular" data-m="1">--%</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Tokens Saved</span>
+              <span class="wire-metric-val tabular" data-m="2">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Compacted Size</span>
+              <span class="wire-metric-val tabular" data-m="3">-- B</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Click the button above to fold 100 Cargo registry compile lines and 18 INFO heartbeats while retaining the failing Rust diagnostic verbatim.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why "Be Terse" Prompt Hacks Miss 90% of the Token Bill</h2>
+          <p>In multi-turn software engineering sessions, generated assistant tokens rarely cause context exhaustion. When an agent runs Cargo, reads a lockfile, inspects a stack trace, or diffs twelve modules, <strong>more than 90% of the context window is populated by tool outputs</strong> replayed across every turn.</p>
+          <p>Adding system instructions that tell a frontier model to answer in terse fragments attacks the smallest fraction of the token ledger while degrading chain-of-thought precision on tricky edge cases. The alternative is deterministic structural compaction: fold repetitive machine output upstream in host memory before it ever enters the transcript.</p>
+
+          <h2>Four Deterministic Folding Passes in Pure Safe Rust</h2>
+          <p>Inside <code>monaa-guard</code>, payload compaction executes in memory with a strict non-inflation invariant (<code>compacted_bytes &lt;= original_bytes</code>) across four specialized paths:</p>
+          <ul>
+            <li><strong>Build &amp; Progress Boilerplate Stripping:</strong> Collapses consecutive <code>Compiling</code>, <code>Downloading</code>, and repeated healthy telemetry lines into one-line range counts while safeguarding <code>error[E...]</code>, <code>panicked at</code>, stack frames, and <code>file:line:col</code> anchors.</li>
+            <li><strong>Lockfile Dependency Flattening:</strong> Reduces <code>Cargo.lock</code> checksum tables and <code>package-lock.json</code> integrity blobs to compact <code>name@version</code> manifests (cutting <code>clean_cargo_lock_sample.lock</code> by <strong>89.78%</strong> bytes / <strong>82.8%</strong> <code>o200k_base</code> tokens).</li>
+            <li><strong>AST Skeleton Folding:</strong> Preserves signatures, struct layouts, imports, and error returns while folding long internal function bodies with exact <code>// [body folded: lines X..Y]</code> markers so agents can inspect slices on demand via <code>monaa_recover_lines</code>.</li>
+            <li><strong>Zero-Cost Security Bonus:</strong> While compacting inputs, the same Rust wire engine screens paths and shell strings in <strong>8–12 us p50</strong>, blocking <code>.env</code> reads or destructive deletions with zero outbound LLM keys.</li>
+          </ul>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pinned Fixture</th>
+                  <th class="num">Raw Bytes</th>
+                  <th class="num">Compacted</th>
+                  <th class="num">Byte Drop</th>
+                  <th class="num">o200k_base</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>clean_code_sample.rs</code></td>
+                  <td class="num">33,047</td>
+                  <td class="num">4,335</td>
+                  <td class="num">86.88%</td>
+                  <td class="num">86.0%</td>
+                </tr>
+                <tr>
+                  <td><code>clean_git_diff_sample.patch</code></td>
+                  <td class="num">33,396</td>
+                  <td class="num">10,785</td>
+                  <td class="num">67.71%</td>
+                  <td class="num">66.1%</td>
+                </tr>
+                <tr>
+                  <td><code>clean_cargo_lock_sample.lock</code></td>
+                  <td class="num">39,207</td>
+                  <td class="num">4,006</td>
+                  <td class="num">89.78%</td>
+                  <td class="num">82.8%</td>
+                </tr>
+                <tr>
+                  <td><strong>Clean Suite Aggregate</strong></td>
+                  <td class="num"><strong>105,650</strong></td>
+                  <td class="num"><strong>19,126</strong></td>
+                  <td class="num"><strong>81.90% (5.52x)</strong></td>
+                  <td class="num"><strong>78.3% (4.60x)</strong></td>
+                </tr>
+                <tr>
+                  <td><code>noisy_cargo_build.log</code></td>
+                  <td class="num">14,538</td>
+                  <td class="num">194</td>
+                  <td class="num">98.67%</td>
+                  <td class="num">99.3%</td>
+                </tr>
+                <tr>
+                  <td><code>noisy_tree_listing.txt</code></td>
+                  <td class="num">18,796</td>
+                  <td class="num">137</td>
+                  <td class="num">99.27%</td>
+                  <td class="num">99.3%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Does monaa-guard ever rewrite or shorten the LLM's own output response?</h3>
+              <p>No. <code>monaa-guard</code> folds redundant tool outputs, lockfiles, AST bodies, and repeated logs upstream so the model keeps 100% of its output reasoning budget.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How much does monaa-guard save net of its own 11-tool MCP schema?</h3>
+              <p>Running <code>./bench.sh</code> over the pinned Cycle 16D corpus shows <strong>78.3% (4.60x)</strong> clean <code>o200k_base</code> reduction and <strong>63.5% net</strong> reduction after accounting for the full <code>4,698</code>-token 11-tool schema.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What happens to compiler errors like Rust error[E0308] during compaction?</h3>
+              <p>All diagnostic anchors—<code>error[E...]</code>, <code>panicked at</code>, Python tracebacks, and <code>file:line:col</code> spans—bypass stripping and deduplication rules verbatim.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local CLI</span>
+            <h2>Install Local Compaction + Wire-Shield in One Command</h2>
+            <div class="cli-snippet">
+              <code id="p1Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p1Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/">&larr; Back to Engineering Atlas</a>
+        <a href="/research/extend-ai-context-window-3-to-14-turns/">Next: 02 Extend 3 &rarr; 14 Turns &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia | MONAA Research</title>
+  <meta name="description" content="Why FIFO sliding-window truncation destroys early specs and active error traces, and how monaa_evict_history surgically drops stale middle turns in volatile RAM.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia">
+  <meta property="og:description" content="Dual-track memory-tape splice schematic and live 12-turn eviction probe via https://monaa.tech/mcp.">
+  <meta property="og:url" content="https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia",
+        "description": "Comparison of naive FIFO sliding-window truncation with MONAA-Guard's invariant-preserving surgical middle-turn eviction (monaa_evict_history).",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What causes agent loop amnesia under FIFO sliding-window truncation?",
+            "acceptedAnswer": { "@type": "Answer", "text": "FIFO dropping slices off the oldest turns blindly, discarding initial system specifications, pinned constraints, and earlier unresolved compiler diagnostics so the model repeats failed edits." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which turns are protected from eviction by monaa_evict_history?",
+            "acceptedAnswer": { "@type": "Answer", "text": "System roles, is_pinned turns, has_error turns, error/security anchors (error[E, -32022, W/E/F), turns referencing active source file paths, and the trailing keep_recent window." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does monaa_evict_history persist chat logs to disk?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It evaluates the JSON array in memory and returns the compacted turn list read-only with zero disk writes." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Surgical History Eviction", "item": "https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 05 / 06 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Surgical History Eviction</span>
+        </div>
+        <span class="eyebrow">Pillar 05 · Memory Topology</span>
+        <h1>Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.5</span>
+          <span>Tool: <code>monaa_evict_history</code></span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>Instead of blind FIFO truncation that drops early specifications and active stack traces, <code>monaa_evict_history</code> protects system invariants, unresolved <code>error[E]</code> / <code>-32022</code> diagnostics, active path mentions, and trailing turns—splicing superseded middle exploration into a single system stub in volatile RAM with zero disk writes.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 05 · DUAL-TRACK SURGICAL MEMORY-TAPE SPLICE (T1–T12)</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p5-tape">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p5-tape" data-viz="p5-tape">
+            <svg viewBox="0 0 820 228" width="820" height="228" role="img" aria-label="Dual-track memory-tape comparison: Track 1 naive FIFO cuts T1 System Spec and T7 Compiler Error causing amnesia; Track 2 MONAA-Guard protects T1 Lock, T7 Error Shield, and T11-T12 Tail while splicing T2 through T6 into a compact evicted stub.">
+              <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">TRACK 1 · NAIVE FIFO SLIDING WINDOW (DROPS T1 SPEC &amp; EARLY ERROR TRACE)</text>
+              <g>
+                <rect x="16" y="34" width="60" height="44" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-dasharray="3 2"/><text x="26" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="#CB171E">T1 LOST</text><text x="26" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">Spec</text>
+                <rect x="82" y="34" width="54" height="44" rx="4" fill="#F1EFE8" stroke="#DEDCD4"/><text x="92" y="60" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T2–T6</text>
+                <rect x="142" y="34" width="66" height="44" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-dasharray="3 2"/><text x="150" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="#CB171E">T7 LOST</text><text x="150" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">Error</text>
+                <rect x="214" y="34" width="586" height="44" rx="4" fill="#FFFFFF" stroke="#DEDCD4" class="svg-bar-x" style="--stagger:0"/>
+                <text x="228" y="60" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">T8..T12 kept blindly — model forgets architecture invariant &amp; repeats stale fix</text>
+              </g>
+
+              <line x1="16" y1="100" x2="804" y2="100" stroke="#DEDCD4" stroke-width="1"/>
+
+              <text x="16" y="124" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">TRACK 2 · MONAA_EVICT_HISTORY SURGICAL SPLICE (KEEPS SPEC, ERROR &amp; ACTIVE TAIL)</text>
+              <rect x="16" y="136" width="118" height="68" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5" class="svg-reveal" style="--stagger:0"/>
+              <text x="26" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">T1 LOCKED</text>
+              <text x="26" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">System / Pinned</text>
+
+              <rect x="146" y="136" width="218" height="68" rx="5" fill="#FDF2F2" stroke="#741822" stroke-width="1.2" class="svg-bar-x" style="--stagger:2"/>
+              <text x="158" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">[evicted <tspan data-count-to="5">0</tspan> stale turns]</text>
+              <text x="158" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">T2–T6 exploration collapsed</text>
+
+              <rect x="376" y="136" width="142" height="68" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5" class="svg-reveal" style="--stagger:4"/>
+              <text x="388" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">T7 ERROR SHIELD</text>
+              <text x="388" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">error[E0308] + -32022</text>
+
+              <rect x="530" y="136" width="270" height="68" rx="5" fill="#E9F9F3" stroke="#198754" stroke-width="1.4" class="svg-bar-x" style="--stagger:6"/>
+              <text x="544" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">T10–T12 ACTIVE TAIL + PATHS</text>
+              <text x="544" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">src/lib.rs anchor intact</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 05: Non-inflation guard ensures stub insertion never grows token count while preserving invariant specs, unresolved errors, and active file anchors.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p5-evict-history" aria-label="Live Surgical 12-Turn Eviction Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Run Surgical 12-Turn Eviction (/mcp)</h2>
+            <span class="wire-bench-meta">Runs real <code>monaa_evict_history</code> against https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Run Surgical 12-Turn Eviction (/mcp)</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Tokens Saved</span>
+              <span class="wire-metric-val tabular" data-m="1">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Turns Evicted</span>
+              <span class="wire-metric-val tabular" data-m="2">-- dropped</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Turns Retained</span>
+              <span class="wire-metric-val tabular" data-m="3">-- kept</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Execute live eviction over 12 turns containing a pinned spec (T1), stale exploration (T2–T6), a Rust compiler error (T7), and recent code paths (T10–T12).</div>
+          <ul class="tape-list" data-wire-tape hidden></ul>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why Sliding-Window FIFO Breaks Debugging Loops</h2>
+          <p>When naive orchestration frameworks hit a token cap, they slice off the earliest turns from the conversation array. That creates immediate architectural amnesia: <code>T1</code> constraints disappear, prior unresolved compiler errors vanish, and the model starts proposing changes that contradict project rules or reintroduce already-failed patches.</p>
+
+          <h2>Five Invariants Protected by monaa_evict_history</h2>
+          <p>In <code>history.rs</code>, <code>monaa_evict_history</code> computes per-turn byte-divided token estimates, extracts active file path tokens from protected anchor turns, and only marks middle turns as evictable when they violate none of five protection rules:</p>
+          <ol>
+            <li><strong>System &amp; Pinned Constraints:</strong> Any turn with <code>role == "system"</code> or <code>is_pinned: true</code> stays verbatim.</li>
+            <li><strong>Unresolved Error &amp; Wire-Security Signals:</strong> Turns flagged <code>has_error: true</code> or matching diagnostic signatures (<code>error[E...]</code>, <code>panicked at</code>, <code>Traceback</code>, <code>W/</code>/<code>E/</code>/<code>F/</code> prefixes, <code>-32022</code>, <code>SelfProtectionBlock</code>) remain protected.</li>
+            <li><strong>Active File Anchors:</strong> Any earlier turn mentioning a normalized source file path still active in the pinned tail is retained so path context stays continuous.</li>
+            <li><strong>Trailing <code>keep_recent</code> Tail:</strong> The most recent <em>k</em> turns are locked untouched.</li>
+            <li><strong>Stub-Only Collapse &amp; Non-Inflation:</strong> Adjacent evicted turns collapse into a single concise system marker (<code>[evicted N stale turns; T tokens reclaimed]</code>), and eviction aborts cleanly if stub insertion would not shrink total tokens.</li>
+          </ol>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>What causes agent loop amnesia under FIFO sliding-window truncation?</h3>
+              <p>Dropping the oldest turns blindly erases initial system invariants and earlier stack traces, forcing the model to guess requirements repeatedly.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Which turns are protected from eviction by monaa_evict_history?</h3>
+              <p>System turns, <code>is_pinned</code> entries, <code>has_error</code> or error/wire-block diagnostics, active path references, and the trailing <code>keep_recent</code> window.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does monaa_evict_history persist chat logs to disk?</h3>
+              <p>No. It operates strictly in volatile RAM over the caller-supplied turn array and returns the pruned sequence read-only.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Keep Specs &amp; Compiler Traces Locked Across 14 Turns</h2>
+            <div class="cli-snippet">
+              <code id="p5Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p5Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/">&larr; Prev: 04 8–12 us Wire Firewall</a>
+        <a href="/research/zero-install-mobile-mcp-url-github-pr-compaction/">Next: 06 Zero-Install Mobile MCP &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

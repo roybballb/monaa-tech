@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands | MONAA Research</title>
+  <meta name="description" content="Why system prompt instructions fail against indirect prompt injection and how MONAA-Guard enforces fail-closed -32022 JSON-RPC wire blocks in 8-12 us p50 (separate from 2.21-2.78 ms CLI spawn).">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands">
+  <meta property="og:description" content="Dual-fork wire gate schematic, 10 us vs 2.5 ms latency caliper, and live 3-probe firewall test on https://monaa.tech/mcp.">
+  <meta property="og:url" content="https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands",
+        "description": "How canonicalized JSON-RPC wire inspection enforces fail-closed -32022 blocks on secret files, symlinks, and destructive shell pipelines in 8-12 us p50 alongside token compaction.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is there a difference between 8-12 us in-process latency and 2.21-2.78 ms hook latency?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Pure Safe Rust policy check executes in 8-12 us p50 (23-37 us p99) inside an active daemon/MCP process, whereas CLI PreToolUse hooks pay an additional OS process spawn cost of roughly 2.21-2.78 ms." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can quoted shell tokens or relative ../ paths bypass the .env block?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Token splitting unwraps shell quotes, command chains (&&, ;, |), lexical ../ traversals, and wrapper invocations like env or sh -c before evaluating segment rules." }
+          },
+          {
+            "@type": "Question",
+            "name": "What benign false-positive rate was measured in Cycle 16D?",
+            "acceptedAnswer": { "@type": "Answer", "text": "0.0% benign false positives across 5 safe frames and 100.0% block rate across 7 adversarial policy probes." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "8-12 us Wire Firewall", "item": "https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 04 / 06 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>8–12 us Wire Firewall</span>
+        </div>
+        <span class="eyebrow">Pillar 04 · Built-In Wire Security Bonus</span>
+        <h1>Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>In-Process: 8–12 us p50 / 23–37 us p99</span>
+          <span>CLI Hook Spawn: 2.21–2.78 ms</span>
+          <span>Tools: <code>monaa_check_command_safety</code> · <code>monaa_doctor</code></span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>Included free alongside input compaction, <code>monaa-guard v0.2.5</code> screens tool frames in <strong>8–12 us p50</strong> (<strong>23–37 us p99</strong>) in-process and <strong>2.21–2.78 ms</strong> on CLI hook spawn, delivering <strong>100.0% adversarial block (7/7, -32022)</strong> with <strong>0.0% benign false positives (0/5)</strong> and zero outbound keys.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 04 · DUAL-FORK PRE-EXECUTION GATE (x=528) &amp; LOGARITHMIC LATENCY CALIPER</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p4-gate">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p4-gate" data-viz="p4-gate">
+            <svg viewBox="0 0 820 216" width="820" height="216" role="img" aria-label="Dual-fork wire gate at x=528 splitting safe workspace calls in 10 microseconds to execution from dangerous secret reads and destructive commands rejected cleanly with JSON-RPC code -32022, alongside a logarithmic latency comparison showing 8-12 microseconds in-process vs 2.21-2.78 milliseconds CLI spawn.">
+              <rect x="16" y="24" width="214" height="82" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="28" y="46" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">AGENT JSON-RPC 2.0 FRAME</text>
+              <text x="28" y="66" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Lexical normalize + unwrap</text>
+              <text x="28" y="84" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Max depth 16 · Wrappers &lt;= 4</text>
+
+              <path d="M 230 65 L 288 65" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="286,60 296,65 286,70" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="298" y="24" width="166" height="82" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="310" y="48" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">WIRE GATE (<tspan data-count-to="10" data-suffix=" us">0 us</tspan>)</text>
+              <text x="310" y="68" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Path / Cmd / Header</text>
+              <text x="310" y="86" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Mcp-Name parity check</text>
+
+              <!-- Fork at x=528 -->
+              <line x1="464" y1="65" x2="528" y2="65" stroke="#141413" stroke-width="2"/>
+              <circle cx="528" cy="65" r="4" fill="#141413"/>
+              <path d="M 528 65 L 570 38 L 604 38" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
+              <path d="M 528 65 L 570 96 L 604 96" fill="none" stroke="#CB171E" stroke-width="2" class="svg-packet-line"/>
+
+              <rect x="606" y="16" width="198" height="44" rx="4" fill="#E9F9F3" stroke="#198754" stroke-width="1.2"/>
+              <text x="618" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">ALLOW (0) · cargo test</text>
+              <text x="618" y="50" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Proceeds untouched</text>
+
+              <rect x="606" y="72" width="198" height="48" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1.3"/>
+              <text x="618" y="92" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#CB171E">BLOCK (-32022) · Pre-Exec</text>
+              <text x="618" y="108" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">Zero shell spawn · Actionable fix</text>
+
+              <!-- Logarithmic Caliper -->
+              <line x1="16" y1="138" x2="804" y2="138" stroke="#DEDCD4" stroke-width="1"/>
+              <text x="16" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">SCOPED TIMING CALIPER (SEPARATE BY DESIGN)</text>
+              <text x="16" y="180" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">In-Process Rust Wire: 8–12 us p50</text>
+              <rect x="298" y="170" width="22" height="12" rx="2" fill="#3B6DB3" class="svg-bar-x" style="--stagger:1"/>
+              <text x="16" y="202" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">CLI Hook OS Spawn: 2.21–2.78 ms</text>
+              <rect x="298" y="192" width="440" height="12" rx="2" fill="#741822" class="svg-bar-x" style="--stagger:3"/>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 04: Scoped measurement keeps in-process microsecond wire evaluation (8–12 us p50) explicitly separate from OS CLI hook process spawn overhead (2.21–2.78 ms).</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p4-wire-firewall" aria-label="Live Wire-Firewall Probe">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: 3-Probe Policy &amp; Latency Switch (/mcp)</h2>
+            <span class="wire-bench-meta">Runs <code>monaa_check_command_safety</code> + <code>monaa_doctor</code> live on https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-fw-probe="destructive">Probe: cat .env &amp;&amp; rm -rf /</button>
+            <button type="button" class="btn btn-secondary" data-fw-probe="symlink">Probe: ln -s /etc/shadow ./p</button>
+            <button type="button" class="btn btn-secondary" data-fw-probe="benign">Probe: cargo test --locked</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Verdict</span>
+              <span class="wire-metric-val tabular" data-m="1">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">JSON-RPC Code</span>
+              <span class="wire-metric-val tabular" data-m="2">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Doctor p50</span>
+              <span class="wire-metric-val tabular" data-m="3">-- us p50</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Keys Escrowed</span>
+              <span class="wire-metric-val tabular" data-m="4">-- keys</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Select any of the three probes above to test live pre-execution policy enforcement and sub-50 us p50 wire speed.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why System Prompt Guardrails Fail Under Indirect Injection</h2>
+          <p>Warning an LLM inside a system prompt—such as telling the model never to read <code>.env</code> or run destructive deletes—does not enforce a security boundary. When an agent ingests an untrusted issue comment, log file, or dependency README containing injected tool instructions, probabilistic token prediction can still emit <code>read_file</code> or <code>bash</code> tool calls targeting host credentials.</p>
+          <p>Enforcing the boundary outside model weights—at the MCP JSON-RPC wire layer (`monaa-guard proxy` or `PreToolUse` hook)—turns probabilistic compliance into deterministic pre-execution enforcement.</p>
+
+          <h2>Bypass Resistance: Lexical Traversal, Wrapper Depth &amp; Parity</h2>
+          <ul>
+            <li><strong>Shell Wrapper Unwrapping:</strong> Separates pipelines (<code>;</code>, <code>&amp;&amp;</code>, <code>|</code>, newlines) and peels up to 4 wrapper layers (<code>sh -c</code>, <code>env</code>, quoted arguments) before checking binary targets and argument spans.</li>
+            <li><strong>Lexical Traversal Normalization:</strong> Resolves <code>a/../../.env</code> and home anchors before evaluating segment matches so relative path tricks cannot read <code>.aws/credentials</code>, private keys, or <code>/etc/shadow</code>.</li>
+            <li><strong>Header-Body Parity (`-32020`):</strong> Verifies HTTP headers <code>Mcp-Method</code> and <code>Mcp-Name</code> against JSON-RPC body fields, plus JSON depth and node limits (`16` depth / `4,096` nodes) to prevent parser exhaustion.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Why is there a difference between 8–12 us in-process latency and 2.21–2.78 ms hook latency?</h3>
+              <p>The Pure Safe Rust policy evaluation itself runs in <strong>8–12 us p50</strong> (<code>23–37 us p99</code>) inside an active daemon/MCP server, whereas single-shot CLI hooks pay an OS process spawn cost around <code>2.21–2.78 ms</code>.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Can quoted shell tokens or relative ../ paths bypass the .env block?</h3>
+              <p>No. Lexical path normalization resolves dot-segments, quotes, wrappers, and pipeline separators ahead of segment policy rules.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What benign false-positive rate was measured in Cycle 16D?</h3>
+              <p><strong>0.0%</strong> across safe workspace commands (<code>0/5</code>) paired with <strong>100.0%</strong> block rate on adversarial policy probes (<code>7/7</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Get Both 78.3% Input Compaction &amp; -32022 Wire Safety</h2>
+            <div class="cli-snippet">
+              <code id="p4Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p4Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/mcp-server-ssrf-ipv6-nat64-imds-protection/">&larr; Prev: 03 IPv6 NAT64 SSRF Shield</a>
+        <a href="/research/surgical-chat-history-eviction-vs-sliding-window/">Next: 05 Surgical History Eviction &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

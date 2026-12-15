@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Zero-Install Mobile and Web MCP URL &amp; GitHub PR Compaction in Volatile RAM | MONAA Research</title>
+  <meta name="description" content="Connect Claude, Gemini, and ChatGPT on iOS, Android, and Web to https://monaa.dev/mcp or https://monaa.tech/mcp with 0 CLI install, 0 escrowed API keys, and multi-region US/EU/IN compaction.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zero-Install Mobile and Web MCP URL &amp; GitHub PR Compaction in Volatile RAM">
+  <meta property="og:description" content="Geo-Edge handshake schematic, live regional routing verification, and 1-click prompt for mobile/web frontier chat.">
+  <meta property="og:url" content="https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Zero-Install Mobile and Web MCP URL & GitHub PR Compaction in Volatile RAM",
+        "description": "How to wire https://monaa.dev/mcp and https://monaa.tech/mcp into Claude, Gemini, and ChatGPT mobile/web connectors with zero install and zero API key custody.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Intermediate"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a terminal or local Rust install to compact URLs and GitHub PRs on iOS or Android?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Point any Streamable HTTP MCP 2026-07-28 client to https://monaa.dev/mcp or https://monaa.tech/mcp for zero-install URL, gist, and GitHub PR compaction." }
+          },
+          {
+            "@type": "Question",
+            "name": "What rate limits apply to hosted remote MCP endpoints?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Public endpoints allow 60 requests per minute per IP free forever and burst up to 300 req/min fair-use on Trial/Pro Ed25519 certificates, while local CLI compaction remains uncapped." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are user LLM keys or fetched payloads ever persisted on MONAA servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. MONAA enforces 100% BYOK custody (0 outbound LLM keys transmitted) and processes all HTTP MCP compaction requests strictly in volatile RAM with zero disk logging." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Zero-Install Mobile MCP", "item": "https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 06 / 06 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Zero-Install Mobile MCP</span>
+        </div>
+        <span class="eyebrow">Pillar 06 · Mobile &amp; Web Remote MCP</span>
+        <h1>Zero-Install Mobile and Web MCP URL &amp; GitHub PR Compaction in Volatile RAM</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>Endpoints: <code>https://monaa.dev/mcp</code> · <code>https://monaa.tech/mcp</code></span>
+          <span>Schema: 11 Tools (4,698 o200k_base tok)</span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>Point Claude, Gemini, or ChatGPT Mobile and Web directly to <code>https://monaa.dev/mcp</code> or <code>https://monaa.tech/mcp</code> with <strong>0 binary setup</strong> and <strong>0 API keys escrowed</strong>. Compacts URLs, gists, and GitHub PRs across US/EU/IN Rust origins (<code>60 req/min</code> free, <code>300 req/min*</code> Pro burst).</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 06 · MULTI-REGION GEO-EDGE HANDSHAKE CIRCUIT (US / EU / IN)</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p6-edge">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p6-edge" data-viz="p6-edge">
+            <svg viewBox="0 0 820 206" width="820" height="206" role="img" aria-label="Multi-region Geo-Edge MCP circuit connecting Mobile or Web BYOK chat clients through Cloudflare Anycast Edge to us-origin, eu-origin, or in-origin Pure Safe Rust instances advertising 11 read-only tools in 4,698 o200k_base tokens.">
+              <rect x="16" y="42" width="194" height="122" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="28" y="68" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">MOBILE / WEB CLIENT</text>
+              <text x="28" y="90" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Claude · Gemini · ChatGPT</text>
+              <text x="28" y="110" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">100% BYOK · 0 Keys Sent</text>
+              <text x="28" y="130" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3B6DB3">Streamable HTTP MCP</text>
+
+              <path d="M 210 103 L 268 103" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="266,98 276,103 266,108" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="278" y="42" width="224" height="122" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="292" y="68" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">CLOUDFLARE ANYCAST EDGE</text>
+              <text x="292" y="90" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">CORS Allowlist + Traceparent</text>
+              <text x="292" y="110" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">11-Tool Contract: <tspan font-weight="600" data-count-to="4698" data-suffix=" tok">0 tok</tspan></text>
+              <text x="292" y="130" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Continent-Affinity Failover</text>
+
+              <path d="M 502 103 L 544 44 L 584 44" fill="none" stroke="#3B6DB3" stroke-width="1.8" class="svg-packet-line"/>
+              <path d="M 502 103 L 584 103" fill="none" stroke="#3B6DB3" stroke-width="1.8" class="svg-packet-line"/>
+              <path d="M 502 103 L 544 162 L 584 162" fill="none" stroke="#3B6DB3" stroke-width="1.8" class="svg-packet-line"/>
+
+              <rect x="586" y="20" width="218" height="46" rx="5" fill="#FFFFFF" stroke="#3B6DB3" stroke-width="1.5" data-region-node="us"/>
+              <text x="600" y="40" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">us-origin.monaa.dev</text>
+              <text x="600" y="56" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">US East · Volatile RAM · v0.2.5</text>
+
+              <rect x="586" y="80" width="218" height="46" rx="5" fill="#FFFFFF" stroke="#3B6DB3" stroke-width="1.5" data-region-node="eu"/>
+              <text x="600" y="100" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">eu-origin.monaa.dev</text>
+              <text x="600" y="116" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">EU Central · Volatile RAM · v0.2.5</text>
+
+              <rect x="586" y="140" width="218" height="46" rx="5" fill="#FFFFFF" stroke="#3B6DB3" stroke-width="1.5" data-region-node="in"/>
+              <text x="600" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">in-origin.monaa.dev</text>
+              <text x="600" y="176" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">India Mumbai · Volatile RAM · v0.2.5</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 06: Clicking the live handshake test below highlights the responding regional node reported in the <code>x-monaa-edge-target</code> HTTP/2 header.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p6-geo-edge" aria-label="Live Geo-Edge Handshake Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Geo-Edge Handshake &amp; Schema Check (/mcp)</h2>
+            <span class="wire-bench-meta">Calls <code>monaa_doctor</code> + <code>tools/list</code> on https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Test Live Geo-Edge Handshake (/mcp)</button>
+            <button type="button" class="btn btn-secondary" data-copy-text='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and compact this GitHub PR or docs URL via monaa_compact_github_pr or monaa_compact_url_or_gist before summarizing.'>Copy Mobile/Web MCP Prompt</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Active Region</span>
+              <span class="wire-metric-val tabular" data-m="1">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="2">-- ms</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Engine Latency</span>
+              <span class="wire-metric-val tabular" data-m="3">-- us</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Live Schema Tools</span>
+              <span class="wire-metric-val tabular" data-m="4">-- tools</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Verify your nearest Anycast-routed Rust MCP node and copy the 1-line Mobile/Web prompt.</div>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Everyday Frontier Chat Hits the Same Wall Without a Terminal</h2>
+          <p>Context exhaustion is not limited to desktop terminals. On Claude, Gemini, and ChatGPT mobile apps or browser tabs, pasting one long documentation article, JSON response, or GitHub pull request quickly trips the per-turn input budget ("upload 1 document plus 3 follow-ups") before the conversation finishes.</p>
+          <p>Because hosted Streamable HTTP MCP works over standard HTTPS POST without any binary installation, daily chat clients can invoke <code>monaa_compact_github_pr</code>, <code>monaa_compact_url_or_gist</code>, and <code>monaa_compact_payload</code> directly from a mobile connector.</p>
+
+          <h2>Multi-Region Routing, Rate Tiers &amp; Volatile-RAM Custody</h2>
+          <ul>
+            <li><strong>Continent-Affinity Failover:</strong> Cloudflare Edge routes Asia/Oceania traffic to <code>in-origin.monaa.dev</code>, European/African traffic to <code>eu-origin.monaa.dev</code>, and Americas traffic to <code>us-origin.monaa.dev</code> with automatic multi-origin failover inside a <code>2,500 ms</code> deadline.</li>
+            <li><strong>Transparent Quotas:</strong> Hosted remote endpoints provide <strong>60 req/min</strong> free forever (`0` login needed) and burst to <strong>300 req/min*</strong> fair-use with a 7-day Cloud Pro trial or pass, while the local Rust CLI remains uncapped.</li>
+            <li><strong>Strict 100% BYOK:</strong> Neither <code>monaa.tech</code> nor <code>monaa.dev</code> ever asks for or stores user LLM provider API keys.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Do I need a terminal or local Rust install to compact URLs and GitHub PRs on mobile?</h3>
+              <p>No. Point any Streamable HTTP MCP client directly to <code>https://monaa.dev/mcp</code> or <code>https://monaa.tech/mcp</code> for instant URL, gist, and GitHub PR compaction.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What rate limits apply to hosted remote MCP endpoints?</h3>
+              <p>Free unauthenticated requests allow <strong>60 req/min</strong> per IP, and Trial/Pro Ed25519 certificates raise hosted URL-fetch fair-use burst ceilings to <strong>300 req/min*</strong>.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Are user LLM keys or fetched payloads ever persisted on MONAA servers?</h3>
+              <p>No. Requests execute strictly in volatile RAM with zero disk logs and zero escrowed LLM API keys.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Wire Both Local Terminal Hooks &amp; Mobile Remote MCP</h2>
+            <div class="cli-snippet">
+              <code id="p6Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p6Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/surgical-chat-history-eviction-vs-sliding-window/">&larr; Prev: 05 Surgical History Eviction</a>
+        <a href="/research/">Back to Engineering Atlas &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

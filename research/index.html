@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>MONAA Engineering &amp; Benchmark Atlas | Deterministic Input Compaction &amp; Wire-Shield</title>
+  <meta name="description" content="Six reproducible engineering guides and live JSON-RPC 2.0 MCP benchmarks covering 78.3% / 4.60x clean o200k_base token reduction, 3-to-14 turn survival, IPv6 NAT64 SSRF blocking, and 8-12 us wire checks.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="apple-touch-icon" href="/assets/logo.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MONAA Engineering &amp; Benchmark Atlas">
+  <meta property="og:description" content="Reproducible systems architecture guides and live HTTP/2 MCP verification tests for monaa-guard v0.2.5.">
+  <meta property="og:url" content="https://monaa.tech/research/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MONAAResearch">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://monaa.tech/research/#collection",
+        "name": "MONAA Engineering & Benchmark Atlas",
+        "url": "https://monaa.tech/research/",
+        "description": "Six technical architecture guides with inline live Streamable HTTP MCP 2026-07-28 verification tests for monaa-guard v0.2.5.",
+        "isPartOf": { "@id": "https://monaa.tech/#organization" },
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "hasPart": [
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/", "headline": "Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/extend-ai-context-window-3-to-14-turns/", "headline": "Extend AI Context Windows from 3 to 14 Turns via Deterministic Diff & Log Folding" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/", "headline": "Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/", "headline": "Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/", "headline": "Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/", "headline": "Zero-Install Mobile and Web MCP URL & GitHub PR Compaction in Volatile RAM" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research Atlas", "item": "https://monaa.tech/research/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>monaa-guard v0.2.5 Engineering Atlas · Live JSON-RPC 2.0 verification at <a href="https://monaa.tech/workbench/">monaa.tech/workbench</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <span>Research Atlas</span>
+        </div>
+        <span class="eyebrow">Engineering &amp; Benchmark Atlas · monaa-guard v0.2.5</span>
+        <h1>Deterministic Input Savings, Zero Reasoning Throttling, Wire-Speed Safety.</h1>
+        <div class="prose-col">
+          <p>Frontier chat and deep-tech coding models stall when raw build output, lockfiles, HTML scrapes, and large git diffs consume context budgets before reasoning begins. Each guide below documents a concrete subsystem in <code>monaa-guard v0.2.5</code>, pairs an animated schematic directly above its walkthrough, and embeds a live same-origin <code>POST https://monaa.tech/mcp</code> verification test.</p>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">Pinned Cycle 16D Empirical Fact-Ledger</div>
+          <p>Across the pinned corpus (SHA-256 <code>105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</code>), <code>monaa-guard v0.2.5</code> eliminates <strong>78.3% (4.60x)</strong> clean <code>o200k_base</code> tokens (<strong>63.5%</strong> net with <code>4,698</code>-tok schema), <strong>81.90% (5.52x)</strong> clean bytes (<code>105,650 B -&gt; 19,126 B</code>), and <strong>98.67%–99.27%</strong> noisy logs while running wire checks in <strong>8–12 us p50</strong>.</p>
+        </div>
+
+        <div class="atlas-kpi-grid" role="region" aria-label="Verified Cycle 16D Aggregates">
+          <div class="atlas-kpi">
+            <strong class="tabular">78.3%</strong>
+            <span>Clean o200k_base Reduction (4.60x)</span>
+          </div>
+          <div class="atlas-kpi">
+            <strong class="tabular">63.5%</strong>
+            <span>Net After 4,698-Tok 11-Tool Schema</span>
+          </div>
+          <div class="atlas-kpi">
+            <strong class="tabular">98.67%–99.27%</strong>
+            <span>Noisy Cargo &amp; Tree Log Reduction</span>
+          </div>
+          <div class="atlas-kpi">
+            <strong class="tabular">8–12 us p50</strong>
+            <span>Wire-Shield Bonus (0.0% Benign FP)</span>
+          </div>
+        </div>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>Pure Safe Rust (<code>#![forbid(unsafe_code)]</code>) · 147/147 tests</span>
+          <span>11 read-only MCP 2026-07-28 tools</span>
+          <span>10.0/10 MCP Marketplace Security</span>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 00 · DETERMINISTIC COMPACTION &amp; WIRE-SHIELD ARCHITECTURE OVERVIEW</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-atlas-overview">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-atlas-overview" data-viz="overview">
+            <svg viewBox="0 0 820 190" width="820" height="190" role="img" aria-label="MONAA-Guard pipeline overview: 105,650 raw clean bytes reduced 81.90% to 19,126 bytes and noisy logs reduced 98.67% to 99.27% while wire shield filters dangerous calls in 8 to 12 microseconds.">
+              <rect x="16" y="18" width="210" height="154" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="32" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">1. RAW CONTEXT INPUT</text>
+              <text x="32" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Clean Corpus: 105,650 B</text>
+              <rect x="32" y="72" width="176" height="10" rx="2" fill="#F1EFE8"/>
+              <rect x="32" y="72" width="176" height="10" rx="2" fill="#741822" class="svg-bar-x" style="--stagger:0"/>
+              <text x="32" y="104" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Cargo Build: 14,538 B</text>
+              <rect x="32" y="112" width="176" height="10" rx="2" fill="#F1EFE8"/>
+              <rect x="32" y="112" width="160" height="10" rx="2" fill="#741822" class="svg-bar-x" style="--stagger:1"/>
+              <text x="32" y="144" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Tree Listing: 18,796 B</text>
+              <rect x="32" y="152" width="176" height="10" rx="2" fill="#F1EFE8"/>
+              <rect x="32" y="152" width="168" height="10" rx="2" fill="#741822" class="svg-bar-x" style="--stagger:2"/>
+
+              <path d="M 226 95 L 288 95" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="286,90 296,95 286,100" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="298" y="18" width="224" height="154" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="314" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">2. MONAA-GUARD v0.2.5 (RUST)</text>
+              <text x="314" y="68" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">o200k_base Fold: <tspan font-weight="600" data-count-to="78.3" data-decimals="1" data-suffix="%">0.0%</tspan></text>
+              <text x="314" y="92" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Cap Survival: <tspan font-weight="600">6/6 &lt;= 8,000 tok</tspan></text>
+              <text x="314" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Wire Shield: <tspan font-weight="600">8-12 us p50 (-32022)</tspan></text>
+              <text x="314" y="140" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">SSRF NAT64 Filter: <tspan font-weight="600">DNS-Pinned</tspan></text>
+              <text x="314" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Zero LLM Keys Sent · Ephemeral RAM</text>
+
+              <path d="M 522 95 L 584 95" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="582,90 592,95 582,100" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="594" y="18" width="210" height="154" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="610" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">3. FULL-IQ OUTPUT PRESERVED</text>
+              <text x="610" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Clean: 19,126 B (-81.90%)</text>
+              <rect x="610" y="72" width="176" height="10" rx="2" fill="#F1EFE8"/>
+              <rect x="610" y="72" width="32" height="10" rx="2" fill="#3B6DB3" class="svg-bar-x" style="--stagger:4"/>
+              <text x="610" y="104" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Cargo: 194 B (-98.67%)</text>
+              <rect x="610" y="112" width="176" height="10" rx="2" fill="#F1EFE8"/>
+              <rect x="610" y="112" width="4" height="10" rx="2" fill="#3B6DB3" class="svg-bar-x" style="--stagger:5"/>
+              <text x="610" y="144" font-family="JetBrains Mono, monospace" font-size="12" fill="#141413">Tree: 137 B (-99.27%)</text>
+              <rect x="610" y="152" width="176" height="10" rx="2" fill="#F1EFE8"/>
+              <rect x="610" y="152" width="4" height="10" rx="2" fill="#3B6DB3" class="svg-bar-x" style="--stagger:6"/>
+            </svg>
+          </div>
+          <p class="viz-caption">Manifest SHA-256: <code>105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</code> · Reproduce locally with <code>./bench.sh</code>.</p>
+        </div>
+
+        <h2>Six Technical Engineering &amp; Benchmark Guides</h2>
+        <ol class="atlas-list">
+          <li class="atlas-row">
+            <span class="atlas-num">01</span>
+            <div>
+              <h2><a href="/research/cut-claude-code-input-tokens-without-throttling-iq/">Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning</a></h2>
+              <p>Why input context drives more than 90% of coding-agent token consumption—and how deterministic AST, lockfile, and log folding beats output-terse prompt hacks that degrade answer quality.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: 90/10 Token Bill Funnel</span>
+                <span class="atlas-tag">Live Test: monaa_compact_payload</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/cut-claude-code-input-tokens-without-throttling-iq/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">02</span>
+            <div>
+              <h2><a href="/research/extend-ai-context-window-3-to-14-turns/">Extend AI Context Windows from 3 to 14 Turns via Deterministic Diff &amp; Log Folding</a></h2>
+              <p>Mathematical breakdown of cumulative turn saturation against an 8,000-token ceiling, demonstrating why raw PR diffs breach by Turn 3 while deterministic folding sustains 14 full turns.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: T1–T14 Runway Waterfall</span>
+                <span class="atlas-tag">Live Test: 31 KB Diff Compaction</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/extend-ai-context-window-3-to-14-turns/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">03</span>
+            <div>
+              <h2><a href="/research/mcp-server-ssrf-ipv6-nat64-imds-protection/">Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF</a></h2>
+              <p>Inside MONAA-Guard's 3-lens HTTPS :443 DNS-pinned URL resolver blocking RFC 6052/8215 NAT64 metadata bypasses (<code>[64:ff9b::a9fe:a9fe]</code>) with a 10.0/10 MCP Marketplace Security score.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: 3-Lens DNS-Pinned Optical Shield</span>
+                <span class="atlas-tag">Live Test: NAT64 Block vs Public README</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/mcp-server-ssrf-ipv6-nat64-imds-protection/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">04</span>
+            <div>
+              <h2><a href="/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/">Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands</a></h2>
+              <p>Why natural-language system prompts fail under indirect injection, and how canonicalized JSON-RPC wire gates enforce fail-closed -32022 blocks in 8–12 us p50 (separate from 2.21–2.78 ms CLI spawn).</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Dual-Fork Gate &amp; Log Caliper</span>
+                <span class="atlas-tag">Live Test: monaa_check_command_safety + doctor</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">05</span>
+            <div>
+              <h2><a href="/research/surgical-chat-history-eviction-vs-sliding-window/">Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia</a></h2>
+              <p>Why FIFO context truncation deletes early system invariants and active compiler diagnostics, and how <code>monaa_evict_history</code> surgically collapses stale middle turns instead.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Dual-Track Memory-Tape Splice</span>
+                <span class="atlas-tag">Live Test: 12-Turn Surgical Eviction</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/surgical-chat-history-eviction-vs-sliding-window/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">06</span>
+            <div>
+              <h2><a href="/research/zero-install-mobile-mcp-url-github-pr-compaction/">Zero-Install Mobile and Web MCP URL &amp; GitHub PR Compaction in Volatile RAM</a></h2>
+              <p>Connecting Claude, Gemini, and ChatGPT on iOS, Android, and Web directly to <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> with zero binary setup and zero escrowed API keys.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Multi-Region Geo-Edge Handshake</span>
+                <span class="atlas-tag">Live Test: Edge Target + 11-Tool Schema</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/zero-install-mobile-mcp-url-github-pr-compaction/">Read Guide &rarr;</a>
+          </li>
+        </ol>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Verify Every Byte Locally or Live in Browser</h2>
+            <p class="prose-col">Run the Apache-2.0 Rust CLI locally with default-OFF telemetry, or inspect your own build log, unified diff, or URL payload directly against our US/EU/IN cluster.</p>
+            <div class="cli-snippet">
+              <code id="atlasCliInstall">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="atlasCliInstall">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Pure Safe Rust · 100% BYOK · Zero LLM Keys Escrowed</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+        <a href="https://monaa.dev">monaa.dev</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
