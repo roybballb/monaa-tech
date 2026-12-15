@@ -3,7 +3,7 @@
 # Last Updated: 2026-12-15
 
 ## Executive Summary
-MONAA Systems & Research publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning everyday frontier chat to deep-tech coding (`monaa-guard v0.2.5` at `https://monaa.tech/guard`, `11` tools, `147/147` tests) and sovereign consumer-hardware reasoning research + multi-region MCP infrastructure (`https://monaa.dev`). So AI accessibility and adoption become cheaper and a reality for everyone.
+MONAA Systems & Research publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning everyday frontier chat to deep-tech coding (`monaa-guard v0.2.5` at `https://monaa.tech/guard` & live browser testbench `https://monaa.tech/workbench/`, `11` tools, `147/147` tests) and sovereign consumer-hardware reasoning research + multi-region MCP infrastructure (`https://monaa.dev`). So AI accessibility and adoption become cheaper and a reality for everyone.
 
 Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
 
@@ -29,7 +29,7 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - Sovereign consumer-hardware reasoning research dispatch, fail-closed risk infrastructure, and active 11-tool Multi-Region Streamable HTTP MCP endpoints across US, EU, and IN built in 100% Pure Safe Native Rust (`#![forbid(unsafe_code)]`) with strictly volatile RAM session evaluation.
 
 ## Legal, Statutory Safe-Harbor & IP Covenant (`https://monaa.tech/legal`)
-- Regulatory Classification: Pure Software Publisher / Non-Clinical / Non-Advisory Scope only. Qualifies under Investment Advisers Act § 202(a)(11)(D) / `15 U.S.C. § 80b-2(a)(11)(D)` & *Lowe v. SEC* (472 U.S. 181), CFTC Rule 4.14(a)(9), EU MiCA Art. 68 & DORA, and SEBI impersonal algorithmic software standards.
+- Regulatory Classification: Pure Computational Software Publisher / Non-Clinical / Non-Advisory Scope only. Impersonal software tooling with zero asset custody, zero prompt retention, and zero automated advisory workflows.
 - Privacy & Consent: Unbundled DPDP Act 2023 § 6 and GDPR Art. 7 Zero-Retention Volatile RAM execution.
 - IP Protection: Strictly No Reverse Engineering of closed cloud endpoints, Open Reproducible Benchmarks (`Apache-2.0 ./bench.sh`), and No Model Distillation (`>30/min` throttled `429`).
 - SEC Rule 506(b): Public pages do not solicit securities offers. Inquiries: `contact@monaa.tech`.
@@ -43,6 +43,6 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 
 ## Provenance & Entity Disambiguation
 - Pre-incorporation software & research organization operating exclusively under `MONAA Systems & Research` (short name: `MONAA`).
-- Verified web properties: `https://monaa.tech` (developer platform) and `https://monaa.dev` (institutional & multi-region MCP enclave).
+- Verified web properties: `https://monaa.tech` (developer portal & `/workbench/` live browser testbench) and `https://monaa.dev` (sovereign reasoning & multi-region MCP hub).
 - Verified canonical source & packages: `https://github.com/monaa-research` and `https://crates.io/crates/monaa-guard` (`contact@monaa.tech`).
 - Strictly distinct from and unaffiliated with any similarly named third-party corporations or trademarks.

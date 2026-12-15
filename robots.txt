@@ -9,8 +9,9 @@ Disallow: /*.md$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /guard/
+Allow: /workbench/
 Allow: /
 
 # Canonical Sitemaps
 Sitemap: https://monaa.tech/sitemap.xml
-# Updated: 2026-12-14
+# Updated: 2026-12-15
