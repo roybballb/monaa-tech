@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,28 +122,82 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 10 · SCHEMA-TAX VS. NET COMPACTION CALIPER (11 MCP TOOLS)</span>
+            <span class="viz-title">FIG 10 &middot; GLAMA TDQS SCHEMA-TAX CALIPER &amp; --compact-schema MODE</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p10-schema">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p10-schema" data-viz="p10-schema">
-            <svg viewBox="0 0 820 212" width="820" height="212" role="img" aria-label="Schema tax comparison showing v0.2.4 at 6,527 o200k_base tokens (57.7% net), v0.2.5 Glama TDQS sanitized at 4,698 tokens (63.5% net), and optional --compact-schema under 4.5 KB keeping minimal safety annotations.">
-              <text x="18" y="26" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">v0.2.4 UNSANITIZED TOOLS/LIST SCHEMA (6,527 TOKENS · 57.7% NET SAVING)</text>
-              <rect x="18" y="34" width="784" height="36" rx="4" fill="#FFFFFF" stroke="#DEDCD4"/>
-              <rect x="28" y="42" width="520" height="20" rx="3" fill="#741822" class="svg-bar-x" style="--stagger:0"/>
-              <text x="560" y="56" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">6,527 o200k_base tok (57.7% net)</text>
+          <div class="arch-console" id="viz-p10-schema" data-engine="caliper" data-variant="schema">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Schema profile">
+                <button type="button" class="seg-btn is-sky" data-caliper-mode="v025" aria-pressed="true">v0.2.5 Glama TDQS (4,698)</button>
+                <button type="button" class="seg-btn" data-caliper-mode="compact" aria-pressed="false">--compact-schema (&lt;= 4.5 KB)</button>
+                <button type="button" class="seg-btn is-red" data-caliper-mode="v024" aria-pressed="false">v0.2.4 Baseline (6,527)</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="viz-stage viz-stage--blueprint">
+              <svg viewBox="0 0 960 232" width="960" height="232" role="img" aria-label="Precision horizontal calibration caliper with sweeping laser vernier and cadence packets comparing wire surfaces.">
+                <line x1="140" y1="28" x2="140" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="310" y1="28" x2="310" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="480" y1="28" x2="480" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="650" y1="28" x2="650" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="820" y1="28" x2="820" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <text x="140" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">0 tok</text>
+                <text x="310" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">2,000 tok</text>
+                <text x="480" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">4,698 TDQS</text>
+                <text x="650" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">6,527 v0.2.4</text>
+                <text x="820" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">8,000 cap</text>
 
-              <text x="18" y="96" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">v0.2.5 GLAMA TDQS FULL CONTRACT (&lt;= 22,000 B · 4,698 TOKENS · 63.5% NET)</text>
-              <rect x="18" y="104" width="784" height="36" rx="4" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.3"/>
-              <rect x="28" y="112" width="374" height="20" rx="3" fill="#3B6DB3" class="svg-bar-x" style="--stagger:2"/>
-              <text x="414" y="126" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413"><tspan data-count-to="4698">0</tspan> tok (-28.0% schema | <tspan data-count-to="63.5" data-decimals="1" data-suffix="%">0.0%</tspan> net)</text>
+                <rect x="28" y="34" width="904" height="50" rx="5" fill="#E9F9F3" stroke="#198754" stroke-width="1.2"/>
+                <text x="42" y="50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#198754">--compact-schema (<= 4.5 KB · safety hints preserved)</text>
+                <rect x="140" y="58" width="120" height="10" rx="3" fill="#198754" class="svg-bar-x" style="--stagger:0"/>
+                <path class="js-fast-rail" d="M 140 62 L 260 62" fill="none" stroke="rgba(25,135,84,0.35)" stroke-width="1.5"/>
+                <path class="js-trail" d="M 140 62 L 260 62" fill="none" stroke="#8AB4F2" stroke-width="4" stroke-linecap="round" opacity="0"/>
+                <circle class="js-halo" cx="140" cy="62" r="8" fill="none" stroke="#198754" stroke-width="1.2" opacity="0"/>
+                <circle class="js-rider" cx="140" cy="62" r="5" fill="#198754"/>
 
-              <text x="18" y="166" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">CLI --compact-schema MODE (&lt;= 4.5 KB · KEEPS READONLY / DESTRUCTIVE / OPENWORLD)</text>
-              <rect x="18" y="174" width="784" height="30" rx="4" fill="#E9F9F3" stroke="#198754"/>
-              <rect x="28" y="180" width="94" height="18" rx="3" fill="#198754" class="svg-bar-x" style="--stagger:4"/>
-              <text x="134" y="193" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">&lt;= 4.5 KB (outputSchema omitted · safety annotations preserved)</text>
-            </svg>
+                <rect x="28" y="100" width="904" height="50" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.3"/>
+                <text x="42" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">v0.2.5 Glama TDQS Full Contract (4,698 o200k_base · 63.5% net)</text>
+                <rect x="140" y="124" width="360" height="10" rx="3" fill="#3B6DB3" class="svg-bar-x" style="--stagger:2"/>
+                <path class="js-mid-rail" d="M 140 128 L 500 128" fill="none" stroke="rgba(59,109,179,0.35)" stroke-width="1.5"/>
+                <circle class="js-rider-mid" cx="140" cy="128" r="5" fill="#3B6DB3"/>
+
+                <rect x="28" y="166" width="904" height="50" rx="5" fill="#FDF2F2" stroke="#CB171E" stroke-width="1.2"/>
+                <text x="42" y="182" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#741822">v0.2.4 Unsanitized Baseline (6,527 o200k_base · 57.7% net)</text>
+                <rect x="140" y="190" width="520" height="10" rx="3" fill="#CB171E" class="svg-bar-x" style="--stagger:4"/>
+                <path class="js-slow-rail" d="M 140 194 L 660 194" fill="none" stroke="rgba(203,23,30,0.3)" stroke-width="1.5"/>
+                <circle class="js-rider-slow" cx="140" cy="194" r="5" fill="#741822"/>
+
+                <line data-vernier-line x1="140" y1="28" x2="140" y2="220" stroke="#3B6DB3" stroke-width="1.2" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Schema Tokens</div>
+                <div class="xray-val" data-x-val>4,698 tok</div>
+                <div class="xray-sub" data-x-sub>Down from 6,527 (-28.0%)</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Net Clean Savings</div>
+                <div class="xray-val" data-x-val>63.5% Net</div>
+                <div class="xray-sub" data-x-sub>vs 57.7% in v0.2.4</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>TDQS Contract</div>
+                <div class="xray-val" data-x-val>>= 4.85 / 5.00</div>
+                <div class="xray-sub" data-x-sub>11/11 readOnlyHint: true</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Wire Size</div>
+                <div class="xray-val" data-x-val><= 22,000 B</div>
+                <div class="xray-sub" data-x-sub>Full input+output schemas</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 10: De-duplicating verbose parameter descriptions cuts recurring schema prefix weight while preserving 4.85+/5.00 Glama tool-selection clarity.</p>
+          <p class="viz-caption">Fig 10: Eliminating redundant schema descriptions shrank recurring tools/list prefix cost by 1,829 tokens while retaining >= 4.85/5.00 Glama clarity.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p10-schema-verifier" aria-label="Live tools/list Schema Contract Verifier">

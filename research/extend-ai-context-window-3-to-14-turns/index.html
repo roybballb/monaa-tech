@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,49 +122,90 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 02 · CUMULATIVE T1–T14 CONTEXT WATERFALL VS. 8,000 TOK CAP</span>
+            <span class="viz-title">FIG 02 &middot; INTERACTIVE T1&ndash;T14 CUMULATIVE CONTEXT WATERFALL &amp; TURN X-RAY</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p2-waterfall">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p2-waterfall" data-viz="p2-waterfall">
-            <svg viewBox="0 0 820 228" width="820" height="228" role="img" aria-label="14-turn cumulative token growth chart comparing raw history breaching an 8,000 token ceiling at Turn 3 against MONAA-Guard folded context staying cleanly below 8,000 tokens through Turn 14.">
-              <line x1="54" y1="62" x2="800" y2="62" stroke="#CB171E" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <text x="640" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#CB171E">8,000 TOK CAP</text>
-              <line x1="54" y1="190" x2="800" y2="190" stroke="#141413" stroke-width="1"/>
-              <text x="16" y="66" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#741822">8k</text>
-              <text x="16" y="128" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">4k</text>
-              <text x="24" y="193" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">0</text>
-
-              <!-- T1-T3 Raw breach bars + Guarded T1-T14 staggered bars -->
-              <rect x="64" y="136" width="16" height="54" rx="2" fill="#741822" class="svg-bar-y" style="--stagger:0"/>
-              <rect x="82" y="176" width="16" height="14" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:0"/>
-              <text x="68" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T1</text>
-
-              <rect x="116" y="84" width="16" height="106" rx="2" fill="#741822" class="svg-bar-y" style="--stagger:1"/>
-              <rect x="134" y="168" width="16" height="22" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:1"/>
-              <text x="120" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T2</text>
-
-              <rect x="168" y="28" width="16" height="162" rx="2" fill="#CB171E" class="svg-bar-y" style="--stagger:2"/>
-              <rect x="186" y="160" width="16" height="30" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:2"/>
-              <text x="150" y="22" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#CB171E">RAW BREACH @ T3</text>
-              <text x="172" y="206" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#CB171E">T3</text>
-
-              <rect x="238" y="152" width="18" height="38" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:3"/><text x="240" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T4</text>
-              <rect x="290" y="144" width="18" height="46" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:4"/><text x="292" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T5</text>
-              <rect x="342" y="136" width="18" height="54" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:5"/><text x="344" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T6</text>
-              <rect x="394" y="128" width="18" height="62" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:6"/><text x="396" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T7</text>
-              <rect x="446" y="120" width="18" height="70" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:7"/><text x="448" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T8</text>
-              <rect x="498" y="112" width="18" height="78" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:8"/><text x="500" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T9</text>
-              <rect x="550" y="104" width="18" height="86" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:9"/><text x="550" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T10</text>
-              <rect x="602" y="96" width="18" height="94" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:10"/><text x="602" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T11</text>
-              <rect x="654" y="88" width="18" height="102" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:11"/><text x="654" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T12</text>
-              <rect x="706" y="80" width="18" height="110" rx="2" fill="#3B6DB3" class="svg-bar-y" style="--stagger:12"/><text x="706" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T13</text>
-              <rect x="758" y="72" width="18" height="118" rx="2" fill="#0F5132" class="svg-bar-y" style="--stagger:13"/><text x="756" y="206" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0F5132">T14</text>
-
-              <rect x="332" y="18" width="242" height="24" rx="4" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1"/>
-              <text x="342" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">GUARDED RUNWAY: <tspan data-count-to="14" data-suffix=" TURNS">0 TURNS</tspan></text>
-            </svg>
+          <div class="arch-console" id="viz-p2-waterfall" data-engine="waterfall" data-variant="runway">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Workload preset">
+                <button type="button" class="seg-btn" data-wf-work="docs" aria-pressed="true">Docs (-78.3%)</button>
+                <button type="button" class="seg-btn" data-wf-work="pr" aria-pressed="false">GitHub PR (-66.1%)</button>
+                <button type="button" class="seg-btn" data-wf-work="url" aria-pressed="false">Build Log (-99.3%)</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="Guard mode">
+                <button type="button" class="seg-btn is-red" data-wf-mode="raw" aria-pressed="false">Raw (Breaches T3)</button>
+                <button type="button" class="seg-btn is-sky" data-wf-mode="guarded" aria-pressed="true">Guarded (14 Turns)</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="rw-waterfall-band">
+              <div class="wf-bar-wrap">
+                <div class="wf-bar-head">
+                  <span>TURN <strong data-wf-turn>T6</strong> CUMULATIVE WINDOW &middot; <span data-wf-budget>3,850 / 8,000 tok (48.1%)</span></span>
+                  <span class="wf-bar-caplbl">8K CAP / WINDOW CEILING</span>
+                </div>
+                <div class="wf-bar-track">
+                  <div class="wf-seg wf-seg-think" data-wf-think></div>
+                  <div class="wf-seg wf-seg-bloat" data-wf-bloat></div>
+                  <div class="wf-seg wf-seg-signal" data-wf-sig></div>
+                  <div class="wf-seg wf-seg-sys" data-wf-sys></div>
+                  <div class="wf-threshold"></div>
+                </div>
+              </div>
+              <div class="wf-legend">
+                <span><i class="wf-legend-dot wf-dot-sig"></i>Kept Signal</span>
+                <span><i class="wf-legend-dot wf-dot-bloat"></i>Stripped Bloat</span>
+                <span><i class="wf-legend-dot wf-dot-think"></i>100% Thinking</span>
+              </div>
+            </div>
+            <div class="rw-chart-zone">
+              <div class="rw-head-row">
+                <div>
+                  <div class="xray-lbl">CUMULATIVE BUDGET SCALING (CLAUDE / GEMINI / CHATGPT / CLI)</div>
+                  <div class="rw-headline" data-wf-headline>3 Turns &rarr; 14 Full-Reasoning Turns Inside One 8K Cap</div>
+                </div>
+                <div class="rw-status-pill" data-wf-pill>Click T1-T14 to inspect X-Ray &middot; 6/6 &lt;= 8K pass</div>
+              </div>
+              <div class="rw-stream-rail">
+                <svg viewBox="0 0 880 28" width="880" height="28" aria-hidden="true">
+                  <path class="js-rail-sig" d="M 18 14 L 862 14" fill="none" stroke="rgba(59,109,179,0.35)" stroke-width="1.5"/>
+                  <path class="js-rail-bloat" d="M 280 14 C 318 14, 336 24, 396 24" fill="none" stroke="rgba(203,23,30,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <circle class="js-halo" cx="18" cy="14" r="8" fill="none" stroke="#3B6DB3" stroke-width="1.2" opacity="0"/>
+                  <circle class="js-rider" cx="18" cy="14" r="5" fill="#3B6DB3"/>
+                  <circle class="js-rider-bloat" cx="280" cy="14" r="3.5" fill="#CB171E"/>
+                </svg>
+              </div>
+              <div class="rw-cap-line" data-wf-slots></div>
+              <div class="rw-turn-lbls" data-wf-labels></div>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Selected Turn X-Ray</div>
+                <div class="xray-val" data-x-val>Turn 06</div>
+                <div class="xray-sub" data-x-sub>Folded bloat tokens</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Thinking Budget</div>
+                <div class="xray-val" data-x-val>100% Full IQ</div>
+                <div class="xray-sub" data-x-sub>0 output tokens clipped</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Window Survival</div>
+                <div class="xray-val" data-x-val>PASS · 6/6 <= 8K</div>
+                <div class="xray-sub" data-x-sub>3,260+ tok headroom</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Active MCP Op</div>
+                <div class="xray-val" data-x-val>monaa_evict_history</div>
+                <div class="xray-sub" data-x-sub>Volatile RAM · Zero disk</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 02: Staggered cumulative context growth (32 ms cadence). Burgundy bars show raw replay overflow at Turn 3; Sky Blue bars hold below 8,000 tokens through Turn 14.</p>
+          <p class="viz-caption">Fig 02: Click any T1&ndash;T14 column or toggle Raw vs Guarded above to inspect exact cumulative saturation against the 8,000-token ceiling.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p2-git-diff" aria-label="Live Multi-File Git Diff Compaction Test">

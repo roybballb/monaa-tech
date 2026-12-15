@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,40 +122,90 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 08 · IDE CLIENT -&gt; MONAA-GUARD BYOK COMPACTION &amp; SHIELD PIPELINE</span>
+            <span class="viz-title">FIG 08 &middot; INTERACTIVE IDE WORKSPACE WATERFALL &amp; BYOK PROXY RUNWAY</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p8-ide">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p8-ide" data-viz="p8-ide">
-            <svg viewBox="0 0 820 206" width="820" height="206" role="img" aria-label="IDE integration circuit routing Cursor, Windsurf, or Codex CLI tool calls through monaa-guard proxy in volatile RAM with zero LLM key transmission before returning compacted workspace diffs to the IDE model window.">
-              <rect x="16" y="28" width="210" height="150" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
-              <text x="30" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">IDE WORKSPACE AGENT</text>
-              <text x="30" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Cursor (.cursor/mcp.json)</text>
-              <text x="30" y="98" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Windsurf · Codex CLI</text>
-              <text x="30" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Antigravity · Claude Code</text>
-              <text x="30" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#3B6DB3">Keys remain 100% BYOK</text>
-
-              <path d="M 226 103 L 274 103" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="272,98 282,103 272,108" fill="#3B6DB3" class="svg-reveal"/>
-
-              <rect x="284" y="28" width="256" height="150" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
-              <text x="298" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">MONAA-GUARD LOCAL PROXY</text>
-              <text x="298" y="78" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">1. Wire-Shield Check: <tspan font-weight="600" data-count-to="10" data-suffix=" us">0 us</tspan></text>
-              <text x="298" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">2. Run Upstream FS / Git Tool</text>
-              <text x="298" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">3. Fold Bloat (<tspan font-weight="600" data-count-to="78.3" data-decimals="1" data-suffix="%">0.0%</tspan> cut)</text>
-              <text x="298" y="148" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">Outbound Keys Sent: <tspan font-weight="600">0</tspan></text>
-
-              <path d="M 540 103 L 586 103" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="584,98 594,103 584,108" fill="#198754" class="svg-reveal"/>
-
-              <rect x="596" y="28" width="208" height="150" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.3"/>
-              <text x="610" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">AGENT CONTEXT SAFE</text>
-              <text x="610" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Clean Return &lt;= 8k tok</text>
-              <text x="610" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">Zero fast-request bloat</text>
-              <text x="610" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">Errors + diffs intact</text>
-              <text x="610" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0F5132">Telemetry: Default OFF</text>
-            </svg>
+          <div class="arch-console" id="viz-p8-ide" data-engine="waterfall" data-variant="ide">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="IDE workload">
+                <button type="button" class="seg-btn" data-wf-work="diff" aria-pressed="true">Cursor Diff (-67.7%)</button>
+                <button type="button" class="seg-btn" data-wf-work="cargo" aria-pressed="false">Cargo Log (-98.67%)</button>
+                <button type="button" class="seg-btn" data-wf-work="lock" aria-pressed="false">Cargo.lock (-89.78%)</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="Proxy state">
+                <button type="button" class="seg-btn is-red" data-wf-mode="raw" aria-pressed="false">Raw (Burns Fast Req)</button>
+                <button type="button" class="seg-btn is-sky" data-wf-mode="guarded" aria-pressed="true">Guarded Proxy (14T)</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="rw-waterfall-band">
+              <div class="wf-bar-wrap">
+                <div class="wf-bar-head">
+                  <span>TURN <strong data-wf-turn>T6</strong> CUMULATIVE WINDOW &middot; <span data-wf-budget>3,850 / 8,000 tok (48.1%)</span></span>
+                  <span class="wf-bar-caplbl">8K CAP / WINDOW CEILING</span>
+                </div>
+                <div class="wf-bar-track">
+                  <div class="wf-seg wf-seg-think" data-wf-think></div>
+                  <div class="wf-seg wf-seg-bloat" data-wf-bloat></div>
+                  <div class="wf-seg wf-seg-signal" data-wf-sig></div>
+                  <div class="wf-seg wf-seg-sys" data-wf-sys></div>
+                  <div class="wf-threshold"></div>
+                </div>
+              </div>
+              <div class="wf-legend">
+                <span><i class="wf-legend-dot wf-dot-sig"></i>Kept Signal</span>
+                <span><i class="wf-legend-dot wf-dot-bloat"></i>Stripped Bloat</span>
+                <span><i class="wf-legend-dot wf-dot-think"></i>100% Thinking</span>
+              </div>
+            </div>
+            <div class="rw-chart-zone">
+              <div class="rw-head-row">
+                <div>
+                  <div class="xray-lbl">CURSOR / WINDSURF / CODEX CLI / ANTIGRAVITY (100% BYOK)</div>
+                  <div class="rw-headline" data-wf-headline>3 Turns &rarr; 14 Full-Reasoning Turns Inside One 8K Cap</div>
+                </div>
+                <div class="rw-status-pill" data-wf-pill>Click T1-T14 to inspect X-Ray &middot; 6/6 &lt;= 8K pass</div>
+              </div>
+              <div class="rw-stream-rail">
+                <svg viewBox="0 0 880 28" width="880" height="28" aria-hidden="true">
+                  <path class="js-rail-sig" d="M 18 14 L 862 14" fill="none" stroke="rgba(59,109,179,0.35)" stroke-width="1.5"/>
+                  <path class="js-rail-bloat" d="M 280 14 C 318 14, 336 24, 396 24" fill="none" stroke="rgba(203,23,30,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <circle class="js-halo" cx="18" cy="14" r="8" fill="none" stroke="#3B6DB3" stroke-width="1.2" opacity="0"/>
+                  <circle class="js-rider" cx="18" cy="14" r="5" fill="#3B6DB3"/>
+                  <circle class="js-rider-bloat" cx="280" cy="14" r="3.5" fill="#CB171E"/>
+                </svg>
+              </div>
+              <div class="rw-cap-line" data-wf-slots></div>
+              <div class="rw-turn-lbls" data-wf-labels></div>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Selected Turn X-Ray</div>
+                <div class="xray-val" data-x-val>Turn 06</div>
+                <div class="xray-sub" data-x-sub>Folded IDE return bloat</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Thinking Budget</div>
+                <div class="xray-val" data-x-val>100% Full IQ</div>
+                <div class="xray-sub" data-x-sub>0 keys leave workstation</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Window Survival</div>
+                <div class="xray-val" data-x-val>PASS · 6/6 <= 8K</div>
+                <div class="xray-sub" data-x-sub>Fast-requests preserved</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Proxy / Hook Call</div>
+                <div class="xray-val" data-x-val>monaa-guard proxy</div>
+                <div class="xray-sub" data-x-sub>100% BYOK · 0 keys sent</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 08: Transparent stdio wrapping filters upstream tool outputs before Cursor or Codex CLI serializes them into your billed prompt transcript.</p>
+          <p class="viz-caption">Fig 08: Transparent stdio wrapping compacts upstream filesystem and git outputs locally before Cursor or Codex CLI replays them.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p8-cursor-proxy" aria-label="Live IDE Payload Test and Cursor Config Copy">

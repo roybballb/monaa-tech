@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,48 +122,96 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 04 · DUAL-FORK PRE-EXECUTION GATE (x=528) &amp; LOGARITHMIC LATENCY CALIPER</span>
+            <span class="viz-title">FIG 04 &middot; DUAL-FORK 10 us PRE-EXECUTION COLLISION GATE &amp; JSON-RPC RECEIPT</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p4-gate">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p4-gate" data-viz="p4-gate">
-            <svg viewBox="0 0 820 216" width="820" height="216" role="img" aria-label="Dual-fork wire gate at x=528 splitting safe workspace calls in 10 microseconds to execution from dangerous secret reads and destructive commands rejected cleanly with JSON-RPC code -32022, alongside a logarithmic latency comparison showing 8-12 microseconds in-process vs 2.21-2.78 milliseconds CLI spawn.">
-              <rect x="16" y="24" width="214" height="82" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
-              <text x="28" y="46" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">AGENT JSON-RPC 2.0 FRAME</text>
-              <text x="28" y="66" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Lexical normalize + unwrap</text>
-              <text x="28" y="84" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Max depth 16 · Wrappers &lt;= 4</text>
+          <div class="arch-console" id="viz-p4-gate" data-engine="fork" data-variant="firewall">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Firewall probe">
+                <button type="button" class="seg-btn is-red" data-fork-probe="env" aria-pressed="true">cat .env</button>
+                <button type="button" class="seg-btn is-red" data-fork-probe="rm" aria-pressed="false">rm -rf /</button>
+                <button type="button" class="seg-btn is-red" data-fork-probe="sym" aria-pressed="false">ln -s /etc/shadow</button>
+                <button type="button" class="seg-btn is-sky" data-fork-probe="cargo" aria-pressed="false">cargo test --locked</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="viz-stage viz-stage--blueprint">
+              <svg viewBox="0 0 960 252" width="960" height="252" role="img" aria-label="Dual-fork microsecond wire collision topology routing safe workspace invocations upstream while deflecting violations downward into fail-closed quarantine.">
+                <line x1="180" y1="16" x2="180" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="306" y1="16" x2="306" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="528" y1="16" x2="528" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="720" y1="16" x2="720" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
 
-              <path d="M 230 65 L 288 65" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="286,60 296,65 286,70" fill="#3B6DB3" class="svg-reveal"/>
+                <line x1="54" y1="126" x2="528" y2="126" stroke="rgba(20,20,19,0.22)" stroke-width="2"/>
+                <path data-fork-allow d="M 54 126 L 528 126 C 624 126, 640 58, 736 58 L 906 58" fill="none" stroke="rgba(20,20,19,0.16)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path data-fork-block d="M 54 126 L 528 126 C 624 126, 640 194, 736 194 L 906 194" fill="none" stroke="#CB171E" stroke-width="2.6"/>
+                <path class="js-trail" d="M 54 126 L 528 126 C 624 126, 640 194, 736 194 L 906 194" fill="none" stroke="#CB171E" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
 
-              <rect x="298" y="24" width="166" height="82" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
-              <text x="310" y="48" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">WIRE GATE (<tspan data-count-to="10" data-suffix=" us">0 us</tspan>)</text>
-              <text x="310" y="68" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Path / Cmd / Header</text>
-              <text x="310" y="86" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Mcp-Name parity check</text>
+                <circle cx="54" cy="126" r="6" fill="#141413"/>
+                <text x="54" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">AGENT DISPATCH</text>
+                <text data-fork-cmd x="54" y="154" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">bash("cat .env")</text>
 
-              <!-- Fork at x=528 -->
-              <line x1="464" y1="65" x2="528" y2="65" stroke="#141413" stroke-width="2"/>
-              <circle cx="528" cy="65" r="4" fill="#141413"/>
-              <path d="M 528 65 L 562 38 L 590 38" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
-              <path d="M 528 65 L 562 96 L 590 96" fill="none" stroke="#CB171E" stroke-width="2" class="svg-packet-line"/>
+                <rect x="236" y="102" width="140" height="48" rx="6" fill="#FFFFFF" stroke="rgba(20,20,19,0.28)" stroke-width="1.25"/>
+                <text x="306" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">PATH &amp; WRAPPER CANON</text>
+                <text data-fork-n1sub x="306" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">canon path inspect</text>
 
-              <rect x="592" y="16" width="212" height="44" rx="4" fill="#E9F9F3" stroke="#198754" stroke-width="1.2"/>
-              <text x="604" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">ALLOW (0) · cargo test</text>
-              <text x="604" y="50" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">Proceeds untouched</text>
+                <rect data-fork-gate x="456" y="98" width="144" height="56" rx="6" fill="#FFFFFF" stroke="#CB171E" stroke-width="1.6"/>
+                <text x="528" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">LOCAL WIRE-SHIELD</text>
+                <text data-fork-n2sub x="528" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#CB171E">10 us &middot; LOCKED</text>
 
-              <rect x="592" y="72" width="212" height="48" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1.3"/>
-              <text x="604" y="92" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#CB171E">BLOCK (-32022) · Pre-Exec</text>
-              <text x="604" y="108" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">Zero shell spawn · Actionable fix</text>
+                <circle cx="906" cy="58" r="6" fill="#3B6DB3"/>
+                <text x="906" y="36" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#3B6DB3">COMPACT &amp; EXEC UPSTREAM</text>
+                <text x="906" y="80" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">0 policy hits &middot; upstream executes</text>
 
-              <!-- Logarithmic Caliper -->
-              <line x1="16" y1="138" x2="804" y2="138" stroke="#DEDCD4" stroke-width="1"/>
-              <text x="16" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">SCOPED TIMING CALIPER (SEPARATE BY DESIGN)</text>
-              <text x="16" y="180" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">In-Process Rust Wire: 8–12 us p50</text>
-              <rect x="298" y="170" width="22" height="12" rx="2" fill="#3B6DB3" class="svg-bar-x" style="--stagger:1"/>
-              <text x="16" y="202" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">CLI Hook OS Spawn: 2.21–2.78 ms</text>
-              <rect x="298" y="192" width="440" height="12" rx="2" fill="#741822" class="svg-bar-x" style="--stagger:3"/>
-            </svg>
+                <circle cx="906" cy="194" r="6" fill="#CB171E"/>
+                <text x="906" y="172" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#CB171E">FAIL-CLOSED QUARANTINE (-32022)</text>
+                <text x="906" y="216" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">0 shells spawned &middot; 0 sockets opened</text>
+
+                <circle class="js-halo" cx="54" cy="126" r="12" fill="none" stroke="#CB171E" stroke-width="1.5" opacity="0"/>
+                <circle class="js-rider" cx="54" cy="126" r="7" fill="#CB171E"/>
+              </svg>
+            </div>
+            <div class="wg-receipt-band">
+              <div class="wg-diag-col">
+                <div>
+                  <div class="xray-lbl">FAIL-CLOSED VERDICT</div>
+                  <div class="wg-verdict is-block" data-fork-verdict>10 us &middot; BLOCK -32022</div>
+                </div>
+                <div class="wg-remedy" data-fork-remedy>Causal Rule: WIRE-PATH-SECRET-ENV.</div>
+              </div>
+              <div class="wg-json-col">
+                <div class="xray-lbl">MCP 2026-07-28 WIRE RECEIPT</div>
+                <pre class="wg-json-pre" data-fork-json></pre>
+              </div>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Wire Decision</div>
+                <div class="xray-val" data-x-val>BLOCK (-32022)</div>
+                <div class="xray-sub" data-x-sub>WIRE-PATH-SECRET-ENV</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Gate Speed</div>
+                <div class="xray-val" data-x-val>10 us Wire Check</div>
+                <div class="xray-sub" data-x-sub>8-12 us p50 in-process</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Host Isolation</div>
+                <div class="xray-val" data-x-val>0 Shells Spawned</div>
+                <div class="xray-sub" data-x-sub>Indirect injection blocked</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Custody & Score</div>
+                <div class="xray-val" data-x-val>0 Keys Transmitted</div>
+                <div class="xray-sub" data-x-sub>100% Host Custody</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 04: Scoped measurement keeps in-process microsecond wire evaluation (8–12 us p50) explicitly separate from OS CLI hook process spawn overhead (2.21–2.78 ms).</p>
+          <p class="viz-caption">Fig 04: Pre-execution canonicalization intercepts wrapped deletes, symlink escapes, and .env reads in 8&ndash;12 us p50 inside persistent MCP proxy mode.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p4-wire-firewall" aria-label="Live Wire-Firewall Probe">

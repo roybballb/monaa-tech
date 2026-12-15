@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,41 +122,90 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 05 · DUAL-TRACK SURGICAL MEMORY-TAPE SPLICE (T1–T12)</span>
+            <span class="viz-title">FIG 05 &middot; INTERACTIVE DUAL-TRACK SURGICAL MEMORY-TAPE SPLICE (T1&ndash;T12)</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p5-tape">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p5-tape" data-viz="p5-tape">
-            <svg viewBox="0 0 820 228" width="820" height="228" role="img" aria-label="Dual-track memory-tape comparison: Track 1 naive FIFO cuts T1 System Spec and T7 Compiler Error causing amnesia; Track 2 MONAA-Guard protects T1 Lock, T7 Error Shield, and T11-T12 Tail while splicing T2 through T6 into a compact evicted stub.">
-              <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">TRACK 1 · NAIVE FIFO SLIDING WINDOW (DROPS T1 SPEC &amp; EARLY ERROR TRACE)</text>
-              <g>
-                <rect x="16" y="34" width="60" height="44" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-dasharray="3 2"/><text x="26" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="#CB171E">T1 LOST</text><text x="26" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">Spec</text>
-                <rect x="82" y="34" width="54" height="44" rx="4" fill="#F1EFE8" stroke="#DEDCD4"/><text x="92" y="60" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T2–T6</text>
-                <rect x="142" y="34" width="66" height="44" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-dasharray="3 2"/><text x="150" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="#CB171E">T7 LOST</text><text x="150" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">Error</text>
-                <rect x="214" y="34" width="586" height="44" rx="4" fill="#FFFFFF" stroke="#DEDCD4" class="svg-bar-x" style="--stagger:0"/>
-                <text x="228" y="60" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">T8..T12 kept blindly — model forgets architecture invariant &amp; repeats stale fix</text>
-              </g>
+          <div class="arch-console" id="viz-p5-tape" data-engine="splice" data-variant="memory">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Splice view">
+                <button type="button" class="seg-btn is-sky" data-splice-mode="surgical" aria-pressed="true">Auto Surgical Splice</button>
+                <button type="button" class="seg-btn" data-splice-mode="t1" aria-pressed="false">Pin T1 Spec</button>
+                <button type="button" class="seg-btn is-red" data-splice-mode="t7" aria-pressed="false">Protect T7 Error</button>
+                <button type="button" class="seg-btn" data-splice-mode="fifo" aria-pressed="false">Naive FIFO Contrast</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="viz-stage viz-stage--blueprint">
+              <svg viewBox="0 0 960 228" width="960" height="228" role="img" aria-label="Dual-track surgical chat history eviction vs naive FIFO sliding window with animated Bezier preservation arcs jumping over evicted exploration turns.">
+                <text x="26" y="26" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#741822">TRACK 1 &middot; NAIVE FIFO SLIDING WINDOW (CUTS T1 SPEC &amp; T7 COMPILER TRACE)</text>
+                <rect x="26" y="36" width="84" height="44" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-dasharray="3 2"/><text x="68" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#CB171E">T1 LOST</text><text x="68" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">Spec dropped</text>
+                <rect x="118" y="36" width="66" height="44" rx="4" fill="#F1EFE8" stroke="rgba(20,20,19,0.2)"/><text x="151" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">T2-T6</text>
+                <rect x="192" y="36" width="94" height="44" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-dasharray="3 2"/><text x="239" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#CB171E">T7 LOST</text><text x="239" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">Error dropped</text>
+                <rect x="294" y="36" width="640" height="44" rx="4" fill="#FFFFFF" stroke="rgba(20,20,19,0.18)"/><text x="312" y="62" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">T8..T12 retained blindly &mdash; agent forgets T1 architecture lock and loops stale fix</text>
+                <path class="js-fifo-rail" d="M 26 58 L 934 58" fill="none" stroke="rgba(203,23,30,0.32)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle class="js-fifo-rider" cx="26" cy="58" r="5" fill="#CB171E"/>
 
-              <line x1="16" y1="100" x2="804" y2="100" stroke="#DEDCD4" stroke-width="1"/>
+                <line x1="26" y1="100" x2="934" y2="100" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
 
-              <text x="16" y="124" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">TRACK 2 · MONAA_EVICT_HISTORY SURGICAL SPLICE (KEEPS SPEC, ERROR &amp; ACTIVE TAIL)</text>
-              <rect x="16" y="136" width="118" height="68" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5" class="svg-reveal" style="--stagger:0"/>
-              <text x="26" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">T1 LOCKED</text>
-              <text x="26" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">System / Pinned</text>
+                <text x="26" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">TRACK 2 &middot; MONAA_EVICT_HISTORY SURGICAL SPLICE (BEZIER BRIDGE ARCS KEEP SPEC + ERROR + TAIL)</text>
+                <rect x="26" y="142" width="132" height="66" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+                <text x="40" y="166" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">T1 SPEC LOCK</text>
+                <text x="40" y="186" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">Pinned Invariant</text>
 
-              <rect x="144" y="136" width="206" height="68" rx="5" fill="#FDF2F2" stroke="#741822" stroke-width="1.2" class="svg-bar-x" style="--stagger:2"/>
-              <text x="154" y="160" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#741822">[evicted <tspan data-count-to="5">0</tspan> stale turns]</text>
-              <text x="154" y="180" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">T2–T6 exploration collapsed</text>
+                <rect x="172" y="152" width="212" height="50" rx="5" fill="#FDF2F2" stroke="#741822" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="278" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#741822">[evicted 5 stale turns]</text>
+                <text x="278" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">T2-T6 folded in RAM</text>
 
-              <rect x="360" y="136" width="164" height="68" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5" class="svg-reveal" style="--stagger:4"/>
-              <text x="372" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">T7 ERROR SHIELD</text>
-              <text x="372" y="180" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">error[E0308] + -32022</text>
+                <rect x="398" y="142" width="176" height="66" rx="5" fill="#EAF2FE" stroke="#CB171E" stroke-width="1.6"/>
+                <text x="412" y="166" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">T7 ERROR SHIELD</text>
+                <text x="412" y="186" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">error[E0308] + span</text>
 
-              <rect x="534" y="136" width="268" height="68" rx="5" fill="#E9F9F3" stroke="#198754" stroke-width="1.4" class="svg-bar-x" style="--stagger:6"/>
-              <text x="546" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">T10–T12 ACTIVE TAIL + PATHS</text>
-              <text x="546" y="180" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">src/lib.rs anchor intact</text>
-            </svg>
+                <rect x="588" y="152" width="94" height="50" rx="5" fill="#FDF2F2" stroke="#741822" stroke-width="1.1" stroke-dasharray="4 3"/>
+                <text x="635" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#741822">[T8-T9 cut]</text>
+                <text x="635" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#741822">-160 tok</text>
+
+                <rect x="696" y="142" width="238" height="66" rx="5" fill="#E9F9F3" stroke="#198754" stroke-width="1.5"/>
+                <text x="712" y="166" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#0F5132">T10-T12 ACTIVE TAIL</text>
+                <text x="712" y="186" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F5132">src/lib.rs anchor intact</text>
+
+                <path class="js-surgical-rail" d="M 92 142 C 180 112, 370 112, 486 142 C 565 118, 690 118, 815 142" fill="none" stroke="#3B6DB3" stroke-width="2.4"/>
+                <path class="js-trail" d="M 92 142 C 180 112, 370 112, 486 142 C 565 118, 690 118, 815 142" fill="none" stroke="#8AB4F2" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                <circle class="js-halo" cx="92" cy="142" r="10" fill="none" stroke="#3B6DB3" stroke-width="1.4" opacity="0"/>
+                <circle class="js-rider" cx="92" cy="142" r="6" fill="#3B6DB3"/>
+              </svg>
+            </div>
+            <div class="frame-toolbar">
+              <span class="xray-lbl">CLICK ANY CONVERSATION TURN T1-T12 TO INSPECT SURGICAL DECISION:</span>
+              <div class="seg-group" data-splice-turns></div>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Selected Turn</div>
+                <div class="xray-val" data-x-val>T07 · error[E0308]</div>
+                <div class="xray-sub" data-x-sub>has_error=true anchor</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Surgical Splice</div>
+                <div class="xray-val" data-x-val>ERROR SHIELD</div>
+                <div class="xray-sub" data-x-sub>32 tok protected</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Naive FIFO Fate</div>
+                <div class="xray-val" data-x-val>DROPPED BY FIFO!</div>
+                <div class="xray-sub" data-x-sub>Blind window forgets root invariants</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Vault Summary</div>
+                <div class="xray-val" data-x-val>447 tok Saved</div>
+                <div class="xray-sub" data-x-sub>6 evicted / 6 kept · 0 amnesia</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 05: Non-inflation guard ensures stub insertion never grows token count while preserving invariant specs, unresolved errors, and active file anchors.</p>
+          <p class="viz-caption">Fig 05: Bezier preservation bridges fold stale middle exploration while shielding T1 architecture invariants, T7 diagnostics, and the trailing tail.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p5-evict-history" aria-label="Live Surgical 12-Turn Eviction Test">

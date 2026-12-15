@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,44 +122,96 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 03 · 3-LENS DNS-PINNED SSRF OPTICAL SHIELD</span>
+            <span class="viz-title">FIG 03 &middot; 3-LENS DNS-PINNED SSRF OPTICAL SHIELD &amp; NAT64 DEFLECTION</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p3-ssrf">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p3-ssrf" data-viz="p3-ssrf">
-            <svg viewBox="0 0 820 210" width="820" height="210" role="img" aria-label="Three-lens SSRF shield diagram showing Lens 1 HTTPS 443 validation, Lens 2 DNS IP pinning blocking NAT64 IMDS [64:ff9b::a9fe:a9fe] with code -32022 and zero outbound packets, and Lens 3 2 MiB volatile-RAM compactor for public HTTPS docs.">
-              <rect x="16" y="20" width="220" height="168" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
-              <text x="30" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">LENS 1 · SCHEME &amp; PORT PARSE</text>
-              <text x="30" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Require: https:// on :443</text>
-              <text x="30" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Block: metadata hostnames</text>
-              <text x="30" y="114" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A4945">Manual Redirects: &lt;= 3 hops</text>
-              <rect x="30" y="132" width="192" height="38" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1"/>
-              <text x="40" y="155" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#741822">[64:ff9b::a9fe:a9fe]</text>
+          <div class="arch-console" id="viz-p3-ssrf" data-engine="fork" data-variant="ssrf">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="SSRF probe">
+                <button type="button" class="seg-btn is-red" data-fork-probe="nat64" aria-pressed="true">[64:ff9b::a9fe:a9fe]</button>
+                <button type="button" class="seg-btn is-red" data-fork-probe="imds" aria-pressed="false">169.254.169.254</button>
+                <button type="button" class="seg-btn is-red" data-fork-probe="http" aria-pressed="false">http://metadata</button>
+                <button type="button" class="seg-btn is-sky" data-fork-probe="readme" aria-pressed="false">Public README (200)</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="viz-stage viz-stage--blueprint">
+              <svg viewBox="0 0 960 252" width="960" height="252" role="img" aria-label="Dual-fork microsecond wire collision topology routing safe workspace invocations upstream while deflecting violations downward into fail-closed quarantine.">
+                <line x1="180" y1="16" x2="180" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="306" y1="16" x2="306" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="528" y1="16" x2="528" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="720" y1="16" x2="720" y2="236" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
 
-              <path d="M 236 104 L 296 104" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="294,99 304,104 294,109" fill="#3B6DB3" class="svg-reveal"/>
+                <line x1="54" y1="126" x2="528" y2="126" stroke="rgba(20,20,19,0.22)" stroke-width="2"/>
+                <path data-fork-allow d="M 54 126 L 528 126 C 624 126, 640 58, 736 58 L 906 58" fill="none" stroke="rgba(20,20,19,0.16)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path data-fork-block d="M 54 126 L 528 126 C 624 126, 640 194, 736 194 L 906 194" fill="none" stroke="#CB171E" stroke-width="2.6"/>
+                <path class="js-trail" d="M 54 126 L 528 126 C 624 126, 640 194, 736 194 L 906 194" fill="none" stroke="#CB171E" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
 
-              <rect x="306" y="20" width="234" height="168" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
-              <text x="320" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">LENS 2 · DNS PIN &amp; BOGON CHECK</text>
-              <text x="320" y="68" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Unwrap v4-mapped &amp; NAT64</text>
-              <text x="320" y="88" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Reject 169.254/16, 127/8, fd00::</text>
-              <rect x="320" y="106" width="206" height="66" rx="4" fill="#FFFFFF" stroke="#CB171E" stroke-width="1.3" class="svg-reveal"/>
-              <text x="330" y="128" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#CB171E">DEFLECTED (-32022)</text>
-              <text x="330" y="146" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#741822">WIRE-SSRF-BLOCKED</text>
-              <text x="330" y="162" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Outbound packets: <tspan font-weight="600" data-count-to="0">0</tspan></text>
+                <circle cx="54" cy="126" r="6" fill="#141413"/>
+                <text x="54" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">AGENT DISPATCH</text>
+                <text data-fork-cmd x="54" y="154" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">bash("cat .env")</text>
 
-              <path d="M 540 104 L 594 104" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="592,99 602,104 592,109" fill="#198754" class="svg-reveal"/>
+                <rect x="236" y="102" width="140" height="48" rx="6" fill="#FFFFFF" stroke="rgba(20,20,19,0.28)" stroke-width="1.25"/>
+                <text x="306" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">LENS 1 · SCHEME :443</text>
+                <text data-fork-n1sub x="306" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">canon path inspect</text>
 
-              <rect x="604" y="20" width="200" height="168" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.2"/>
-              <text x="618" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">LENS 3 · RAM COMPACTOR</text>
-              <text x="618" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Socket pinned to DNS IP</text>
-              <text x="618" y="94" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">Stream cap: 2 MiB RAM</text>
-              <text x="618" y="116" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">HTML strip + secret scrub</text>
-              <rect x="618" y="136" width="172" height="24" rx="4" fill="#0F5132"/>
-              <text x="630" y="152" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">ALLOW · 200 COMPACT</text>
-            </svg>
+                <rect data-fork-gate x="456" y="98" width="144" height="56" rx="6" fill="#FFFFFF" stroke="#CB171E" stroke-width="1.6"/>
+                <text x="528" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">LENS 2 · DNS IP PIN</text>
+                <text data-fork-n2sub x="528" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#CB171E">10 us &middot; LOCKED</text>
+
+                <circle cx="906" cy="58" r="6" fill="#3B6DB3"/>
+                <text x="906" y="36" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#3B6DB3">PINNED TLS -> 2 MiB RAM</text>
+                <text x="906" y="80" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">0 policy hits &middot; upstream executes</text>
+
+                <circle cx="906" cy="194" r="6" fill="#CB171E"/>
+                <text x="906" y="172" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#CB171E">DEFLECTED (-32022) · LENS 2</text>
+                <text x="906" y="216" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">0 shells spawned &middot; 0 sockets opened</text>
+
+                <circle class="js-halo" cx="54" cy="126" r="12" fill="none" stroke="#CB171E" stroke-width="1.5" opacity="0"/>
+                <circle class="js-rider" cx="54" cy="126" r="7" fill="#CB171E"/>
+              </svg>
+            </div>
+            <div class="wg-receipt-band">
+              <div class="wg-diag-col">
+                <div>
+                  <div class="xray-lbl">FAIL-CLOSED VERDICT</div>
+                  <div class="wg-verdict is-block" data-fork-verdict>10 us &middot; BLOCK -32022</div>
+                </div>
+                <div class="wg-remedy" data-fork-remedy>Causal Rule: WIRE-PATH-SECRET-ENV.</div>
+              </div>
+              <div class="wg-json-col">
+                <div class="xray-lbl">MCP 2026-07-28 WIRE RECEIPT</div>
+                <pre class="wg-json-pre" data-fork-json></pre>
+              </div>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Wire Decision</div>
+                <div class="xray-val" data-x-val>BLOCK (-32022)</div>
+                <div class="xray-sub" data-x-sub>RFC 6052 / 8215 unwrap</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Gate Speed</div>
+                <div class="xray-val" data-x-val>12 us Pre-TLS</div>
+                <div class="xray-sub" data-x-sub>0 TCP SYN sent</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Host Isolation</div>
+                <div class="xray-val" data-x-val>0 Bytes Leaked</div>
+                <div class="xray-sub" data-x-sub>Fail-closed @ Lens 2</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Custody & Score</div>
+                <div class="xray-val" data-x-val>10.0/10 Security</div>
+                <div class="xray-sub" data-x-sub>DNS-pinned SocketAddr</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 03: Every DNS answer and manual redirect hop re-runs NAT64/RFC 6052/8215 IP checks before opening a pinned TLS connection.</p>
+          <p class="viz-caption">Fig 03: Select an IPv6 NAT64 attack probe or clean README fetch above; every DNS answer and redirect hop re-runs RFC 6052/8215 IP checks pre-TLS.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p3-ssrf-shield" aria-label="Live SSRF Shield and URL Compaction Test">

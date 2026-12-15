@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,40 +122,98 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 01 · 90/10 TOKEN BILL ANATOMY &amp; OPTICAL INPUT FUNNEL</span>
+            <span class="viz-title">FIG 01 &middot; 90/10 TOKEN BILL ANATOMY &amp; OPTICAL INPUT STREAM FUNNEL</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p1-funnel">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p1-funnel" data-viz="p1-funnel">
-            <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Comparison between output-terse prompt hacks leaving 90% raw input bloat untouched vs MONAA-Guard stripping 78.3% input waste while keeping 100% unthrottled model output reasoning.">
-              <text x="18" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">APPROACH A · OUTPUT-TERSE PROMPT HACK (THROTTLES LESS THAN 10% OF THE BILL)</text>
-              <rect x="18" y="34" width="784" height="58" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
-              <rect x="30" y="48" width="620" height="28" rx="4" fill="#F1EFE8"/>
-              <rect x="30" y="48" width="620" height="28" rx="4" fill="#741822" class="svg-bar-x" style="--stagger:0"/>
-              <text x="42" y="66" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">RAW INPUT BLOAT (~90%): Cargo logs, Cargo.lock hashes, AST bodies untouched</text>
-              <rect x="658" y="48" width="132" height="28" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1"/>
-              <rect x="658" y="48" width="54" height="28" rx="4" fill="#CB171E" class="svg-bar-x" style="--stagger:2"/>
-              <text x="720" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="#741822">Throttled IQ</text>
+          <div class="arch-console" id="viz-p1-funnel" data-engine="funnel" data-variant="tokens">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Compaction mode">
+                <button type="button" class="seg-btn is-sky" data-funnel-mode="build" aria-pressed="true">Build Log (-98.67%)</button>
+                <button type="button" class="seg-btn" data-funnel-mode="ast" aria-pressed="false">Rust AST (-86.88%)</button>
+                <button type="button" class="seg-btn is-red" data-funnel-mode="hack" aria-pressed="false">Prompt Hack (Throttled)</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+            <div class="viz-stage viz-stage--blueprint">
+              <svg viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Interactive multi-ribbon compaction funnel with continuous Bezier signal routing and rotating 32-slot volatile RAM ring buffer.">
+                <line x1="200" y1="16" x2="200" y2="240" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="396" y1="16" x2="396" y2="240" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="640" y1="16" x2="640" y2="240" stroke="rgba(20,20,19,0.08)" stroke-width="0.75" stroke-dasharray="4 4"/>
 
-              <text x="18" y="122" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">APPROACH B · MONAA-GUARD DETERMINISTIC FUNNEL (STRIPS 78.3% INPUT BLOAT · FULL-IQ REASONING)</text>
-              <rect x="18" y="132" width="784" height="72" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
-              <rect x="30" y="148" width="166" height="32" rx="4" fill="#3B6DB3" class="svg-bar-x" style="--stagger:4"/>
-              <text x="40" y="168" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">COMPACT (<tspan data-count-to="21.7" data-decimals="1" data-suffix="%">0.0%</tspan>)</text>
+                <rect x="24" y="34" width="166" height="188" rx="6" fill="#FFFFFF" stroke="rgba(20,20,19,0.20)" stroke-width="1.25"/>
+                <text x="38" y="58" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#741822">RAW AGENT PAYLOAD</text>
+                <text x="38" y="78" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">Compiler &amp; progress lines</text>
+                <text x="38" y="122" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">SHA-256 lockfile digests</text>
+                <text x="38" y="166" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">Error &amp; AST path anchors</text>
+                <text x="38" y="206" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">node_modules / target deps</text>
 
-              <path d="M 200 164 L 274 164" fill="none" stroke="#141413" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="272,159 282,164 272,169" fill="#141413" class="svg-reveal"/>
+                <path class="js-funnel-rail" d="M 190 74 C 248 74, 272 108, 330 118" fill="none" stroke="rgba(116,24,34,0.34)" stroke-width="2"/>
+                <path class="js-funnel-rail" d="M 190 116 C 248 116, 272 122, 330 124" fill="none" stroke="rgba(116,24,34,0.34)" stroke-width="2"/>
+                <path class="js-funnel-rail" d="M 190 160 C 248 160, 272 134, 330 130" fill="none" stroke="rgba(59,109,179,0.58)" stroke-width="2.2"/>
+                <path class="js-funnel-rail" d="M 190 202 C 248 202, 272 146, 330 138" fill="none" stroke="rgba(116,24,34,0.34)" stroke-width="2"/>
 
-              <rect x="286" y="146" width="212" height="36" rx="4" fill="#FFFFFF" stroke="#3B6DB3" stroke-width="1.2"/>
-              <text x="298" y="162" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">78.3% Clean / 98.67% Build</text>
-              <text x="298" y="176" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Anchors + Error Spans Locked</text>
+                <circle data-in-rider="0" cx="190" cy="74" r="4" fill="#741822"/>
+                <circle data-in-rider="1" cx="190" cy="116" r="4" fill="#741822"/>
+                <circle data-in-rider="2" cx="190" cy="160" r="4.5" fill="#3B6DB3"/>
+                <circle data-in-rider="3" cx="190" cy="202" r="4" fill="#741822"/>
 
-              <path d="M 502 164 L 552 164" fill="none" stroke="#141413" stroke-width="2" class="svg-packet-line"/>
-              <polygon points="550,159 560,164 550,169" fill="#141413" class="svg-reveal"/>
+                <rect data-prism-gate x="330" y="54" width="144" height="148" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+                <text x="402" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">RUST PRISM GATE</text>
+                <text x="402" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3B6DB3">Strip noise, keep anchors</text>
+                <text x="402" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">non-inflation lock</text>
+                <text x="402" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#141413">compacted &lt;= raw</text>
 
-              <rect x="564" y="146" width="226" height="36" rx="4" fill="#0F5132"/>
-              <text x="576" y="168" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">100% Unthrottled Full-IQ Output</text>
-            </svg>
+                <path class="js-sig-out" d="M 474 96 C 538 96, 566 70, 636 70 L 732 70" fill="none" stroke="#3B6DB3" stroke-width="2.6"/>
+                <path class="js-trail" d="M 474 96 C 538 96, 566 70, 636 70 L 732 70" fill="none" stroke="#8AB4F2" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                <circle class="js-halo" cx="474" cy="96" r="10" fill="none" stroke="#3B6DB3" stroke-width="1.4" opacity="0"/>
+                <circle class="js-rider" cx="474" cy="96" r="6" fill="#3B6DB3"/>
+
+                <rect x="732" y="34" width="204" height="72" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.4"/>
+                <text x="748" y="62" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#0F5132">100% FULL-IQ MODEL</text>
+                <text x="748" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">Reasoning unthrottled</text>
+
+                <path class="js-bloat-out" d="M 474 156 C 526 156, 540 192, 588 192" fill="none" stroke="#CB171E" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle class="js-rider-bloat" cx="474" cy="156" r="4.5" fill="#CB171E"/>
+
+                <circle cx="640" cy="192" r="54" fill="#FFFFFF" stroke="rgba(20,20,19,0.16)" stroke-width="1" stroke-dasharray="4 4"/>
+                <g data-ram-ring></g>
+                <circle cx="640" cy="192" r="24" fill="#FAF9F5" stroke="rgba(20,20,19,0.22)" stroke-width="1"/>
+                <text x="640" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#141413">RAM</text>
+                <text x="640" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#741822">32 SLOTS</text>
+
+                <rect x="732" y="156" width="204" height="68" rx="6" fill="#FDF2F2" stroke="#CB171E" stroke-width="1.2"/>
+                <text x="748" y="182" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#741822">SPOOLED & FOLDED</text>
+                <text x="748" y="202" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">16 MiB ring &middot; 0 disk writes</text>
+              </svg>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Input Eliminated</div>
+                <div class="xray-val" data-x-val>98.67%</div>
+                <div class="xray-sub" data-x-sub>14,538 B -> 194 B</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Model Output IQ</div>
+                <div class="xray-val" data-x-val>100% Uncapped</div>
+                <div class="xray-sub" data-x-sub>Zero terse prompt hacks</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Clean Suite Net</div>
+                <div class="xray-val" data-x-val>63.5% o200k</div>
+                <div class="xray-sub" data-x-sub>78.3% gross / 4.60x</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Wire Bonus</div>
+                <div class="xray-val" data-x-val>8-12 us p50</div>
+                <div class="xray-sub" data-x-sub>Built-in .env/rm guard</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 01: Compressing redundant input tokens upstream eliminates up to 85%–99% of noise while preserving full model output depth and 8–12 us wire protection.</p>
+          <p class="viz-caption">Fig 01: Compressing redundant input tokens upstream eliminates up to 85%&ndash;99% of noise while preserving full model output depth and 8&ndash;12 us wire protection.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p1-build-log" aria-label="Live Cargo Build-Log Compaction Test">

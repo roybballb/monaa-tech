@@ -65,8 +65,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=4" defer></script>
+  <link rel="stylesheet" href="/research/research.css?v=2">
+  <script src="/research/research.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -122,28 +122,82 @@
       <div class="sheet-band">
         <div class="viz-block">
           <div class="viz-toolbar">
-            <span class="viz-title">FIG 11 · LOGARITHMIC MULTI-SURFACE LATENCY CALIPER (US VS. MS)</span>
+            <span class="viz-title">FIG 11 &middot; LOGARITHMIC LATENCY CALIPER (PERSISTENT US VS. CLI SPAWN MS)</span>
             <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p11-latency">Replay</button>
           </div>
-          <div class="viz-stage" id="viz-p11-latency" data-viz="p11-latency">
-            <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Scoped latency comparison: persistent in-process wire policy check runs in 8 to 12 microseconds p50, in-process 14.5-39 KiB compaction runs in 154 to 165 microseconds p50, and fresh CLI hook OS process spawn measures 2.21 to 2.78 milliseconds.">
-              <text x="18" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">SURFACE 1 · PERSISTENT WIRE-SHIELD POLICY (IN-PROCESS)</text>
-              <rect x="18" y="36" width="784" height="36" rx="4" fill="#E9F9F3" stroke="#198754"/>
-              <rect x="28" y="45" width="38" height="18" rx="3" fill="#198754" class="svg-bar-x" style="--stagger:0"/>
-              <text x="80" y="58" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132"><tspan data-count-to="10">0</tspan> us p50 (8–12 us range · 23–37 us p99 · LocalWireGuard)</text>
+          <div class="arch-console" id="viz-p11-latency" data-engine="caliper" data-variant="latency">
+            <div class="frame-toolbar">
+              <div class="seg-group" role="group" aria-label="Execution surface">
+                <button type="button" class="seg-btn is-sky" data-caliper-mode="proxy" aria-pressed="true">Persistent Proxy (10 us)</button>
+                <button type="button" class="seg-btn is-red" data-caliper-mode="hook" aria-pressed="false">CLI Hook Spawn (2.21-2.78 ms)</button>
+                <button type="button" class="seg-btn" data-caliper-mode="retired" aria-pressed="false">Cycle 11 Audit (154-165 us)</button>
+              </div>
+            </div>
+            <div class="cmd-strip">
+              <div class="cmd-strip-left">
+                <span class="cmd-strip-prefix">$</span>
+                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-cursor" aria-hidden="true"></span>
+              </div>
+              <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
+            </div>
+                        <div class="viz-stage viz-stage--blueprint">
+              <svg viewBox="0 0 960 232" width="960" height="232" role="img" aria-label="Precision horizontal calibration caliper with sweeping laser vernier and cadence packets comparing wire surfaces.">
+                <line x1="140" y1="28" x2="140" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="310" y1="28" x2="310" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="480" y1="28" x2="480" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="650" y1="28" x2="650" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <line x1="820" y1="28" x2="820" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                <text x="140" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F5132">10 us (Wire)</text>
+                <text x="310" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3B6DB3">161 us (Compact)</text>
+                <text x="480" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">1,000 us (1 ms)</text>
+                <text x="650" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">2,500 us (CLI)</text>
+                <text x="820" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">10 ms</text>
 
-              <text x="18" y="98" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">SURFACE 2 · IN-PROCESS PAYLOAD COMPACTION (14.5–39 KiB CORPUS)</text>
-              <rect x="18" y="106" width="784" height="36" rx="4" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.2"/>
-              <rect x="28" y="115" width="166" height="18" rx="3" fill="#3B6DB3" class="svg-bar-x" style="--stagger:2"/>
-              <text x="208" y="128" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413"><tspan data-count-to="161">0</tspan> us p50 (154–165 us p50 · 250–316 us p99 · pure Rust)</text>
+                <rect x="28" y="34" width="904" height="50" rx="5" fill="#E9F9F3" stroke="#198754" stroke-width="1.2"/>
+                <text x="42" y="50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#198754">SURFACE 1 · In-Process Wire Policy (8-12 us p50 · 250x faster)</text>
+                <rect x="140" y="58" width="96" height="10" rx="3" fill="#198754" class="svg-bar-x" style="--stagger:0"/>
+                <path class="js-fast-rail" d="M 140 62 L 820 62" fill="none" stroke="rgba(25,135,84,0.35)" stroke-width="1.5"/>
+                <path class="js-trail" d="M 140 62 L 820 62" fill="none" stroke="#8AB4F2" stroke-width="4" stroke-linecap="round" opacity="0"/>
+                <circle class="js-halo" cx="140" cy="62" r="8" fill="none" stroke="#198754" stroke-width="1.2" opacity="0"/>
+                <circle class="js-rider" cx="140" cy="62" r="5" fill="#198754"/>
 
-              <text x="18" y="168" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">SURFACE 3 · CLI SUBPROCESS HOOK SPAWN (FORK / EXEC / DYLD / TOML LOAD)</text>
-              <rect x="18" y="176" width="784" height="36" rx="4" fill="#FDF2F2" stroke="#CB171E"/>
-              <rect x="28" y="185" width="490" height="18" rx="3" fill="#741822" class="svg-bar-x" style="--stagger:4"/>
-              <text x="532" y="198" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">2.21–2.78 ms per OS hook</text>
-            </svg>
+                <rect x="28" y="100" width="904" height="50" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.3"/>
+                <text x="42" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">SURFACE 2 · In-Process Compaction (154-165 us p50 on 14.5-39 KiB)</text>
+                <rect x="140" y="124" width="220" height="10" rx="3" fill="#3B6DB3" class="svg-bar-x" style="--stagger:2"/>
+                <path class="js-mid-rail" d="M 140 128 L 820 128" fill="none" stroke="rgba(59,109,179,0.35)" stroke-width="1.5"/>
+                <circle class="js-rider-mid" cx="140" cy="128" r="5" fill="#3B6DB3"/>
+
+                <rect x="28" y="166" width="904" height="50" rx="5" fill="#FDF2F2" stroke="#CB171E" stroke-width="1.2"/>
+                <text x="42" y="182" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#741822">SURFACE 3 · CLI Subprocess Hook Spawn (2.21-2.78 ms OS fork + TOML)</text>
+                <rect x="140" y="190" width="520" height="10" rx="3" fill="#CB171E" class="svg-bar-x" style="--stagger:4"/>
+                <path class="js-slow-rail" d="M 140 194 L 820 194" fill="none" stroke="rgba(203,23,30,0.3)" stroke-width="1.5"/>
+                <circle class="js-rider-slow" cx="140" cy="194" r="5" fill="#741822"/>
+
+                <line data-vernier-line x1="140" y1="28" x2="140" y2="220" stroke="#3B6DB3" stroke-width="1.2" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="xray-strip">
+              <div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Wire-Shield p50</div>
+                <div class="xray-val" data-x-val>10 us</div>
+                <div class="xray-sub" data-x-sub>8-12 us persistent range</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Wire-Shield p99</div>
+                <div class="xray-val" data-x-val>27 us</div>
+                <div class="xray-sub" data-x-sub>23-37 us p99 verified</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>Compaction p50</div>
+                <div class="xray-val" data-x-val>161 us</div>
+                <div class="xray-sub" data-x-sub>154-165 us (14.5-39 KiB)</div>
+              </div><div class="xray-cell">
+                <div class="xray-lbl" data-x-lbl>vs CLI Hook Spawn</div>
+                <div class="xray-val" data-x-val>250x Faster Check</div>
+                <div class="xray-sub" data-x-sub>Amortizes fork/exec once</div>
+              </div>
+            </div>
           </div>
-          <p class="viz-caption">Fig 11: Conflating process startup overhead with in-memory inspection breaks engineering trust. Each metric maps strictly to its execution surface.</p>
+          <p class="viz-caption">Fig 11: Real-time cadence comparison contrasts fast persistent LocalWireGuard inspection (8&ndash;12 us p50) against per-invocation OS spawn overhead (2.21&ndash;2.78 ms).</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p11-doctor-bench" aria-label="Live monaa_doctor Microsecond vs Millisecond Test">
