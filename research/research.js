@@ -10,8 +10,9 @@
     return 1 - Math.pow(1 - t, 4);
   }
 
-  function formatValue(val, decimals, suffix, prefix) {
-    const numStr = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  function formatValue(val, decimals, suffix, prefix, noComma) {
+    const rounded = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+    const numStr = noComma || decimals > 0 ? rounded : rounded.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return (prefix || "") + numStr + (suffix || "");
   }
 
@@ -19,10 +20,11 @@
     const decimals = Number((opts && opts.decimals) ?? el.dataset.decimals ?? 0);
     const suffix = (opts && opts.suffix !== undefined ? opts.suffix : el.dataset.suffix) || "";
     const prefix = (opts && opts.prefix !== undefined ? opts.prefix : el.dataset.prefix) || "";
+    const noComma = Boolean(opts && opts.noComma);
     const startVal = Number((opts && opts.from) ?? 0);
 
     if (REDUCED_MOTION) {
-      el.textContent = formatValue(targetVal, decimals, suffix, prefix);
+      el.textContent = formatValue(targetVal, decimals, suffix, prefix, noComma);
       return;
     }
 
@@ -33,11 +35,11 @@
     function step(now) {
       const p = Math.min(1, (now - t0) / dur);
       const cur = startVal + (targetVal - startVal) * quarticOut(p);
-      el.textContent = formatValue(cur, decimals, suffix, prefix);
+      el.textContent = formatValue(cur, decimals, suffix, prefix, noComma);
       if (p < 1) {
         el._rafId = requestAnimationFrame(step);
       } else {
-        el.textContent = formatValue(targetVal, decimals, suffix, prefix);
+        el.textContent = formatValue(targetVal, decimals, suffix, prefix, noComma);
         el._rafId = null;
       }
     }
@@ -435,7 +437,7 @@
                   metricEls.m1.textContent = "BLOCK";
                   metricEls.m1.className = "wire-metric-val wire-metric-val--red";
                 }
-                if (metricEls.m2) animateCounter(metricEls.m2, rpcErr.code, { decimals: 0 });
+                if (metricEls.m2) animateCounter(metricEls.m2, rpcErr.code, { decimals: 0, noComma: true });
                 if (metricEls.m3) animateCounter(metricEls.m3, 0, { decimals: 0, suffix: " B sent" });
                 if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
                 setBarProgress(bench, 1);
@@ -452,7 +454,7 @@
                   metricEls.m1.textContent = "ALLOW";
                   metricEls.m1.className = "wire-metric-val wire-metric-val--green";
                 }
-                if (metricEls.m2) animateCounter(metricEls.m2, 200, { decimals: 0 });
+                if (metricEls.m2) animateCounter(metricEls.m2, 200, { decimals: 0, noComma: true });
                 if (metricEls.m3) animateCounter(metricEls.m3, sc.tokens_saved || 0, { decimals: 0, suffix: " tok saved" });
                 if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
                 setBarProgress(bench, sc.raw_bytes ? 1 - sc.compacted_bytes / sc.raw_bytes : 0.7);
@@ -532,7 +534,7 @@
                   "wire-metric-val " +
                   (sc.verdict === "BLOCK" ? "wire-metric-val--red" : "wire-metric-val--green");
               }
-              if (metricEls.m2) animateCounter(metricEls.m2, sc.rpc_code, { decimals: 0 });
+              if (metricEls.m2) animateCounter(metricEls.m2, sc.rpc_code, { decimals: 0, noComma: true });
               if (metricEls.m3) {
                 animateCounter(metricEls.m3, (docSc && docSc.p50_latency_us) || sc.latency_us || 10, {
                   decimals: 0,
