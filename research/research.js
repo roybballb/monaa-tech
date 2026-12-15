@@ -378,27 +378,19 @@
 
   function buildRamSliceFixture() {
     const lines = [
-      "// Ephemeral volatile RAM capture: 110 lines across worker pool + diagnostic anchor",
+      "// Ephemeral volatile RAM capture: 118 lines across worker pool + diagnostic anchor",
     ];
     for (let i = 1; i <= 54; i += 1) {
+      const ss = String(i % 60).padStart(2, "0");
       lines.push(
-        "INFO supervisor[" +
-          (i % 4) +
-          "]: status=healthy epoch=7940 queue_depth=" +
-          (i % 7) +
-          " heartbeat=ok tick=" +
-          i
+        "2026-12-15T12:00:" + ss + "Z INFO supervisor: health check passed latency_ms=11 status=healthy"
       );
     }
     lines.push("WARN crates/monaa-guard/src/recovery.rs:58:12 slot=19 epoch=7941 ring_capacity=32 mem_cap_mib=16");
-    for (let i = 56; i <= 112; i += 1) {
+    for (let i = 56; i <= 113; i += 1) {
+      const ss = String(i % 60).padStart(2, "0");
       lines.push(
-        "INFO supervisor[" +
-          (i % 4) +
-          "]: status=healthy epoch=7940 queue_depth=" +
-          (i % 7) +
-          " heartbeat=ok tick=" +
-          i
+        "2026-12-15T12:01:" + ss + "Z INFO supervisor: health check passed latency_ms=12 status=healthy"
       );
     }
     lines.push("error[E0597]: `ring_slot` does not live long enough");
