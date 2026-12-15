@@ -392,6 +392,9 @@
     .dispatch-channels{display:inline-flex;gap:4px;margin-bottom:9px}
     .dispatch-input{width:100%;padding:10px 12px;border:1px solid rgba(20,20,19,0.28);border-radius:9px;background:#FFFFFF;color:#141413;font:500 12.5px var(--mono);margin-bottom:10px}
     .dispatch-input:focus{border-color:#3B6DB3;outline:none;box-shadow:0 0 0 3px rgba(138,180,242,.35)}
+    .dispatch-consent{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;font:500 11px/1.42 var(--body);color:#2B2A27;cursor:pointer}
+    .dispatch-consent input[type="checkbox"]{width:15px;height:15px;margin:2px 0 0;flex:none;accent-color:#141413;cursor:pointer}
+    .dispatch-consent a{color:#141413;font-weight:600;text-decoration:underline;text-underline-offset:2px}
     .dispatch-actions{display:flex;gap:8px;align-items:center}
     .dispatch-submit{flex:1}
     .dispatch-status{display:none;margin-top:9px;padding:8px 10px;border-radius:8px;background:#8AB4F2;border:1px solid #3B6DB3;color:#141413;font:500 11px/1.4 var(--mono)}
@@ -1553,6 +1556,10 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
     <form id="dispatchForm" novalidate>
       <label for="dispatchContactInput" class="skip-link">Enter Email or Telegram handle</label>
       <input class="dispatch-input" id="dispatchContactInput" name="contact" type="text" placeholder="you@domain.com or @username" autocomplete="email">
+      <label class="dispatch-consent" for="dispatchConsentCheckbox">
+        <input type="checkbox" id="dispatchConsentCheckbox" name="consent_accepted" required>
+        <span>I agree to MONAA Systems &amp; Research SHA-256 hashing my contact strictly for optional release &amp; benchmark notes under <a href="/legal.html#privacy-withdraw">DPDP &sect; 6 Notice v2026-12-15</a> (erasable anytime).</span>
+      </label>
       <div class="dispatch-actions">
         <button type="submit" class="btn btn-primary btn-small dispatch-submit" id="dispatchSubmitBtn">Join Dispatch (Optional)</button>
         <button type="button" class="btn btn-secondary btn-small" id="dispatchNoThanks">No thanks</button>
@@ -2509,6 +2516,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
     const dispatchPop=document.getElementById("dispatchPopover");
     const dispatchInput=document.getElementById("dispatchContactInput");
     const dispatchForm=document.getElementById("dispatchForm");
+    const dispatchConsent=document.getElementById("dispatchConsentCheckbox");
     const dispatchStatus=document.getElementById("dispatchStatus");
     const dispatchCloseBtn=document.getElementById("dispatchCloseBtn");
     const dispatchNoThanks=document.getElementById("dispatchNoThanks");
@@ -2583,6 +2591,12 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
           ? /^@[a-zA-Z0-9_]{4,32}$/.test(canonical)
           : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(canonical);
         dispatchStatus.style.display="block";
+        if(!dispatchConsent||!dispatchConsent.checked){
+          dispatchStatus.className="dispatch-status is-err";
+          dispatchStatus.textContent="Tick the DPDP § 6 consent checkbox before joining.";
+          if(dispatchConsent) dispatchConsent.focus();
+          return;
+        }
         if(!valid){
           dispatchStatus.className="dispatch-status is-err";
           dispatchStatus.textContent=ch==="telegram"
@@ -2599,7 +2613,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
           const resp=await fetch("https://monaa.tech/v1/waitlist",{
             method:"POST",
             headers:{"Content-Type":"application/json","Accept":"application/json"},
-            body:JSON.stringify({contact:canonical,channel:ch,source:"monaa.tech-dispatch"})
+            body:JSON.stringify({contact:canonical,channel:ch,source:"monaa.tech-dispatch",consent_accepted:true,notice_version:"2026-12-15-v1"})
           });
           if(resp.ok){
             dispatchStatus.textContent="Confirmed — "+canonical+" queued ("+ch+", DPDP § 6 SHA-256).";
