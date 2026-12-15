@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>In-Process Microsecond MCP Proxy vs. CLI Hook Process Spawn | MONAA Research</title>
+  <meta name="description" content="Honest latency scope separation in monaa-guard: 8-12 us p50 persistent in-process wire checks, 154-165 us p50 payload compaction, and 2.21-2.78 ms CLI OS hook spawn.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="In-Process Microsecond Wire Checks vs. Millisecond CLI Hook Startup">
+  <meta property="og:description" content="Why persistent Rust MCP proxies inspect tool calls in 8-12 us p50 and fold payloads in 154-165 us p50, strictly distinct from 2.21-2.78 ms CLI hook spawns.">
+  <meta property="og:url" content="https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "In-Process Microsecond MCP Proxy vs. Millisecond CLI Hook Process Spawn",
+        "description": "Strict benchmark surface isolation between persistent LocalWireGuard wire policy checks (8-12 us p50), payload compaction (154-165 us p50), and subprocess CLI hooks (2.21-2.78 ms).",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the exact speed difference between monaa-guard proxy mode and hook mode?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In persistent proxy or mcp server mode, in-process wire checks run in 8-12 us p50 (23-37 us p99) and 14.5-39 KiB compaction runs in 154-165 us p50 (250-316 us p99). Per-call CLI subprocess hooks add OS fork/exec and TOML loading overhead, totaling 2.21-2.78 ms." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did MONAA retire the older 6-9 us payload compaction figure?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cycle 11 audit verification could not reproduce 6-9 us across 14.5-39 KiB compaction inputs, so monaa-guard retired that claim in README and benchmarks and publishes 154-165 us p50 directly." }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use monaa-guard proxy vs. hook commands?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use monaa-guard proxy for persistent MCP servers (filesystems, Git, databases) to unlock microsecond latency and the 32-slot RAM ring buffer, and add hook pre-tool / post-tool for native terminal shell commands." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "In-Process us vs. CLI ms", "item": "https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 11 / 12 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>In-Process us vs. CLI ms</span>
+        </div>
+        <span class="eyebrow">Pillar 11 · Honest Latency Engineering</span>
+        <h1>In-Process Microsecond MCP Proxy vs. Millisecond CLI Hook Process Spawn</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span><code>monaa_bench</code> Release Profile</span>
+          <span>Live Probe: <code>monaa_doctor</code></span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p><code>monaa-guard v0.2.5</code> strictly separates three benchmark surfaces: persistent in-process wire checks at <strong>8–12 us p50</strong> (<code>23–37 us p99</code>), in-process 14.5–39 KiB compaction at <strong>154–165 us p50</strong> (<code>250–316 us p99</code>), and OS CLI hook spawn at <strong>2.21–2.78 ms</strong>.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 11 · LOGARITHMIC MULTI-SURFACE LATENCY CALIPER (US VS. MS)</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p11-latency">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p11-latency" data-viz="p11-latency">
+            <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Scoped latency comparison: persistent in-process wire policy check runs in 8 to 12 microseconds p50, in-process 14.5-39 KiB compaction runs in 154 to 165 microseconds p50, and fresh CLI hook OS process spawn measures 2.21 to 2.78 milliseconds.">
+              <text x="18" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">SURFACE 1 · PERSISTENT WIRE-SHIELD POLICY (IN-PROCESS)</text>
+              <rect x="18" y="36" width="784" height="36" rx="4" fill="#E9F9F3" stroke="#198754"/>
+              <rect x="28" y="45" width="38" height="18" rx="3" fill="#198754" class="svg-bar-x" style="--stagger:0"/>
+              <text x="80" y="58" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132"><tspan data-count-to="10">0</tspan> us p50 (8–12 us range · 23–37 us p99 · LocalWireGuard)</text>
+
+              <text x="18" y="98" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">SURFACE 2 · IN-PROCESS PAYLOAD COMPACTION (14.5–39 KiB CORPUS)</text>
+              <rect x="18" y="106" width="784" height="36" rx="4" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.2"/>
+              <rect x="28" y="115" width="166" height="18" rx="3" fill="#3B6DB3" class="svg-bar-x" style="--stagger:2"/>
+              <text x="208" y="128" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413"><tspan data-count-to="161">0</tspan> us p50 (154–165 us p50 · 250–316 us p99 · pure Rust)</text>
+
+              <text x="18" y="168" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">SURFACE 3 · CLI SUBPROCESS HOOK SPAWN (FORK / EXEC / DYLD / TOML LOAD)</text>
+              <rect x="18" y="176" width="784" height="36" rx="4" fill="#FDF2F2" stroke="#CB171E"/>
+              <rect x="28" y="185" width="490" height="18" rx="3" fill="#741822" class="svg-bar-x" style="--stagger:4"/>
+              <text x="532" y="198" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">2.21–2.78 ms per OS hook</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 11: Conflating process startup overhead with in-memory inspection breaks engineering trust. Each metric maps strictly to its execution surface.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p11-doctor-bench" aria-label="Live monaa_doctor Microsecond vs Millisecond Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: 1,000-Iteration Wire-Shield Benchmark (/mcp)</h2>
+            <span class="wire-bench-meta">Runs <code>monaa_doctor(iterations=1000)</code> inside persistent Rust origin</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Run 1,000-Iteration Wire Check (/mcp)</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Engine p50</span>
+              <span class="wire-metric-val tabular" data-m="1">-- us</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Engine p99</span>
+              <span class="wire-metric-val tabular" data-m="2">-- us</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Keys Sent</span>
+              <span class="wire-metric-val tabular" data-m="3">-- keys</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge Network RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Click above to separate live origin Rust check time (microseconds) from end-to-end HTTPS round-trip latency (milliseconds).</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why Process Spawn Cost Matters When Designing Guardrails</h2>
+          <p>Spawning a fresh binary for every tool check forces macOS or Linux to fork, load dynamic linker pages, allocate runtime state, and parse policy TOML—roughly <strong>2.21 to 2.78 milliseconds</strong> per shell hook. When running as a persistent stdio MCP proxy (<code>monaa-guard proxy -- ...</code>) or standalone Streamable HTTP origin, that process setup executes once at session startup.</p>
+          <p>Inside the warm process, wire policy evaluation runs in <strong>8–12 microseconds p50</strong> (with Cycle 11 release pinning recording 12 us p50 / 21 us p99), while folding entire 14.5–39 KiB payloads runs in <strong>154–165 microseconds p50</strong> (250–316 us p99).</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>What is the exact speed difference between monaa-guard proxy mode and hook mode?</h3>
+              <p>Persistent proxy or MCP mode evaluates rules in <strong>8–12 us p50</strong> and compacts 14.5–39 KiB payloads in <strong>154–165 us p50</strong>, whereas fresh CLI subprocess hooks measure <strong>2.21–2.78 ms</strong> end to end.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why did MONAA retire the older 6–9 us payload compaction figure?</h3>
+              <p>Because our Cycle 11 audit verified <code>154–165 us p50</code> on full multi-kilobyte workloads and refused to carry forward un-reproduced microsecond compaction claims.</p>
+            </div>
+            <div class="faq-item">
+              <h3>When should I use monaa-guard proxy vs. hook commands?</h3>
+              <p>Pair <code>monaa-guard proxy</code> around persistent MCP tool servers with native <code>PreToolUse</code> / <code>PostToolUse</code> shell hooks from <code>monaa-guard setup --project</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Measure Wire Latency on Your Own Workstation</h2>
+            <div class="cli-snippet">
+              <code id="p11Cli">monaa-guard doctor</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p11Cli">Copy Command</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/mcp-tool-schema-token-tax-compact-tdqs/">&larr; Prev: 10 MCP Schema Tax &amp; TDQS</a>
+        <a href="/research/adaptive-reasoning-effort-routing-token-budget/">Next: 12 Adaptive Effort Routing &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

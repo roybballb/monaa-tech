@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
   <title>MONAA Engineering &amp; Benchmark Atlas | Deterministic Input Compaction &amp; Wire-Shield</title>
-  <meta name="description" content="Six reproducible engineering guides and live JSON-RPC 2.0 MCP benchmarks covering 78.3% / 4.60x clean o200k_base token reduction, 3-to-14 turn survival, IPv6 NAT64 SSRF blocking, and 8-12 us wire checks.">
+  <meta name="description" content="Twelve reproducible engineering guides and live JSON-RPC 2.0 MCP benchmarks covering 78.3% / 4.60x clean o200k_base token reduction, 3-to-14 turn survival, IPv6 NAT64 SSRF blocking, and 8-12 us wire checks.">
   <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/research/">
@@ -29,7 +29,7 @@
         "@id": "https://monaa.tech/research/#collection",
         "name": "MONAA Engineering & Benchmark Atlas",
         "url": "https://monaa.tech/research/",
-        "description": "Six technical architecture guides with inline live Streamable HTTP MCP 2026-07-28 verification tests for monaa-guard v0.2.5.",
+        "description": "Twelve technical architecture guides with inline live Streamable HTTP MCP 2026-07-28 verification tests for monaa-guard v0.2.5.",
         "isPartOf": { "@id": "https://monaa.tech/#organization" },
         "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
         "hasPart": [
@@ -38,7 +38,13 @@
           { "@type": "TechArticle", "url": "https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/", "headline": "Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/", "headline": "Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/", "headline": "Surgical Chat-History Eviction vs. Sliding-Window Context Amnesia" },
-          { "@type": "TechArticle", "url": "https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/", "headline": "Zero-Install Mobile and Web MCP URL & GitHub PR Compaction in Volatile RAM" }
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/", "headline": "Zero-Install Mobile and Web MCP URL & GitHub PR Compaction in Volatile RAM" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/", "headline": "Eliminating Cargo.lock (89.78%) and Directory Tree Context Bloat (99.27%)" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/", "headline": "Stopping Cursor, Windsurf & Codex CLI Fast-Request Burn via Local MCP Proxy" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/", "headline": "Zero-Loss Compaction via the 32-Slot Volatile-RAM Line Recovery Ring" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/", "headline": "Cutting MCP Tool Schema Overhead from 6,527 to 4,698 Tokens With Glama TDQS" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/", "headline": "In-Process Microsecond MCP Proxy vs. Millisecond CLI Hook Process Spawn" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/", "headline": "Adaptive Effort Routing & Savings Attribution Without Throttling Hard Reasoning" }
         ]
       },
       {
@@ -55,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
   <link rel="stylesheet" href="/research/research.css">
-  <script src="/research/research.js?v=2" defer></script>
+  <script src="/research/research.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -178,7 +184,7 @@
           <p class="viz-caption">Manifest SHA-256: <code>105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</code> · Reproduce locally with <code>./bench.sh</code>.</p>
         </div>
 
-        <h2>Six Technical Engineering &amp; Benchmark Guides</h2>
+        <h2>Twelve Technical Engineering &amp; Benchmark Guides</h2>
         <ol class="atlas-list">
           <li class="atlas-row">
             <span class="atlas-num">01</span>
@@ -251,6 +257,78 @@
               </div>
             </div>
             <a class="btn btn-secondary btn-small" href="/research/zero-install-mobile-mcp-url-github-pr-compaction/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">07</span>
+            <div>
+              <h2><a href="/research/compact-cargo-lock-package-lock-json-context-bloat/">Eliminating Cargo.lock (89.78%) and Directory Tree Context Bloat (99.27%)</a></h2>
+              <p>How dependency-tree accordion folding strips 64-hex checksums and <code>node_modules/</code> / <code>target/debug/</code> trees while pinning authored <code>src/</code> paths and <code>Cargo.toml</code>.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Dependency-Tree Accordion Lens</span>
+                <span class="atlas-tag">Live Test: 60-Pkg Lockfile + Tree</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/compact-cargo-lock-package-lock-json-context-bloat/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">08</span>
+            <div>
+              <h2><a href="/research/cursor-ide-mcp-context-compaction-setup-guide/">Stopping Cursor, Windsurf &amp; Codex CLI Fast-Request Burn via Local MCP Proxy</a></h2>
+              <p>Zero-key BYOK setup matrix covering <code>.cursor/mcp.json</code>, Windsurf, Codex CLI, Claude Code, and Antigravity with transparent stdio filesystem wrapping.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: IDE BYOK Proxy Pipeline</span>
+                <span class="atlas-tag">Live Test: Diff/Build + 1-Click Config</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/cursor-ide-mcp-context-compaction-setup-guide/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">09</span>
+            <div>
+              <h2><a href="/research/ephemeral-ram-line-recovery-zero-loss-compaction/">Zero-Loss Compaction via the 32-Slot Volatile-RAM Line Recovery Ring</a></h2>
+              <p>Inside <code>EphemeralRecoveryVault</code> (32 slots, 16 MiB cap, pre-spool secret scrubbing, 0 disk writes) and on-demand <code>monaa_recover_lines</code> slicing up to 120 lines.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: 32-Slot Volatile-RAM Ring</span>
+                <span class="atlas-tag">Live Test: Trace Compaction &amp; Anchor Slice</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/ephemeral-ram-line-recovery-zero-loss-compaction/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">10</span>
+            <div>
+              <h2><a href="/research/mcp-tool-schema-token-tax-compact-tdqs/">Cutting MCP Tool Schema Overhead from 6,527 to 4,698 Tokens With Glama TDQS</a></h2>
+              <p>Audit breakdown showing how TDQS schema de-redundancy lifted net Cycle 16D token savings from 57.7% to 63.5% plus <code>--compact-schema</code> (&lt;= 4.5 KB) usage.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Schema-Tax vs. Net Caliper</span>
+                <span class="atlas-tag">Live Test: Live tools/list Byte Verifier</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/mcp-tool-schema-token-tax-compact-tdqs/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">11</span>
+            <div>
+              <h2><a href="/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/">In-Process Microsecond MCP Proxy vs. Millisecond CLI Hook Process Spawn</a></h2>
+              <p>Strict benchmark separation: 8–12 us p50 wire checks and 154–165 us p50 compaction inside persistent proxies versus 2.21–2.78 ms OS process hook startup.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Multi-Surface Latency Caliper</span>
+                <span class="atlas-tag">Live Test: 1,000-Iter monaa_doctor</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/">Read Guide &rarr;</a>
+          </li>
+          <li class="atlas-row">
+            <span class="atlas-num">12</span>
+            <div>
+              <h2><a href="/research/adaptive-reasoning-effort-routing-token-budget/">Adaptive Effort Routing &amp; Savings Attribution Without Throttling Hard Reasoning</a></h2>
+              <p>How bounded O(1) (&lt;= 1,024 B) triage in <code>monaa_route_effort</code> paired with <code>monaa_savings_report</code> reserves 4,096 output tokens whenever security or concurrency rules trigger.</p>
+              <div class="atlas-tags">
+                <span class="atlas-tag">SVG: Effort-Router Decision Fork</span>
+                <span class="atlas-tag">Live Test: 3-Tier Complexity Switch</span>
+              </div>
+            </div>
+            <a class="btn btn-secondary btn-small" href="/research/adaptive-reasoning-effort-routing-token-budget/">Read Guide &rarr;</a>
           </li>
         </ol>
       </div>

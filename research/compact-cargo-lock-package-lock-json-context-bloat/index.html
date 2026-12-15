@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Compact Cargo.lock (89.78%) and Repository Tree Listings (99.27%) | MONAA Research</title>
+  <meta name="description" content="Eliminate 89.78% Cargo.lock checksum bloat and 99.27% node_modules or target directory tree spam while preserving workspace src/ anchors in Pure Safe Rust.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Compact Cargo.lock and Directory Tree Bloat Up to 99.27% Without Losing Workspace Anchors">
+  <meta property="og:description" content="Dependency-tree accordion flattening cuts Cargo.lock by 89.78% (9.79x) and tree dumps by 99.27% (137.20x) while keeping src/ files intact.">
+  <meta property="og:url" content="https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Compact Cargo.lock and Directory Tree Bloat Up to 99.27% Without Losing Workspace Anchors",
+        "description": "Structural dependency-tree accordion compaction for Cargo.lock, package-lock.json, node_modules, and target/ build trees in monaa-guard v0.2.5.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does monaa-guard compact Cargo.lock and package-lock.json files?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In Cycle 16D benchmarks, clean_cargo_lock_sample.lock drops 89.78% in bytes (39,207 B to 4,006 B, 9.79x) and 82.8% in o200k_base tokens while preserving package names and versions." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does directory-tree compaction remove src/ or Cargo.toml paths?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. While node_modules/, target/debug/deps/, and .git/objects/ subtrees collapse 99.27% (18,796 B to 137 B), active source files under src/, tests/, and root manifests stay pinned verbatim." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an agent still query exact checksums or omitted tree entries later?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Under local proxy or stdio MCP mode, monaa-guard spools scrubbed originals into a 32-slot volatile RAM ring buffer so monaa_recover_lines returns exact slices on demand." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Cargo.lock & Tree Compaction", "item": "https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 07 / 12 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Cargo.lock &amp; Tree Compaction</span>
+        </div>
+        <span class="eyebrow">Pillar 07 · Lockfile &amp; Tree Compression</span>
+        <h1>Eliminating Cargo.lock (89.78%) and Directory Tree Context Bloat (99.27%)</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.5</span>
+          <span>Corpus SHA-256: <code>105b97f6...</code></span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>In Cycle 16D deterministic runs, <code>monaa-guard v0.2.5</code> reduces <code>clean_cargo_lock_sample.lock</code> by <strong>89.78%</strong> in bytes (<strong>9.79x</strong>, <code>82.8%</code> <code>o200k_base</code>) and compresses <code>noisy_tree_listing.txt</code> by <strong>99.27%</strong> (<code>18,796 B -&gt; 137 B</code>, <strong>137.20x</strong>) while keeping workspace source paths and manifests pinned.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 07 · DEPENDENCY-TREE ACCORDION LENS (LOCKFILES + NODE_MODULES)</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p7-tree">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p7-tree" data-viz="p7-tree">
+            <svg viewBox="0 0 820 216" width="820" height="216" role="img" aria-label="Dependency-tree accordion lens collapsing Cargo.lock SHA-256 checksums by 89.78% and node_modules plus target build artifacts by 99.27% while preserving src/lib.rs, src/router.rs, and Cargo.toml anchors.">
+              <rect x="16" y="20" width="246" height="176" rx="6" fill="#FDF2F2" stroke="#741822" stroke-width="1.2"/>
+              <text x="28" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#741822">UNFOLDED AGENT READS</text>
+              <text x="28" y="64" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Cargo.lock: 39,207 B</text>
+              <rect x="28" y="72" width="218" height="12" rx="2" fill="#741822" class="svg-bar-x" style="--stagger:0"/>
+              <text x="28" y="102" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">160 checksum + registry URIs</text>
+              <text x="28" y="130" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Tree Dump: 18,796 B</text>
+              <rect x="28" y="138" width="184" height="12" rx="2" fill="#CB171E" class="svg-bar-x" style="--stagger:2"/>
+              <text x="28" y="168" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">node_modules/ · target/debug/</text>
+              <text x="28" y="184" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">.git/objects/ + .rlib blobs</text>
+
+              <path d="M 262 108 L 314 108" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="312,103 322,108 312,113" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="324" y="20" width="194" height="176" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="336" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">ACCORDION LENS</text>
+              <text x="336" y="68" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Strip 64-hex digests</text>
+              <text x="336" y="88" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Fold [[package]] URLs</text>
+              <text x="336" y="114" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3B6DB3">Collapse generated dirs</text>
+              <text x="336" y="140" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Pin src/ &amp; Cargo.toml</text>
+              <text x="336" y="172" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Lockfile drop: <tspan font-weight="600" data-count-to="89.78" data-decimals="2" data-suffix="%">0.00%</tspan></text>
+              <text x="336" y="186" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Tree drop: <tspan font-weight="600" data-count-to="99.27" data-decimals="2" data-suffix="%">0.00%</tspan></text>
+
+              <path d="M 518 108 L 568 108" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="566,103 576,108 566,113" fill="#198754" class="svg-reveal"/>
+
+              <rect x="578" y="20" width="226" height="176" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.3"/>
+              <text x="592" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">COMPACTED MANIFESTS</text>
+              <text x="592" y="64" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Cargo.lock -&gt; 4,006 B</text>
+              <rect x="592" y="72" width="24" height="12" rx="2" fill="#198754" class="svg-bar-x" style="--stagger:4"/>
+              <text x="592" y="102" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">Tree -&gt; 137 B (137.20x)</text>
+              <rect x="592" y="110" width="6" height="12" rx="2" fill="#198754" class="svg-bar-x" style="--stagger:5"/>
+              <text x="592" y="142" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141413">Anchored Workspace:</text>
+              <text x="592" y="160" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">./Cargo.toml</text>
+              <text x="592" y="176" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">./src/lib.rs · src/router.rs</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 07: Structural flattening removes SHA-256 digest noise and build directory subtrees while preserving semantic dependency versions and authored code paths.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p7-lockfile-tree" aria-label="Live Lockfile and Tree Compaction Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Compact Cargo.lock + Directory Tree (/mcp)</h2>
+            <span class="wire-bench-meta">Runs <code>monaa_compact_payload</code> on https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Compact 60-Package Lockfile + Tree (/mcp)</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Byte Drop</span>
+              <span class="wire-metric-val tabular" data-m="1">--%</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Tokens Saved</span>
+              <span class="wire-metric-val tabular" data-m="2">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Output Size</span>
+              <span class="wire-metric-val tabular" data-m="3">-- B</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Click to flatten a 60-package synthetic Cargo.lock v4 plus 180 noisy node_modules, target/debug/deps, and .git/objects lines while retaining ./src/lib.rs and ./Cargo.toml.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why One Stray Tree Command Ruins an Agent Session</h2>
+          <p>When a coding agent runs <code>find .</code> without pruning rules or reads <code>Cargo.lock</code> / <code>package-lock.json</code> to verify a dependency version, raw filesystem output overwhelms prompt budgets with high-entropy SHA-256 hex strings, <code>registry+https://github.com/rust-lang/crates.io-index</code> lines, and thousands of <code>node_modules/</code> or <code>target/debug/deps/*.rlib</code> entries.</p>
+          <p>Because SHA-256 checksums and randomized temp filenames split poorly under BPE tokenizers like <code>o200k_base</code>, a single 39 KB lockfile burns roughly ten thousand tokens across the opening turn and every subsequent replay turn.</p>
+
+          <h2>Exact Cycle 16D Lockfile &amp; Tree Compression Results</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pinned Corpus Fixture</th>
+                  <th class="num">Raw Bytes</th>
+                  <th class="num">Compacted</th>
+                  <th class="num">Byte Drop</th>
+                  <th class="num">Ratio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>clean_cargo_lock_sample.lock</code> (160 pkgs)</td>
+                  <td class="num">39,207 B</td>
+                  <td class="num">4,006 B</td>
+                  <td class="num">89.78%</td>
+                  <td class="num">9.79x</td>
+                </tr>
+                <tr>
+                  <td><code>noisy_tree_listing.txt</code> (480 bloat nodes)</td>
+                  <td class="num">18,796 B</td>
+                  <td class="num">137 B</td>
+                  <td class="num">99.27%</td>
+                  <td class="num">137.20x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Importantly, authored files—<code>./Cargo.toml</code>, <code>./src/lib.rs</code>, and <code>./src/router.rs</code>—remain verbatim in the compacted directory view so the model never loses navigation landmarks when refactoring across crates.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>How much does monaa-guard compact Cargo.lock and package-lock.json files?</h3>
+              <p>On the pinned Cycle 16D manifest, <code>clean_cargo_lock_sample.lock</code> drops <strong>89.78%</strong> in bytes (<strong>9.79x</strong>, <code>39,207 B -&gt; 4,006 B</code>) and <strong>82.8%</strong> in <code>o200k_base</code> tokens.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does directory-tree compaction remove src/ or Cargo.toml paths?</h3>
+              <p>No. Generated folders such as <code>node_modules/</code>, <code>target/debug/deps/</code>, and <code>.git/objects/</code> collapse into single summary counts while source paths under <code>src/</code> and manifests stay pinned verbatim.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Can an agent still query exact checksums or omitted tree entries later?</h3>
+              <p>Yes. Under local proxy or stdio MCP mode, <code>monaa-guard</code> keeps pre-compaction payloads in a 32-slot volatile RAM ring buffer retrievable via <code>monaa_recover_lines</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Stop Lockfiles from Flooding Your Local Agent</h2>
+            <div class="cli-snippet">
+              <code id="p7Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p7Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/zero-install-mobile-mcp-url-github-pr-compaction/">&larr; Prev: 06 Zero-Install Mobile MCP</a>
+        <a href="/research/cursor-ide-mcp-context-compaction-setup-guide/">Next: 08 Cursor &amp; IDE MCP Setup &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

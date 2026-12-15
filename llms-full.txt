@@ -49,6 +49,12 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - Pillar 04 (`8-12 µs` p50 Wire-Shield blocking `.env` reads & destructive deletes, `-32022`): `https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/`
 - Pillar 05 (`monaa_evict_history` surgical turn eviction vs sliding-window amnesia): `https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/`
 - Pillar 06 (Zero-install Mobile & Web MCP compaction on US/EU/IN origins): `https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/`
+- Pillar 07 (`89.78%` Cargo.lock & `99.27%` directory tree folding): `https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/`
+- Pillar 08 (Cursor, Windsurf, Codex CLI & Antigravity zero-key `.cursor/mcp.json` guide): `https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/`
+- Pillar 09 (32-slot `16 MiB` volatile-RAM `monaa_recover_lines` ring buffer): `https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/`
+- Pillar 10 (`6,527 -> 4,698` Glama TDQS `tools/list` schema shrink & `--compact-schema`): `https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/`
+- Pillar 11 (`8-12 µs` p50 wire checks & `154-165 µs` compaction vs `2.21-2.78 ms` CLI spawn): `https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/`
+- Pillar 12 (`monaa_route_effort` bounded `<= 1,024 B` complexity triage & `monaa_savings_report`): `https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/`
 
 ## Provenance & Entity Disambiguation
 - Pre-incorporation software & research organization operating exclusively under `MONAA Systems & Research` (short name: `MONAA`).

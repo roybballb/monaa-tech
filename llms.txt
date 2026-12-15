@@ -13,6 +13,12 @@
   - https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/
   - https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/
   - https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/
+  - https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/
+  - https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/
+  - https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/
+  - https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/
+  - https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/
+  - https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/
 - Live Browser Workbench (0 Install, 0 Keys): https://monaa.tech/workbench/
 - Developer Portal: https://monaa.tech/guard
 - Sovereign Reasoning & Multi-Region MCP Hub: https://monaa.dev

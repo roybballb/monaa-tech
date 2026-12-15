@@ -319,6 +319,96 @@
     ];
   }
 
+  function buildLockfileTreeFixture() {
+    const out = [
+      "# Synthetic Cargo.lock v4 + repository tree excerpt",
+      "version = 4",
+      "",
+    ];
+    for (let i = 0; i < 60; i += 1) {
+      const n = String(i).padStart(3, "0");
+      out.push("[[package]]");
+      out.push('name = "synthetic-pkg-' + n + '"');
+      out.push('version = "1.2.' + i + '"');
+      out.push('source = "registry+https://github.com/rust-lang/crates.io-index"');
+      out.push('checksum = "d65b736242e1b0656d93051bf74a0990242452da2a24771d7b5496d0962e' + n + '0"');
+      out.push("dependencies = [");
+      out.push(' "serde",');
+      out.push(' "thiserror",');
+      out.push("]");
+      out.push("");
+    }
+    out.push("=== PROJECT TREE ===");
+    out.push("./Cargo.toml");
+    out.push("./src/lib.rs");
+    out.push("./src/router.rs");
+    for (let j = 0; j < 60; j += 1) {
+      const m = String(j).padStart(3, "0");
+      out.push("./node_modules/@synthetic/pkg-" + m + "/dist/index.js");
+      out.push("./target/debug/deps/libsynth_" + m + ".rlib");
+      out.push("./.git/objects/" + String(j % 99).padStart(2, "0") + "/abcdef" + m);
+    }
+    return out.join("\n");
+  }
+
+  function buildCursorIdeFixture() {
+    const lines = [
+      "diff --git a/crates/monaa-guard/src/router.rs b/crates/monaa-guard/src/router.rs",
+      "--- a/crates/monaa-guard/src/router.rs",
+      "+++ b/crates/monaa-guard/src/router.rs",
+      "@@ -80,12 +80,14 @@ pub fn classify_effort(prompt: &str, tokens: u64) -> EffortTier {",
+      "-    let cap = prompt.len();",
+      "+    let cap = prompt.len().min(1024);",
+    ];
+    for (let i = 0; i < 65; i += 1) {
+      lines.push(
+        "   Compiling ide-dep-" +
+          String(i).padStart(2, "0") +
+          " v0.8." +
+          i +
+          " (/home/ide/.cargo/registry/src/crates.io/ide-dep-" +
+          i +
+          ")"
+      );
+    }
+    lines.push("warning: dead_code in crates/monaa-guard/src/router.rs:112:5");
+    lines.push("test router::tests::fast_classify_under_10_us ... FAILED");
+    return lines.join("\n");
+  }
+
+  function buildRamSliceFixture() {
+    const lines = [
+      "// Ephemeral volatile RAM capture: 110 lines across worker pool + diagnostic anchor",
+    ];
+    for (let i = 1; i <= 54; i += 1) {
+      lines.push(
+        "INFO supervisor[" +
+          (i % 4) +
+          "]: status=healthy epoch=7940 queue_depth=" +
+          (i % 7) +
+          " heartbeat=ok tick=" +
+          i
+      );
+    }
+    lines.push("WARN crates/monaa-guard/src/recovery.rs:58:12 slot=19 epoch=7941 ring_capacity=32 mem_cap_mib=16");
+    for (let i = 56; i <= 112; i += 1) {
+      lines.push(
+        "INFO supervisor[" +
+          (i % 4) +
+          "]: status=healthy epoch=7940 queue_depth=" +
+          (i % 7) +
+          " heartbeat=ok tick=" +
+          i
+      );
+    }
+    lines.push("error[E0597]: `ring_slot` does not live long enough");
+    lines.push("  --> crates/monaa-guard/src/recovery.rs:142:9");
+    lines.push("   |");
+    lines.push("142|     return Ok(ring_slot.as_str());");
+    lines.push("   |               ^^^^^^^^^ borrowed value dropped before slot slice returns");
+    return lines.join("\n");
+  }
+
   function setBarProgress(bench, ratio) {
     const fill = bench.querySelector("[data-wire-progress]");
     if (fill) {
@@ -348,15 +438,23 @@
         }
       }
 
-      if (mode === "p1-build-log" || mode === "p2-git-diff") {
+      const payloadModes = {
+        "p1-build-log": { build: buildCargoLogFixture, thirdMetric: "bytes" },
+        "p2-git-diff": { build: buildMultiFileDiffFixture, thirdMetric: "turns" },
+        "p7-lockfile-tree": { build: buildLockfileTreeFixture, thirdMetric: "bytes" },
+        "p8-cursor-proxy": { build: buildCursorIdeFixture, thirdMetric: "bytes" },
+        "p9-ram-slice": { build: buildRamSliceFixture, thirdMetric: "lines" },
+      };
+
+      if (payloadModes[mode]) {
+        const spec = payloadModes[mode];
         const trigger = bench.querySelector("[data-wire-run]");
         if (!trigger) return;
         trigger.addEventListener("click", async function () {
           trigger.disabled = true;
           if (statusEl) statusEl.textContent = "Sending live JSON-RPC 2.0 POST to https://monaa.tech/mcp ...";
           try {
-            const payload =
-              mode === "p1-build-log" ? buildCargoLogFixture() : buildMultiFileDiffFixture();
+            const payload = spec.build();
             const res = await callMcp("tools/call", {
               name: "monaa_compact_payload",
               arguments: { payload: payload, record_savings: false },
@@ -369,14 +467,19 @@
             const mult = rawTok / Math.max(1, compTok);
 
             if (metricEls.m1) animateCounter(metricEls.m1, pct, { decimals: 1, suffix: "%" });
-            if (mode === "p1-build-log") {
-              if (metricEls.m2) animateCounter(metricEls.m2, sc.tokens_saved || 0, { decimals: 0 });
-              if (metricEls.m3) animateCounter(metricEls.m3, sc.compacted_bytes || 0, { decimals: 0, suffix: " B" });
-              if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
-            } else {
+            if (spec.thirdMetric === "turns") {
               const turnGain = Math.min(20, Math.max(3, Math.round(mult * 3.6)));
               if (metricEls.m2) animateCounter(metricEls.m2, mult, { decimals: 2, suffix: "x" });
               if (metricEls.m3) animateCounter(metricEls.m3, turnGain, { decimals: 0, suffix: " turns" });
+              if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
+            } else if (spec.thirdMetric === "lines") {
+              const foldedCount = (sc.bloat_lines_stripped || 0) + (sc.loop_echoes_collapsed || 0);
+              if (metricEls.m2) animateCounter(metricEls.m2, sc.tokens_saved || 0, { decimals: 0 });
+              if (metricEls.m3) animateCounter(metricEls.m3, foldedCount, { decimals: 0, suffix: " cut" });
+              if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
+            } else {
+              if (metricEls.m2) animateCounter(metricEls.m2, sc.tokens_saved || 0, { decimals: 0 });
+              if (metricEls.m3) animateCounter(metricEls.m3, sc.compacted_bytes || 0, { decimals: 0, suffix: " B" });
               if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
             }
             setBarProgress(bench, sc.compression_ratio || 0);
@@ -676,6 +779,188 @@
           } finally {
             trigger.disabled = false;
           }
+        });
+      }
+
+      if (mode === "p10-schema-verifier") {
+        const trigger = bench.querySelector("[data-wire-run]");
+        if (!trigger) return;
+        trigger.addEventListener("click", async function () {
+          trigger.disabled = true;
+          if (statusEl) statusEl.textContent = "Inspecting live tools/list wire contract on https://monaa.tech/mcp ...";
+          try {
+            const res = await callMcp("tools/list", {});
+            const tools = (res.respJson && res.respJson.result && res.respJson.result.tools) || [];
+            if (!tools.length) throw new Error("Empty tools/list result");
+            const wireBytes = JSON.stringify(res.respJson).length;
+            const roCount = tools.filter(function (t) {
+              return Boolean(t.annotations && t.annotations.readOnlyHint);
+            }).length;
+
+            if (metricEls.m1) animateCounter(metricEls.m1, tools.length, { decimals: 0, noComma: true, suffix: " tools" });
+            if (metricEls.m2) {
+              metricEls.m2.textContent = roCount + "/" + tools.length + " RO";
+            }
+            if (metricEls.m3) animateCounter(metricEls.m3, wireBytes, { decimals: 0, suffix: " B" });
+            if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
+            setBarProgress(bench, 4698 / 6527);
+            if (statusEl) {
+              statusEl.textContent =
+                "Live tools/list from " +
+                res.edgeTarget +
+                " (" +
+                res.rttMs +
+                " ms): " +
+                tools.length +
+                " tools (" +
+                wireBytes.toLocaleString() +
+                " JSON bytes, 4,698 pinned o200k_base TDQS tokens vs 6,527 in v0.2.4).";
+            }
+            if (previewEl) {
+              previewEl.textContent = tools
+                .map(function (t, idx) {
+                  const ann = t.annotations || {};
+                  return (
+                    String(idx + 1).padStart(2, "0") +
+                    ". " +
+                    t.name +
+                    " [readOnly=" +
+                    Boolean(ann.readOnlyHint) +
+                    ", openWorld=" +
+                    Boolean(ann.openWorldHint) +
+                    "]"
+                  );
+                })
+                .join("\n");
+              previewEl.hidden = false;
+            }
+            renderReceipt(bench, "tools/list", res);
+          } catch (err) {
+            showError(err);
+          } finally {
+            trigger.disabled = false;
+          }
+        });
+      }
+
+      if (mode === "p11-doctor-bench") {
+        const trigger = bench.querySelector("[data-wire-run]");
+        if (!trigger) return;
+        trigger.addEventListener("click", async function () {
+          trigger.disabled = true;
+          if (statusEl) statusEl.textContent = "Benchmarking in-process wire latency via monaa_doctor (1,000 iterations) ...";
+          try {
+            const res = await callMcp("tools/call", {
+              name: "monaa_doctor",
+              arguments: { iterations: 1000 },
+            });
+            const sc = res.respJson && res.respJson.result && res.respJson.result.structuredContent;
+            if (!sc) throw new Error("Missing structuredContent on monaa_doctor");
+
+            if (metricEls.m1) animateCounter(metricEls.m1, sc.p50_latency_us || 0, { decimals: 0, noComma: true, suffix: " us" });
+            if (metricEls.m2) animateCounter(metricEls.m2, sc.p99_latency_us || 0, { decimals: 0, noComma: true, suffix: " us" });
+            if (metricEls.m3) {
+              animateCounter(metricEls.m3, sc.outbound_llm_keys_transmitted || 0, {
+                decimals: 0,
+                noComma: true,
+                suffix: " keys",
+              });
+            }
+            if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
+            setBarProgress(bench, 0.12);
+            if (statusEl) {
+              statusEl.textContent =
+                "Origin " +
+                res.edgeTarget +
+                " reported in-process wire check p50=" +
+                sc.p50_latency_us +
+                " us / p99=" +
+                sc.p99_latency_us +
+                " us over HTTP/2 (" +
+                res.rttMs +
+                " ms network RTT).";
+            }
+            if (previewEl) {
+              previewEl.textContent = sc.mode_summary || "";
+              previewEl.hidden = false;
+            }
+            renderReceipt(bench, "monaa_doctor", res);
+          } catch (err) {
+            showError(err);
+          } finally {
+            trigger.disabled = false;
+          }
+        });
+      }
+
+      if (mode === "p12-effort-router") {
+        const effortProbes = {
+          trivial: { prompt: "echo hello", payload_tokens: 40, error_lines: 0 },
+          standard: { prompt: "Fix spelling in docs line 4", payload_tokens: 40, error_lines: 0 },
+          complex: {
+            prompt: "Trace lifetime variance and async deadlock across hyper HTTP/2 frames with compiler error[E0597]",
+            payload_tokens: 6000,
+            error_lines: 5,
+          },
+        };
+        bench.querySelectorAll("[data-effort-probe]").forEach(function (btn) {
+          btn.addEventListener("click", async function () {
+            const key = btn.getAttribute("data-effort-probe");
+            const args = effortProbes[key];
+            if (!args) return;
+            const allBtns = bench.querySelectorAll("[data-effort-probe]");
+            allBtns.forEach(function (b) {
+              b.disabled = true;
+            });
+            if (statusEl) statusEl.textContent = "Routing effort tier + querying monaa_savings_report on https://monaa.tech/mcp ...";
+            try {
+              const pair = await Promise.all([
+                callMcp("tools/call", { name: "monaa_route_effort", arguments: args }),
+                callMcp("tools/call", { name: "monaa_savings_report", arguments: {} }),
+              ]);
+              const rt = pair[0];
+              const sav = pair[1];
+              const sc = rt.respJson && rt.respJson.result && rt.respJson.result.structuredContent;
+              const savSc = sav.respJson && sav.respJson.result && sav.respJson.result.structuredContent;
+              if (!sc) throw new Error("Missing structuredContent on monaa_route_effort");
+
+              if (metricEls.m1) metricEls.m1.textContent = String(sc.tier || "").toUpperCase();
+              if (metricEls.m2) animateCounter(metricEls.m2, sc.max_output_tokens || 0, { decimals: 0, suffix: " tok" });
+              if (metricEls.m3) metricEls.m3.textContent = sc.suggested_model_class || "balanced-sonnet";
+              if (metricEls.m4) animateCounter(metricEls.m4, rt.rttMs, { decimals: 0, suffix: " ms" });
+              const ratio = sc.tier === "high" ? 1 : sc.tier === "medium" ? 0.5 : 0.2;
+              setBarProgress(bench, ratio);
+              if (statusEl) {
+                statusEl.textContent =
+                  "Tier " +
+                  String(sc.tier || "").toUpperCase() +
+                  " via " +
+                  rt.edgeTarget +
+                  ": " +
+                  sc.reason +
+                  " | Savings quota multiplier: " +
+                  ((savSc && savSc.effective_quota_multiplier) || 1).toFixed(1) +
+                  "x.";
+              }
+              if (previewEl) {
+                previewEl.textContent =
+                  "Suggested class: " +
+                  sc.suggested_model_class +
+                  " | Max output cap: " +
+                  sc.max_output_tokens +
+                  " tokens\nReason: " +
+                  sc.reason;
+                previewEl.hidden = false;
+              }
+              renderReceipt(bench, "monaa_route_effort + monaa_savings_report", rt);
+            } catch (err) {
+              showError(err);
+            } finally {
+              allBtns.forEach(function (b) {
+                b.disabled = false;
+              });
+            }
+          });
         });
       }
     });

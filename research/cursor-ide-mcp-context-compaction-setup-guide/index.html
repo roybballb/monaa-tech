@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Cursor, Windsurf &amp; Codex CLI MCP Context Compaction Setup Guide | MONAA Research</title>
+  <meta name="description" content="Stop burning fast requests in Cursor, Windsurf, Codex CLI, and Antigravity with zero-key BYOK .cursor/mcp.json wrapping in monaa-guard v0.2.5.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cursor, Windsurf &amp; Codex CLI MCP Compaction Setup Guide">
+  <meta property="og:description" content="Copy-paste .cursor/mcp.json and local stdio proxy configurations cutting 78.3% clean tokens and blocking .env leaks in 8-12 us with zero API keys sent.">
+  <meta property="og:url" content="https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Cursor, Windsurf, and Codex CLI MCP Context Compaction Setup Guide",
+        "description": "How to wire monaa-guard v0.2.5 as a transparent stdio proxy or Streamable HTTP MCP endpoint inside Cursor, Windsurf, Codex CLI, Claude Code, and Antigravity.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Intermediate"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does monaa-guard ever transmit Cursor or OpenAI/Anthropic API keys?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. monaa-guard is 100% BYOK: your model provider keys never leave your workstation (outbound_llm_keys_transmitted = 0 in monaa_doctor)." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I auto-configure Cursor, Windsurf, Codex CLI, and Claude Code at once?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Run monaa-guard setup --project (or add .cursor/mcp.json directly) to wrap upstream filesystem MCP servers and wire PreToolUse and PostToolUse hooks." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Cursor connect directly without installing the Rust binary first?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add https://monaa.tech/mcp in .cursor/mcp.json for instant Streamable HTTP access to all 11 read-only compaction and firewall tools." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Cursor & IDE MCP Setup", "item": "https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 08 / 12 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Cursor &amp; IDE MCP Setup</span>
+        </div>
+        <span class="eyebrow">Pillar 08 · IDE Integration &amp; Zero-Key BYOK</span>
+        <h1>Stopping Cursor, Windsurf &amp; Codex CLI Fast-Request Burn via Local MCP Proxy</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.5</span>
+          <span>Config: <code>.cursor/mcp.json</code></span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>Wrapping filesystem and workspace MCP tools inside <code>monaa-guard v0.2.5</code> cuts IDE tool-return token burn by <strong>78.3% clean / 98.67% logs</strong> while keeping <strong>100% BYOK API keys local</strong> (<code>0</code> keys transmitted). Copy one <code>.cursor/mcp.json</code> block or wire <code>https://monaa.tech/mcp</code> for instant setup.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 08 · IDE CLIENT -&gt; MONAA-GUARD BYOK COMPACTION &amp; SHIELD PIPELINE</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p8-ide">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p8-ide" data-viz="p8-ide">
+            <svg viewBox="0 0 820 206" width="820" height="206" role="img" aria-label="IDE integration circuit routing Cursor, Windsurf, or Codex CLI tool calls through monaa-guard proxy in volatile RAM with zero LLM key transmission before returning compacted workspace diffs to the IDE model window.">
+              <rect x="16" y="28" width="210" height="150" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="30" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">IDE WORKSPACE AGENT</text>
+              <text x="30" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Cursor (.cursor/mcp.json)</text>
+              <text x="30" y="98" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Windsurf · Codex CLI</text>
+              <text x="30" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4945">Antigravity · Claude Code</text>
+              <text x="30" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#3B6DB3">Keys remain 100% BYOK</text>
+
+              <path d="M 226 103 L 274 103" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="272,98 282,103 272,108" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="284" y="28" width="256" height="150" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="298" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">MONAA-GUARD LOCAL PROXY</text>
+              <text x="298" y="78" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">1. Wire-Shield Check: <tspan font-weight="600" data-count-to="10" data-suffix=" us">0 us</tspan></text>
+              <text x="298" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">2. Run Upstream FS / Git Tool</text>
+              <text x="298" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">3. Fold Bloat (<tspan font-weight="600" data-count-to="78.3" data-decimals="1" data-suffix="%">0.0%</tspan> cut)</text>
+              <text x="298" y="148" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">Outbound Keys Sent: <tspan font-weight="600">0</tspan></text>
+
+              <path d="M 540 103 L 586 103" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="584,98 594,103 584,108" fill="#198754" class="svg-reveal"/>
+
+              <rect x="596" y="28" width="208" height="150" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.3"/>
+              <text x="610" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">AGENT CONTEXT SAFE</text>
+              <text x="610" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#141413">Clean Return &lt;= 8k tok</text>
+              <text x="610" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">Zero fast-request bloat</text>
+              <text x="610" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">Errors + diffs intact</text>
+              <text x="610" y="148" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0F5132">Telemetry: Default OFF</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 08: Transparent stdio wrapping filters upstream tool outputs before Cursor or Codex CLI serializes them into your billed prompt transcript.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p8-cursor-proxy" aria-label="Live IDE Payload Test and Cursor Config Copy">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Compact IDE Diff + Build Stream (/mcp)</h2>
+            <span class="wire-bench-meta">Simulates wrapped upstream IDE tool return via <code>monaa_compact_payload</code></span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Simulate IDE Diff + Log Return (/mcp)</button>
+            <button type="button" class="btn btn-secondary" data-copy-target="cursorMcpSnippet">Copy .cursor/mcp.json</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Reduction</span>
+              <span class="wire-metric-val tabular" data-m="1">--%</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Tokens Saved</span>
+              <span class="wire-metric-val tabular" data-m="2">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Compacted Size</span>
+              <span class="wire-metric-val tabular" data-m="3">-- B</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Click above to compact a mixed router.rs diff and 65-line Cargo compile stream before an IDE agent ingests it.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Ready-to-Paste Configs for Every Terminal &amp; IDE Agent</h2>
+          <p>Why do fast requests evaporate inside Cursor Composer and Codex CLI? Every shell command and directory scan injects noisy compiler progress and dependency blobs straight into the conversation window, multiplying context replay cost across turns.</p>
+          <p>Drop this exact JSON into <code>.cursor/mcp.json</code> (or Windsurf <code>mcp_config.json</code>) to combine hosted <code>https://monaa.tech/mcp</code> tooling with local filesystem wrapping:</p>
+          <pre class="wire-preview" id="cursorMcpSnippet">{
+  "mcpServers": {
+    "monaa-guard": {
+      "url": "https://monaa.tech/mcp"
+    },
+    "guarded-tools": {
+      "command": "monaa-guard",
+      "args": [
+        "proxy", "--",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "."
+      ]
+    }
+  }
+}</pre>
+
+          <h2>Multi-Client Matrix (v0.2.5)</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>IDE / CLI Client</th>
+                  <th>Config Location</th>
+                  <th>Setup Command</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cursor</strong></td>
+                  <td><code>.cursor/mcp.json</code></td>
+                  <td><code>monaa-guard setup --project</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Windsurf</strong></td>
+                  <td><code>~/.codeium/windsurf/mcp_config.json</code></td>
+                  <td><code>monaa-guard setup --project</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Codex CLI</strong></td>
+                  <td><code>~/.codex/config.toml</code></td>
+                  <td><code>url = "https://monaa.tech/mcp"</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Code</strong></td>
+                  <td><code>.mcp.json</code> + <code>.claude/settings.json</code></td>
+                  <td><code>claude mcp add --transport http monaa-guard https://monaa.tech/mcp</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Antigravity</strong></td>
+                  <td><code>~/.gemini/config/mcp_config.json</code></td>
+                  <td><code>"serverUrl": "https://monaa.tech/mcp"</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Does monaa-guard ever transmit Cursor or OpenAI/Anthropic API keys?</h3>
+              <p>Never. All compaction runs locally or in stateless zero-key RAM (<code>outbound_llm_keys_transmitted: 0</code>), and your IDE talks straight to your chosen model provider.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How do I verify everything is wired properly after setup?</h3>
+              <p>Run <code>monaa-guard doctor</code> and <code>monaa-guard savings</code> locally to inspect in-process latency and live token savings.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Can Cursor connect directly without installing the Rust binary first?</h3>
+              <p>Yes. Add <code>"url": "https://monaa.tech/mcp"</code> inside <code>.cursor/mcp.json</code> for immediate Streamable HTTP access to all 11 read-only tools.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Install Local IDE Proxy + Hooks in 10 Seconds</h2>
+            <div class="cli-snippet">
+              <code id="p8Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p8Cli">Copy CLI</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/compact-cargo-lock-package-lock-json-context-bloat/">&larr; Prev: 07 Cargo.lock &amp; Tree Compaction</a>
+        <a href="/research/ephemeral-ram-line-recovery-zero-loss-compaction/">Next: 09 Volatile RAM Recovery &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

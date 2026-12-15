@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Ephemeral Volatile-RAM Line Recovery (32-Slot Ring Buffer) | MONAA Research</title>
+  <meta name="description" content="Zero-loss compaction using monaa_recover_lines and a 32-slot, 16 MiB pure volatile-RAM VecDeque ring buffer with pre-spool secret scrubbing and zero disk writes.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zero-Loss Context Compaction via 32-Slot Volatile-RAM Line Recovery">
+  <meta property="og:description" content="How EphemeralRecoveryVault spools scrubbed payloads strictly in RAM (32 slots, 16 MiB cap, 0 disk writes) for on-demand monaa_recover_lines slicing.">
+  <meta property="og:url" content="https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Zero-Loss Context Compaction via 32-Slot Volatile-RAM Line Recovery",
+        "description": "Inside EphemeralRecoveryVault and monaa_recover_lines: 32-slot 16 MiB FIFO RAM ring, secret scrubbing before spool, 120-line page cap, and zero disk persistence.",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does monaa-guard ever write compacted tool outputs to disk for recovery?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. EphemeralRecoveryVault lives strictly inside an in-memory Rust VecDeque capped at 32 slots and 16 MiB total, vanishing immediately when the process exits." }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if the original payload contained secrets before recovery?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Secrets matching token, env, or PEM patterns are replaced with [REDACTED_BY_MONAA_GUARD] before entering RAM, so monaa_recover_lines never re-exposes raw credentials." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the hosted stateless https://monaa.tech/mcp endpoint omit persistent recovery slots?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Shared multi-tenant HTTP servers intentionally pass vault=None during monaa_compact_payload so zero user payload bytes persist across requests in shared server memory." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Volatile-RAM Line Recovery", "item": "https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 09 / 12 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Volatile-RAM Line Recovery</span>
+        </div>
+        <span class="eyebrow">Pillar 09 · Zero-Loss Ephemeral Memory</span>
+        <h1>Zero-Loss Compaction via the 32-Slot Volatile-RAM Line Recovery Ring</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span><code>EphemeralRecoveryVault</code></span>
+          <span>Tool: <code>monaa_recover_lines</code></span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p>Local <code>monaa-guard</code> proxy sessions scrub inline secrets into a pure volatile-RAM <code>VecDeque</code> ring capped at <strong>32 slots</strong> and <strong>16 MiB</strong> (<code>0</code> disk writes), letting agents pull exact omitted slices up to <strong>120 lines</strong> via <code>monaa_recover_lines</code> while hosted HTTP enforces zero multi-tenant RAM retention.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 09 · 32-SLOT VOLATILE-RAM RING BUFFER (0 DISK WRITES)</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p9-ring">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p9-ring" data-viz="p9-ring">
+            <svg viewBox="0 0 820 218" width="820" height="218" role="img" aria-label="32-slot volatile RAM ring buffer flow: raw payload passes pre-spool secret scrubbing into a bounded FIFO VecDeque (max 32 slots, 16 MiB total), while monaa_recover_lines retrieves up to 120 matching lines via contains or start_line without disk persistence.">
+              <rect x="16" y="22" width="192" height="174" rx="6" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.2"/>
+              <text x="28" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">1. PRE-SPOOL SCRUBBER</text>
+              <text x="28" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Tokens / PEM / env masked:</text>
+              <rect x="28" y="80" width="168" height="28" rx="4" fill="#FDF2F2" stroke="#CB171E" stroke-width="1"/>
+              <text x="36" y="98" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#741822">[REDACTED_BY_MONAA_GUARD]</text>
+              <text x="28" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">compactor shrinks chat view</text>
+              <text x="28" y="150" font-family="JetBrains Mono, monospace" font-size="10" fill="#3B6DB3">Emits _meta.recovery_id</text>
+              <text x="28" y="178" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Disk I/O calls: <tspan font-weight="600">0</tspan></text>
+
+              <path d="M 208 108 L 248 108" fill="none" stroke="#3B6DB3" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="246,103 256,108 246,113" fill="#3B6DB3" class="svg-reveal"/>
+
+              <rect x="258" y="22" width="286" height="174" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="272" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">2. VOLATILE RAM RING (VecDeque)</text>
+              <text x="272" y="64" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">FIFO eviction at <tspan font-weight="600" data-count-to="32">0</tspan> slots or <tspan font-weight="600" data-count-to="16" data-suffix=" MiB">0 MiB</tspan></text>
+              <!-- Ring slots grid -->
+              <rect x="274" y="80" width="26" height="22" rx="3" fill="#FFFFFF" stroke="#3B6DB3"/>
+              <text x="279" y="95" font-family="JetBrains Mono, monospace" font-size="9" fill="#141413">01</text>
+              <rect x="306" y="80" width="26" height="22" rx="3" fill="#FFFFFF" stroke="#3B6DB3"/>
+              <text x="311" y="95" font-family="JetBrains Mono, monospace" font-size="9" fill="#141413">02</text>
+              <rect x="338" y="80" width="26" height="22" rx="3" fill="#FFFFFF" stroke="#3B6DB3"/>
+              <text x="343" y="95" font-family="JetBrains Mono, monospace" font-size="9" fill="#141413">03</text>
+              <rect x="370" y="80" width="54" height="22" rx="3" fill="#3B6DB3"/>
+              <text x="377" y="95" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#FFFFFF">rec_19</text>
+              <rect x="430" y="80" width="38" height="22" rx="3" fill="#FFFFFF" stroke="#3B6DB3"/>
+              <text x="439" y="95" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4945">..</text>
+              <rect x="474" y="80" width="54" height="22" rx="3" fill="#FFFFFF" stroke="#3B6DB3"/>
+              <text x="480" y="95" font-family="JetBrains Mono, monospace" font-size="9" fill="#141413">Slot32</text>
+              <text x="272" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">Local proxy/stdio: Active RAM ring</text>
+              <text x="272" y="150" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">Shared HTTP Edge: vault=None</text>
+              <text x="272" y="176" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Zero tempfiles · Zero SQLite state</text>
+
+              <path d="M 544 108 L 584 108" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
+              <polygon points="582,103 592,108 582,113" fill="#198754" class="svg-reveal"/>
+
+              <rect x="594" y="22" width="210" height="174" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.3"/>
+              <text x="608" y="44" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">3. TARGETED SLICE PULL</text>
+              <text x="608" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">monaa_recover_lines</text>
+              <text x="608" y="90" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">contains: "epoch=7941"</text>
+              <text x="608" y="110" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">default: <tspan font-weight="600">60</tspan> lines</text>
+              <text x="608" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">hard cap: <tspan font-weight="600" data-count-to="120">0</tspan> lines</text>
+              <text x="608" y="160" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">has_more + next_start_line</text>
+              <text x="608" y="178" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">pagination built in</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 09: In-memory storage bounds guarantee predictable RAM ceilings while pre-spool scrubbing ensures line recovery never leaks redacted credentials.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p9-ram-slice" aria-label="Live Compaction and Anchor Slice Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Compact 117-Line Trace &amp; Inspect Retained Slice (/mcp)</h2>
+            <span class="wire-bench-meta">Runs <code>monaa_compact_payload</code> on https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-wire-run>Compact Trace &amp; Extract Anchor Slice (/mcp)</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Reduction</span>
+              <span class="wire-metric-val tabular" data-m="1">--%</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Tokens Saved</span>
+              <span class="wire-metric-val tabular" data-m="2">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Bloat Cut</span>
+              <span class="wire-metric-val tabular" data-m="3">-- cut</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Click above to strip 112 noisy supervisor heartbeats while verifying the buried recovery.rs anchor and E0597 failure remain directly readable in the returned slice.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Why Lossy Summarization Breaks Code Forensics</h2>
+          <p>Traditional prompt-compression tricks summarize long logs with a second LLM call. When the model later needs one buried flag, version hash, or line 267 config token that the summarizer discarded, the information is gone forever—forcing the agent to re-run expensive builds or hallucinate identifiers.</p>
+          <p><code>monaa-guard</code> solves this deterministically across two complementary surfaces:</p>
+          <ul>
+            <li><strong>First-Pass Anchor Preservation:</strong> Path anchors (<code>crates/.../*.rs:line:col</code>), warnings, stack traces, and compiler diagnostics bypass compaction verbatim so 95%+ of debugging questions never require a second tool call.</li>
+            <li><strong>Bounded Ephemeral Ring Buffer:</strong> When wrapping local stdio MCP servers with <code>monaa-guard proxy --recoverable</code>, the scrubbed original enters <code>EphemeralRecoveryVault</code> (<code>MAX_SLOTS = 32</code>, <code>MAX_TOTAL_BYTES = 16 MiB</code>, FIFO eviction). The agent calls <code>monaa_recover_lines(recovery_id, start_line, limit, contains)</code> to inspect up to 120 lines at a time.</li>
+            <li><strong>Stateless Hosted Edge Hygiene:</strong> On public multi-tenant <code>https://monaa.tech/mcp</code>, <code>monaa_compact_payload</code> executes with <code>vault = None</code> so zero user inputs linger across connections in shared cloud memory.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Does monaa-guard ever write compacted tool outputs to disk for recovery?</h3>
+              <p>No. <code>EphemeralRecoveryVault</code> stores scrubbed slots solely inside heap memory (<code>VecDeque</code>) and vanishes when the proxy process stops.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What happens if the original payload contained secrets before recovery?</h3>
+              <p>Pre-spool scrubbing replaces token, env, and PEM matches with <code>[REDACTED_BY_MONAA_GUARD]</code> before allocating a <code>recovery_id</code>.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why does the hosted stateless endpoint omit persistent recovery slots?</h3>
+              <p>Stateless execution prevents any tenant payload residue across Edge requests while preserving critical warnings and code spans in the compacted response.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Enable Local Volatile-RAM Recovery via Proxy</h2>
+            <div class="cli-snippet">
+              <code id="p9Cli">monaa-guard proxy --recoverable -- npx -y @modelcontextprotocol/server-filesystem .</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p9Cli">Copy Command</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/cursor-ide-mcp-context-compaction-setup-guide/">&larr; Prev: 08 Cursor &amp; IDE MCP Setup</a>
+        <a href="/research/mcp-tool-schema-token-tax-compact-tdqs/">Next: 10 MCP Schema Tax &amp; TDQS &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

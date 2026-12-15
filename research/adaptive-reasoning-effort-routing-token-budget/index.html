@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>Deterministic Effort Routing &amp; Savings Attribution Without Throttling IQ | MONAA Research</title>
+  <meta name="description" content="How monaa_route_effort classifies trivial vs frontier tasks in O(1) (&lt;= 1,024 B scan) paired with monaa_savings_report while always preserving full output tokens on security or concurrency prompts.">
+  <meta name="author" content="MONAA Systems &amp; Research">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Adaptive Effort Routing Without Throttling Hard Reasoning">
+  <meta property="og:description" content="Bounded O(1) triage across low (512 tok), medium (1,536 tok), and high (4,096 tok) tiers plus transparent savings attribution in Pure Safe Rust.">
+  <meta property="og:url" content="https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/">
+  <meta property="og:site_name" content="MONAA Systems &amp; Research">
+  <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Adaptive Effort Routing and Savings Attribution Without Throttling Reasoning",
+        "description": "Inside monaa_route_effort and monaa_savings_report: O(1) <= 1,024-byte UTF-8 scan triage promoting security alerts and concurrency deadlocks straight to frontier-reasoning (4,096 output tokens).",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "url": "https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/",
+        "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "publisher": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
+        "proficiencyLevel": "Intermediate"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does monaa_route_effort ever force a frontier reasoning task into a low-budget model?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Security triggers, compiler error lines, concurrency keywords (race condition, deadlock, audit), or heavy context token payloads automatically escalate the task straight to frontier-reasoning (tier=high, 4,096 output tokens)." }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast does deterministic effort classification run?",
+            "acceptedAnswer": { "@type": "Answer", "text": "classify_effort caps scanning at a valid UTF-8 boundary of at most 1,024 bytes, holding latency under 10 microseconds even on massive multi-file prompts." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does monaa_savings_report track locally vs. over HTTPS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Locally via CLI hooks, monaa_savings_report summarizes compacted tokens and estimated spend avoided; on stateless hosted HTTPS endpoints it reads zero user history." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
+          { "@type": "ListItem", "position": 3, "name": "Adaptive Effort Routing", "item": "https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="/research/research.css">
+  <script src="/research/research.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <span>Pillar 12 / 12 · MONAA Engineering Atlas · <a href="https://monaa.tech/research/">View all benchmarks</a></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="MONAA home">
+        <img src="/assets/logo.jpg" alt="MONAA logo" width="36" height="36" decoding="async">
+        <span>MONAA<small>Systems &amp; Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/#page:Product">Product</a>
+        <a href="/#page:Benchmarks">Benchmarks</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="/#page:Install">Local CLI ($0)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="atlas-sheet">
+      <div class="sheet-band">
+        <div class="breadcrumb">
+          <a href="/">monaa.tech</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research/">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>Adaptive Effort Routing</span>
+        </div>
+        <span class="eyebrow">Pillar 12 · Bounded O(1) Complexity Triage</span>
+        <h1>Adaptive Effort Routing &amp; Savings Attribution Without Throttling Hard Reasoning</h1>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span>Tools: <code>monaa_route_effort</code> · <code>monaa_savings_report</code></span>
+          <span>Scan Window: &lt;= 1,024 B (&lt; 10 us)</span>
+          <span>5 min read</span>
+        </div>
+
+        <div class="fact-ledger">
+          <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
+          <p><code>monaa_route_effort</code> inspects a bounded <code>&lt;= 1,024</code>-byte prompt window, error count, payload token volume, and security state in <strong>&lt; 10 us</strong>—escalating security triggers and concurrency stacks to <strong>frontier-reasoning (4,096 tok)</strong> while routing trivial lookups to <strong>512 tok</strong>.</p>
+        </div>
+      </div>
+
+      <div class="sheet-band">
+        <div class="viz-block">
+          <div class="viz-toolbar">
+            <span class="viz-title">FIG 12 · DETERMINISTIC EFFORT-ROUTER DECISION FORK (&lt;= 1,024 B SCAN)</span>
+            <button type="button" class="btn btn-mono btn-small" data-viz-replay="viz-p12-fork">Replay</button>
+          </div>
+          <div class="viz-stage" id="viz-p12-fork" data-viz="p12-fork">
+            <svg viewBox="0 0 820 212" width="820" height="212" role="img" aria-label="Deterministic effort router splitting prompts across low (fast-mini, 512 tokens), medium (balanced-sonnet, 1,536 tokens), and high (frontier-reasoning, 4,096 tokens) tiers within a bounded 1,024-byte O(1) scan.">
+              <rect x="16" y="42" width="218" height="128" rx="6" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.5"/>
+              <text x="30" y="68" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">EFFORT TRIAGE (&lt; 10 us)</text>
+              <text x="30" y="90" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">Scan &lt;= <tspan font-weight="600" data-count-to="1024" data-suffix=" B">0 B</tspan> UTF-8 slice</text>
+              <text x="30" y="110" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Check payload_tokens</text>
+              <text x="30" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">Check error_lines</text>
+              <text x="30" y="150" font-family="JetBrains Mono, monospace" font-size="10" fill="#741822">Check security_triggered</text>
+
+              <path d="M 234 106 L 304 40 L 352 40" fill="none" stroke="#3B6DB3" stroke-width="1.8" class="svg-packet-line"/>
+              <path d="M 234 106 L 352 106" fill="none" stroke="#141413" stroke-width="1.8" class="svg-packet-line"/>
+              <path d="M 234 106 L 304 172 L 352 172" fill="none" stroke="#198754" stroke-width="2" class="svg-packet-line"/>
+
+              <rect x="354" y="16" width="448" height="48" rx="5" fill="#FFFFFF" stroke="#3B6DB3" stroke-width="1.2"/>
+              <text x="368" y="36" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">TIER LOW · fast-mini (<tspan data-count-to="512" data-suffix=" max output tok">0</tspan>)</text>
+              <text x="368" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">echo / status / typo / rename with 0 errors</text>
+
+              <rect x="354" y="82" width="448" height="48" rx="5" fill="#FFFFFF" stroke="#DEDCD4" stroke-width="1.3"/>
+              <text x="368" y="102" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141413">TIER MEDIUM · balanced-sonnet (<tspan data-count-to="1536" data-suffix=" max output tok">0</tspan>)</text>
+              <text x="368" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945">implement / fix / patch / write standard task</text>
+
+              <rect x="354" y="148" width="448" height="50" rx="5" fill="#E9F9F3" stroke="#198754" stroke-width="1.5"/>
+              <text x="368" y="168" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F5132">TIER HIGH · frontier-reasoning (<tspan data-count-to="4096" data-suffix=" max output tok">0</tspan>)</text>
+              <text x="368" y="185" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F5132">Security veto, error spans, deadlock, audit, large diff</text>
+            </svg>
+          </div>
+          <p class="viz-caption">Fig 12: Adaptive routing trims output allocation only on lightweight status checks while guaranteeing frontier reasoning power whenever architecture or failures appear.</p>
+        </div>
+
+        <section class="wire-bench" data-wire-test="p12-effort-router" aria-label="Live Effort Router & Savings Report Test">
+          <div class="wire-bench-head">
+            <h2 class="wire-bench-title">Inline Live Wire Test: Switch Between 3 Workload Complexities (/mcp)</h2>
+            <span class="wire-bench-meta">Runs <code>monaa_route_effort</code> + <code>monaa_savings_report</code> on https://monaa.tech/mcp</span>
+          </div>
+          <div class="wire-controls">
+            <button type="button" class="btn btn-primary" data-effort-probe="complex">Concurrency + Error Stack [HIGH]</button>
+            <button type="button" class="btn btn-secondary" data-effort-probe="standard">Standard Fix [MEDIUM]</button>
+            <button type="button" class="btn btn-secondary" data-effort-probe="trivial">Trivial Lookup [LOW]</button>
+          </div>
+          <div class="wire-metrics">
+            <div class="wire-metric">
+              <span class="wire-metric-label">Routed Tier</span>
+              <span class="wire-metric-val tabular" data-m="1">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Output Cap</span>
+              <span class="wire-metric-val tabular" data-m="2">-- tok</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Model Class</span>
+              <span class="wire-metric-val tabular" data-m="3">--</span>
+            </div>
+            <div class="wire-metric">
+              <span class="wire-metric-label">Edge RTT</span>
+              <span class="wire-metric-val tabular" data-m="4">-- ms</span>
+            </div>
+          </div>
+          <div class="wire-progress-track" aria-hidden="true">
+            <div class="wire-progress-fill" data-wire-progress></div>
+          </div>
+          <div class="wire-status" data-wire-status aria-live="polite">Click any complexity tier above to run monaa_route_effort and monaa_savings_report live against https://monaa.tech/mcp.</div>
+          <pre class="wire-preview" data-wire-preview hidden></pre>
+          <details class="receipt-drawer">
+            <summary>Inspect JSON-RPC 2.0 Receipt &darr;</summary>
+            <pre data-wire-receipt>No live call executed yet.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="sheet-band">
+        <div class="prose-col">
+          <h2>Routing Without Blind Down-Sampling</h2>
+          <p>Blanket token caps backfire when a coding agent switches seamlessly from renaming a variable to tracing a lifetime mismatch across HTTP/2 GOAWAY frames. In <code>monaa-guard</code>, deterministic keyword and telemetry triage guarantees that security veto events, unresolved compiler errors, or large multi-file patches immediately reserve <code>frontier-reasoning</code> (<code>4,096</code> output tokens), while trivial lookups never over-allocate budget.</p>
+          <p>Paired with <code>monaa_savings_report</code>, developers inspect concrete byte and token reductions locally via CLI telemetry (<code>default OFF</code> unless opted in) without sending prompts or API keys to any external coordinator.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Does monaa_route_effort ever force a frontier reasoning task into a low-budget model?</h3>
+              <p>No. Security triggers, compiler diagnostics, high payload token counts, or architecture/concurrency terms always route straight to <code>frontier-reasoning</code>.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How fast does deterministic effort classification run?</h3>
+              <p>Scanning stops cleanly at at most <code>1,024</code> bytes on a valid UTF-8 boundary, maintaining sub-10-microsecond determinism regardless of upstream file size.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What does monaa_savings_report track locally vs. over HTTPS?</h3>
+              <p>Locally, it totals compacted responses, stripped bloat lines, and avoided dollars on disk only when enabled; hosted stateless HTTP endpoints store zero prompt history.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band exit-ramp">
+        <div class="exit-ramp-grid">
+          <div>
+            <span class="eyebrow">$0 Forever Local Core</span>
+            <h2>Audit Your Real Local Token Savings Today</h2>
+            <div class="cli-snippet">
+              <code id="p12Cli">monaa-guard savings &amp;&amp; monaa-guard doctor</code>
+              <button type="button" class="btn btn-mono btn-small" data-copy-target="p12Cli">Copy Command</button>
+            </div>
+          </div>
+          <div class="exit-actions">
+            <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-band atlas-pager">
+        <a href="/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/">&larr; Prev: 11 In-Process us vs. CLI ms</a>
+        <a href="/research/">Back to Complete 12-Pillar Atlas &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>MONAA Systems &amp; Research · Apache-2.0 Local Core · 100% BYOK</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/workbench/">Workbench</a>
+        <a href="/guard/">Pricing</a>
+        <a href="/legal.html">Legal</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
