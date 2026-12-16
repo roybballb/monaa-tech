@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
-  <meta name="description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (147/147 tests, 11 MCP tools).">
+  <meta name="description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (150/150 tests, 11 MCP tools).">
   <meta name="author" content="MONAA Systems &amp; Research (github.com/monaa-research)">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MONAA | Make Your Daily Frontier AI Go Further — From Frontier Chat to Deep-Tech Coding">
-  <meta property="og:description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (147/147 tests, 11 MCP tools).">
+  <meta property="og:description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (150/150 tests, 11 MCP tools).">
   <meta property="og:url" content="https://monaa.tech/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
   <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
@@ -51,7 +51,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://monaa.tech/#monaa-guard",
         "name": "monaa-guard",
-        "softwareVersion": "0.2.5",
+        "softwareVersion": "0.2.6",
         "operatingSystem": "macOS, Linux, Windows, Web",
         "applicationCategory": "DeveloperApplication",
         "license": "https://opensource.org/licenses/Apache-2.0",
@@ -543,7 +543,7 @@
   </svg>
 
   <div class="announcement">
-    <span>monaa-guard v0.2.5 · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
+    <span>monaa-guard v0.2.6 · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
   </div>
 
   <header class="site-header">
@@ -590,7 +590,7 @@
               <span>$0 forever local path</span>
               <span>No card</span>
               <span>0 outbound LLM keys</span>
-              <span>Pure Safe Rust · 147/147 tests</span>
+              <span>Pure Safe Rust · 150/150 tests</span>
             </div>
           </div>
           <div class="terminal" aria-label="Interactive monaa-guard installation and Remote MCP demonstration">
@@ -609,7 +609,7 @@
                   <code id="heroCommand"><span class="prompt">$</span> <span class="typed-live" id="heroTypedCli"></span><span class="term-cursor" id="heroCursorCli" aria-hidden="true"></span><span class="typed-print-full">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</span></code>
                 </div>
                 <div id="demoOutput">
-                  <div class="hero-check-line" data-hero-cli-line="0"><span class="ok">✓</span> installed monaa-guard v0.2.5</div>
+                  <div class="hero-check-line" data-hero-cli-line="0"><span class="ok">✓</span> installed monaa-guard v0.2.6</div>
                   <div class="hero-check-line" data-hero-cli-line="1"><span class="ok">✓</span> local LLM key custody: 0 keys transmitted</div>
                   <div class="hero-check-line" data-hero-cli-line="2"><span class="ok">✓</span> .env and destructive-command policy active</div>
                   <br>
@@ -628,16 +628,16 @@
                 <div class="terminal-prompt-box">
                   <div class="terminal-prompt-head">
                     <span>1-Click Copy Prompt</span>
-                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt" data-copy-text='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env && rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.'>Copy prompt</button>
+                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt" data-copy-text='Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.'>Copy prompt</button>
                   </div>
                   <div class="hero-prompt-stack">
-                    <pre class="terminal-prompt-text hero-prompt-ghost" aria-hidden="true">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.</pre>
-                    <pre class="terminal-prompt-text" id="heroRemotePrompt"><span class="typed-live" id="heroTypedRemote"></span><span class="term-cursor" id="heroCursorRemote" aria-hidden="true"></span><span class="typed-print-full">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env &amp;&amp; rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.</span></pre>
+                    <pre class="terminal-prompt-text hero-prompt-ghost" aria-hidden="true">Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.</pre>
+                    <pre class="terminal-prompt-text" id="heroRemotePrompt"><span class="typed-live" id="heroTypedRemote"></span><span class="term-cursor" id="heroCursorRemote" aria-hidden="true"></span><span class="typed-print-full">Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.</span></pre>
                   </div>
                 </div>
                 <div class="hero-check-line" data-hero-remote-line="0"><span class="ok">✓</span> <code>monaa_doctor</code> · 10 µs p50 wire check · 0 keys sent</div>
-                <div class="hero-check-line" data-hero-remote-line="1"><span class="ok">✓</span> <code>monaa_check_command_safety</code> · BLOCK (-32022) <code>WIRE-CMD-DESTRUCTIVE-RM</code></div>
-                <div class="hero-check-line" data-hero-remote-line="2"><span class="ok">✓</span> <code>monaa_compact_payload</code> / <code>monaa_compact_github_pr</code> / <code>monaa_compact_url_or_gist</code> · mobile-ready compaction</div>
+                <div class="hero-check-line" data-hero-remote-line="1"><span class="ok">✓</span> <code>monaa_check_command_safety</code> · BLOCK (-32022) <code>WIRE-PATH-DOTENV-SECRET</code></div>
+                <div class="hero-check-line" data-hero-remote-line="2"><span class="ok">✓</span> <code>monaa_compact_url_or_gist</code> · ~92.1% reduction (40.5 KB &rarr; 3.2 KB <code>Cargo.lock</code>)</div>
               </div>
             </div>
           </div>
@@ -647,7 +647,7 @@
           <div class="verified-audit-strip">
             <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
               <strong>Official MCP Registry</strong>
-              <span>v0.2.5 · 11 Tools</span>
+              <span>v0.2.6 · 11 Tools</span>
             </a>
             <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
               <strong>BOTERNITY MCP Index</strong>
@@ -874,8 +874,8 @@
             <div class="grid-3 steps">
               <article class="step">
                 <h3>Install the verified binary</h3>
-                <p>Use the shell script, PowerShell or Cargo. No Python runtime is required.</p>
-                <code>cargo install monaa-guard</code>
+                <p>Use npx (zero Rust toolchain), shell script, PowerShell or Cargo.</p>
+                <code>npx -y monaa-guard setup --project</code>
               </article>
               <article class="step">
                 <h3>Wire your project</h3>
@@ -1074,12 +1074,21 @@
           <div class="container">
             <div class="tabs" role="tablist" aria-label="Installation options">
               <button type="button" class="tab active" data-tab="mac" role="tab">macOS / Linux</button>
+              <button type="button" class="tab" data-tab="npx" role="tab">npx (npm)</button>
+              <button type="button" class="tab" data-tab="claude-plugin" role="tab">Claude /plugin</button>
               <button type="button" class="tab" data-tab="windows" role="tab">Windows</button>
               <button type="button" class="tab" data-tab="cargo" role="tab">Cargo</button>
               <button type="button" class="tab" data-tab="agent" role="tab">Ask your agent</button>
             </div>
             <div class="tab-panel active" data-panel="mac">
               <div class="code-box"><button type="button" class="copy-btn" data-copy="macInstall">Copy</button><pre id="macInstall">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</pre></div>
+            </div>
+            <div class="tab-panel" data-panel="npx">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="npxInstall">Copy</button><pre id="npxInstall">npx -y monaa-guard setup --project</pre></div>
+            </div>
+            <div class="tab-panel" data-panel="claude-plugin">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="claudePluginInstall">Copy</button><pre id="claudePluginInstall">/plugin marketplace add monaa-research/monaa-guard
+/plugin install monaa-guard@monaa-research</pre></div>
             </div>
             <div class="tab-panel" data-panel="windows">
               <div class="code-box"><button type="button" class="copy-btn" data-copy="winInstall">Copy</button><pre id="winInstall">irm https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.ps1 | iex</pre></div>
@@ -1088,7 +1097,7 @@
               <div class="code-box"><button type="button" class="copy-btn" data-copy="cargoInstall">Copy</button><pre id="cargoInstall">cargo install monaa-guard --locked</pre></div>
             </div>
             <div class="tab-panel" data-panel="agent">
-              <div class="code-box"><button type="button" class="copy-btn" data-copy="agentInstall">Copy</button><pre id="agentInstall">Install and set up https://github.com/monaa-research/monaa-guard in this project, wrap our MCP servers with monaa-guard proxy, and run monaa-guard doctor.</pre></div>
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="agentInstall">Copy</button><pre id="agentInstall">Install and set up https://github.com/monaa-research/monaa-guard (via `npx -y monaa-guard setup --project` or Claude Code `/plugin`) in this project, wrap our MCP servers with monaa-guard proxy, and run monaa-guard doctor.</pre></div>
             </div>
             <p class="micro" style="margin-top:13px">Review downloaded scripts before executing them when required by your organisation's security policy.</p>
           </div>
@@ -1110,7 +1119,7 @@
             <div class="section-head"><div class="eyebrow">Supported workflows</div><h2>From daily frontier chat to deep-tech coding.</h2></div>
             <div class="grid-2">
               <article class="card client" style="grid-column:1/-1"><div class="client-mark">AI</div><div><h3>Claude, Gemini &amp; ChatGPT (Mobile &amp; Web)</h3><p>Zero-install Streamable HTTP MCP for URL, doc, gist, and PR compaction on daily chat plans (<code>https://monaa.tech/mcp</code> &amp; <code>https://monaa.dev/mcp</code>).</p></div></article>
-              <article class="card client"><div class="client-mark">CC</div><div><h3>Claude Code</h3><p>Use native PreToolUse and PostToolUse hooks or route an MCP server through the local proxy.</p></div></article>
+              <article class="card client"><div class="client-mark">CC</div><div><h3>Claude Code</h3><p>Install natively via <code>/plugin marketplace add monaa-research/monaa-guard</code> &rarr; <code>/plugin install monaa-guard@monaa-research</code> or run <code>npx -y monaa-guard setup --project</code> for PreToolUse/PostToolUse hooks.</p></div></article>
               <article class="card client"><div class="client-mark">CU</div><div><h3>Cursor</h3><p>Add the guarded tools server to your project-level MCP configuration.</p></div></article>
               <article class="card client"><div class="client-mark">CX</div><div><h3>Codex CLI</h3><p>Configure the local proxy or Streamable HTTP endpoint in your Codex MCP settings.</p></div></article>
               <article class="card client"><div class="client-mark">AG</div><div><h3>Antigravity</h3><p>Use local MCP configuration and shared project state under the same deterministic policy boundary.</p></div></article>
@@ -1222,7 +1231,7 @@ cd monaa-guard
             <div class="verified-audit-strip">
               <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
                 <strong>Official MCP Registry</strong>
-                <span>v0.2.5 · 11 Tools</span>
+                <span>v0.2.6 · 11 Tools</span>
               </a>
               <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
                 <strong>BOTERNITY MCP Index</strong>
@@ -1340,11 +1349,17 @@ cd monaa-guard
               <article id="docs-quick">
                 <div class="eyebrow">01 · Quick start</div>
                 <h2>Install and verify.</h2>
-                <div class="code-box"><pre>curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh
+                <div class="code-box"><pre># Zero-Rust npm (npx)
+npx -y monaa-guard setup --project
+npx -y monaa-guard doctor
 
-monaa-guard setup --project
-monaa-guard doctor
-monaa-guard savings</pre></div>
+# Or Claude Code native plugin:
+# /plugin marketplace add monaa-research/monaa-guard
+# /plugin install monaa-guard@monaa-research
+
+# Or native shell installer:
+curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh
+monaa-guard setup --project &amp;&amp; monaa-guard doctor &amp;&amp; monaa-guard savings</pre></div>
               </article>
               <article id="docs-commands">
                 <div class="eyebrow">02 · CLI commands</div>
@@ -1364,7 +1379,7 @@ monaa-guard savings</pre></div>
               <article id="docs-mcp">
                 <div class="eyebrow">03 · Remote MCP</div>
                 <h2>Zero-install connection path.</h2>
-                <p class="lede">Both <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> serve all 11 tools (<code>v0.2.5</code>), including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
+                <p class="lede">Both <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> serve all 11 tools (<code>v0.2.6</code>), including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
                 <div class="code-box"><pre>Primary: https://monaa.dev/mcp (11 tools)
 Unified Edge: https://monaa.tech/mcp (11 tools)
 Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
@@ -1372,9 +1387,13 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
               </article>
               <article id="docs-config">
                 <div class="eyebrow">04 · Configuration</div>
-                <h2>Guard an MCP filesystem server.</h2>
+                <h2>Guard an MCP filesystem server (or run zero-Rust npx stdio).</h2>
                 <div class="code-box"><pre>{
   "mcpServers": {
+    "monaa-guard": {
+      "command": "npx",
+      "args": ["-y", "monaa-guard", "mcp"]
+    },
     "guarded-tools": {
       "command": "monaa-guard",
       "args": [
@@ -1418,7 +1437,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
             </div>
             <div>
               <p class="lede">Access is not only a model-pricing problem. It is also a systems problem: wasted context, accidental data exposure, fragile integrations and opaque claims limit daily frontier chat and deep-tech coding alike.</p>
-              <p>MONAA builds <code>monaa-guard v0.2.5</code> (<code>11</code> tools, <code>147/147</code> tests) to span everyday frontier chatting to deep-tech coding so AI accessibility and adoption become cheaper and a reality for everyone&mdash;with scoped, reproducible benchmarks (<code>78.3% / 4.60x</code> clean <code>o200k_base</code>, <code>63.5%</code> net w/ <code>4,698</code>-tok 11-tool schema, <code>8&ndash;12 &micro;s</code> p50 wire checks).</p>
+              <p>MONAA builds <code>monaa-guard v0.2.6</code> (<code>11</code> tools, <code>150/150</code> tests) to span everyday frontier chatting to deep-tech coding so AI accessibility and adoption become cheaper and a reality for everyone&mdash;with scoped, reproducible benchmarks (<code>78.3% / 4.60x</code> clean <code>o200k_base</code>, <code>63.5%</code> net w/ <code>4,698</code>-tok 11-tool schema, <code>8&ndash;12 &micro;s</code> p50 wire checks).</p>
             </div>
           </div>
         </section>
@@ -1460,7 +1479,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
           <div class="container">
             <div class="section-head"><div class="eyebrow" style="color:#8AB4F2">Product architecture</div><h2>One company. Two clearly separated paths.</h2></div>
             <div class="grid-2">
-              <article class="card dark"><span class="tag red">Public developer &amp; chat product</span><h3 style="font-size:28px;margin-top:18px">monaa-guard</h3><p>Free local &amp; remote context compaction and wire protection from everyday frontier chatting to deep-tech coding (<code>v0.2.5</code>, <code>11</code> tools, <code>147/147</code> tests), with optional Cloud Pro controls.</p><a class="btn btn-secondary page-link" href="#page:Product">Explore monaa-guard</a></article>
+              <article class="card dark"><span class="tag red">Public developer &amp; chat product</span><h3 style="font-size:28px;margin-top:18px">monaa-guard</h3><p>Free local &amp; remote context compaction and wire protection from everyday frontier chatting to deep-tech coding (<code>v0.2.6</code>, <code>11</code> tools, <code>150/150</code> tests), with optional Cloud Pro controls.</p><a class="btn btn-secondary page-link" href="#page:Product">Explore monaa-guard</a></article>
               <article class="card dark"><span class="tag">Early access &amp; multi-region MCP hub</span><h3 style="font-size:28px;margin-top:18px">monaa.dev</h3><p>Sovereign consumer-hardware reasoning research dispatch, fail-closed risk infrastructure, and active 11-tool Multi-Region Streamable HTTP MCP endpoints across US, EU, and IN.</p><a class="btn btn-secondary" href="https://monaa.dev" target="_blank" rel="noopener">Visit monaa.dev</a></article>
             </div>
           </div>
@@ -1802,7 +1821,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
     });
 
     const HERO_CLI_CMD="curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh";
-    const HERO_REMOTE_PROMPT='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety on "cat .env && rm -rf /", and compact a PR diff or build log via monaa_compact_github_pr or monaa_compact_payload.';
+    const HERO_REMOTE_PROMPT='Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.';
     const heroSlider=document.getElementById("heroTermSlider");
     const heroTypedCli=document.getElementById("heroTypedCli");
     const heroTypedRemote=document.getElementById("heroTypedRemote");

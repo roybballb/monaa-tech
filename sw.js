@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'monaa-tech-v2026-12-15-r17';
+const CACHE_VERSION = 'monaa-tech-v2026-12-17-r18';
 
 self.addEventListener('install', function() {
   self.skipWaiting();

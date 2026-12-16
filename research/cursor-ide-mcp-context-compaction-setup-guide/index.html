@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
   <title>Cursor, Windsurf &amp; Codex CLI MCP Context Compaction Setup Guide | MONAA Research</title>
-  <meta name="description" content="Stop burning fast requests in Cursor, Windsurf, Codex CLI, and Antigravity with zero-key BYOK .cursor/mcp.json wrapping in monaa-guard v0.2.5.">
+  <meta name="description" content="Stop burning fast requests in Cursor, Windsurf, Codex CLI, and Antigravity with zero-key BYOK .cursor/mcp.json wrapping in monaa-guard v0.2.6.">
   <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/">
@@ -23,7 +23,7 @@
       {
         "@type": "TechArticle",
         "headline": "Cursor, Windsurf, and Codex CLI MCP Context Compaction Setup Guide",
-        "description": "How to wire monaa-guard v0.2.5 as a transparent stdio proxy or Streamable HTTP MCP endpoint inside Cursor, Windsurf, Codex CLI, Claude Code, and Antigravity.",
+        "description": "How to wire monaa-guard v0.2.6 as a transparent stdio proxy or Streamable HTTP MCP endpoint inside Cursor, Windsurf, Codex CLI, Claude Code, and Antigravity.",
         "datePublished": "2026-12-15",
         "dateModified": "2026-12-15",
         "url": "https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/",
@@ -108,14 +108,14 @@
         <span class="eyebrow">Pillar 08 · IDE Integration &amp; Zero-Key BYOK</span>
         <h1>Stopping Cursor, Windsurf &amp; Codex CLI Fast-Request Burn via Local MCP Proxy</h1>
         <div class="meta-strip">
-          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.5</span>
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.6</span>
           <span>Config: <code>.cursor/mcp.json</code></span>
           <span>5 min read</span>
         </div>
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p>Wrapping filesystem and workspace MCP tools inside <code>monaa-guard v0.2.5</code> cuts IDE tool-return token burn by <strong>78.3% clean / 98.67% logs</strong> while keeping <strong>100% BYOK API keys local</strong> (<code>0</code> keys transmitted). Copy one <code>.cursor/mcp.json</code> block or wire <code>https://monaa.tech/mcp</code> for instant setup.</p>
+          <p>Wrapping filesystem and workspace MCP tools inside <code>monaa-guard v0.2.6</code> cuts IDE tool-return token burn by <strong>78.3% clean / 98.67% logs</strong> while keeping <strong>100% BYOK API keys local</strong> (<code>0</code> keys transmitted). Copy one <code>.cursor/mcp.json</code> block or wire <code>https://monaa.tech/mcp</code> for instant setup.</p>
         </div>
       </div>
 
@@ -251,11 +251,15 @@
         <div class="prose-col">
           <h2>Ready-to-Paste Configs for Every Terminal &amp; IDE Agent</h2>
           <p>Why do fast requests evaporate inside Cursor Composer and Codex CLI? Every shell command and directory scan injects noisy compiler progress and dependency blobs straight into the conversation window, multiplying context replay cost across turns.</p>
-          <p>Drop this exact JSON into <code>.cursor/mcp.json</code> (or Windsurf <code>mcp_config.json</code>) to combine hosted <code>https://monaa.tech/mcp</code> tooling with local filesystem wrapping:</p>
+          <p>Drop this exact JSON into <code>.cursor/mcp.json</code> (or Windsurf <code>mcp_config.json</code> / Claude Desktop) to combine hosted <code>https://monaa.tech/mcp</code>, zero-Rust <code>npx -y monaa-guard mcp</code>, and local filesystem wrapping:</p>
           <pre class="wire-preview" id="cursorMcpSnippet">{
   "mcpServers": {
     "monaa-guard": {
       "url": "https://monaa.tech/mcp"
+    },
+    "monaa-guard-npx": {
+      "command": "npx",
+      "args": ["-y", "monaa-guard", "mcp"]
     },
     "guarded-tools": {
       "command": "monaa-guard",
@@ -267,7 +271,7 @@
   }
 }</pre>
 
-          <h2>Multi-Client Matrix (v0.2.5)</h2>
+          <h2>Multi-Client Matrix (v0.2.6)</h2>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -296,7 +300,7 @@
                 <tr>
                   <td><strong>Claude Code</strong></td>
                   <td><code>.mcp.json</code> + <code>.claude/settings.json</code></td>
-                  <td><code>claude mcp add --transport http monaa-guard https://monaa.tech/mcp</code></td>
+                  <td><code>/plugin marketplace add monaa-research/monaa-guard</code> &rarr; <code>/plugin install monaa-guard@monaa-research</code> (or <code>npx -y monaa-guard setup --project</code>)</td>
                 </tr>
                 <tr>
                   <td><strong>Antigravity</strong></td>
@@ -331,7 +335,7 @@
             <span class="eyebrow">$0 Forever Local Core</span>
             <h2>Install Local IDE Proxy + Hooks in 10 Seconds</h2>
             <div class="cli-snippet">
-              <code id="p8Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
+              <code id="p8Cli">npx -y monaa-guard setup --project</code>
               <button type="button" class="btn btn-mono btn-small" data-copy-target="p8Cli">Copy CLI</button>
             </div>
           </div>

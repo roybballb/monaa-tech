@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://monaa.tech/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://monaa.tech/research/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.94</priority></url>
+  <url><loc>https://monaa.tech/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://monaa.tech/research/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.94</priority></url>
   <url><loc>https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/extend-ai-context-window-3-to-14-turns/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
@@ -9,14 +9,14 @@
   <url><loc>https://monaa.tech/research/surgical-chat-history-eviction-vs-sliding-window/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/zero-install-mobile-mcp-url-github-pr-compaction/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
+  <url><loc>https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
   <url><loc>https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.88</priority></url>
-  <url><loc>https://monaa.tech/workbench/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.92</priority></url>
-  <url><loc>https://monaa.tech/guard/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://monaa.tech/workbench/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.92</priority></url>
+  <url><loc>https://monaa.tech/guard/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
   <url><loc>https://monaa.tech/legal/</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://monaa.tech/llms.txt</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://monaa.tech/llms-full.txt</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://monaa.tech/llms.txt</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://monaa.tech/llms-full.txt</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
