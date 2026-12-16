@@ -161,6 +161,11 @@
     .verified-audit-pill:hover{transform:translateY(-1px);border-color:#141413;box-shadow:0 6px 18px rgba(20,20,19,.06)}
     .verified-audit-pill strong{font:600 12px/1.35 var(--font-body);color:#141413}
     .verified-audit-pill span{font:500 10.5px/1.4 var(--mono);color:#4A4945;font-variant-numeric:tabular-nums}
+    .mayo-cinema-wrap{margin:0 auto 42px;scroll-margin-top:88px}
+    .mayo-cinema-frame{background:#FFFFFF;border:1px solid rgba(20,20,19,0.10);border-radius:8px;overflow:hidden}
+    .mayo-cinema-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(20,20,19,0.09);background:#FCFBF8;flex-wrap:wrap}
+    .mayo-cinema-video{display:block;width:100%;height:auto;aspect-ratio:1200 / 420;background:#FAF9F5}
+    .mayo-cinema-poster{display:none;width:100%;height:auto;aspect-ratio:1200 / 420;background:#FAF9F5}
     .terminal{background:#191918;color:#F8F7F2;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(20,20,19,.2);border:1px solid #30302D}
     .terminal-bar{min-height:46px;border-bottom:1px solid #323230;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;flex-wrap:nowrap}
     .dots{display:flex;gap:5px;align-items:center;flex:none}.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#656560}.dots i:first-child{background:#E05454}.dots i:nth-child(2){background:#D7A62D}.dots i:nth-child(3){background:#4EA767}
@@ -478,6 +483,8 @@
       .footer-bottom span{display:block;margin-top:8px}
       .comparison{display:block;overflow:auto;white-space:nowrap}
       .verified-audit-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .mayo-cinema-wrap{margin-bottom:28px}
+      .mayo-cinema-bar{padding:8px 12px}
     }
     @media(max-width:520px){
       .verified-audit-strip{grid-template-columns:1fr}
@@ -498,6 +505,8 @@
       .rw-col-stack{transform:scaleY(1) !important;opacity:1 !important}
       #wgActivePath{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
       #wgPacketTrail,#wgPulseHalo{display:none !important}
+      .mayo-cinema-video{display:none !important}
+      .mayo-cinema-poster{display:block !important}
     }
     @media print{
       html,body{background:#FFFFFF !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -508,7 +517,7 @@
       section:has(> .page:not(.active)){display:none !important}
       .hero{min-height:0 !important;height:auto !important;padding:18px 0 22px !important;gap:24px !important;grid-template-columns:1fr 1fr !important;align-items:start !important;break-inside:avoid;page-break-inside:avoid}
       .arch-wrap{padding:0 0 20px !important}
-      .arch-frame,.rw-waterfall-band,.rw-chart-zone,.rw-xray,.wg-body,.wg-receipt-band{height:auto !important;overflow:visible !important;box-shadow:none !important;break-inside:avoid;page-break-inside:avoid}
+      .arch-frame,.rw-waterfall-band,.rw-chart-zone,.rw-xray,.wg-body,.wg-receipt-band,.mayo-cinema-frame{height:auto !important;overflow:visible !important;box-shadow:none !important;break-inside:avoid;page-break-inside:avoid}
       .section{padding:26px 0 !important}
       .section-sm{padding:18px 0 !important}
       .section-head{margin-bottom:20px !important}
@@ -663,6 +672,20 @@
             </a>
           </div>
         </div>
+
+        <section class="container mayo-cinema-wrap" id="mayoCinema" aria-label="MONAA-Guard Mayo 60fps Showcase">
+          <div class="mayo-cinema-frame">
+            <div class="mayo-cinema-bar">
+              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS INPUT NOISE &middot; 100% FRONTIER IQ</span>
+              <span class="mono-lbl">monaa-guard v0.2.6 &middot; 60fps Live Loop</span>
+            </div>
+            <video class="mayo-cinema-video" autoplay muted loop playsinline preload="metadata" width="1200" height="420" poster="/assets/mayo-web-poster.jpg">
+              <source src="/assets/monaa-mayo-web-loop.webm" type="video/webm">
+              <source src="/assets/monaa-mayo-web-loop.mp4" type="video/mp4">
+            </video>
+            <img class="mayo-cinema-poster" src="/assets/mayo-web-poster.jpg" alt="MONAA-Guard v0.2.6 Mayo 60fps Showcase Poster" width="1200" height="420" decoding="async">
+          </div>
+        </section>
 
         <section class="container arch-wrap" id="compactionViz" aria-label="Token Waterfall and Chat-to-CLI Runway Explorer">
           <div class="arch-concept-head">
