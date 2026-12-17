@@ -44,7 +44,7 @@
 
 ### Lane I: Original MONAA IP (`MONAA` / `M-` Branded — Zero Internal Crate Paths)
 - `MONAA Spec-Lock`: Deterministic prototype scaffolder (`0` quota).
-- `MONAA Token-Compactor`: `78.3% / 4.60x` clean `o200k_base` token reduction (`81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, `0.0%` benign false positives; `Apache-2.0 core · RLVR-verified test suite` — reproduce via `./bench.sh`).
+- `MONAA Token-Compactor`: `78.3% / 4.60x` clean `o200k_base` token reduction (`62.9%` net w/ `4,881`-token 11-tool schema; `81.90% / 5.52x` clean byte compaction, `99.01%–99.3%` noisy build/tree log reduction, `6/6` `<= 8,000`-token cap survival, `0.0%` benign false positives; `Apache-2.0 core · RLVR-verified test suite` — reproduce via `./bench.sh`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate.
 - `MONAA Wire-Shield`: `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn) `MCP 2026-07-28` `-32020`/`-32022` firewall (blocks `.env` reads, `rm -rf`, symlink escapes, `0.0%` benign false positives).
 - `M-PrefixLock` (Cloud KV-Prefix Alignment): `ProByok` closed-cloud KV-prefix canonicalizer preserving 100% local BYOK key custody.
