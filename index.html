@@ -164,12 +164,8 @@
     .mayo-cinema-wrap{margin:0 auto 42px;scroll-margin-top:88px}
     .mayo-cinema-frame{background:#FFFFFF;border:1px solid rgba(20,20,19,0.10);border-radius:8px;overflow:hidden}
     .mayo-cinema-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(20,20,19,0.09);background:#FCFBF8;flex-wrap:wrap}
-    .mayo-cinema-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .mayo-sound-btn{appearance:none;background:#FFFFFF;border:1px solid rgba(20,20,19,0.22);border-radius:6px;padding:4px 10px;font:600 10.5px/1.2 var(--mono);color:#141413;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-soothing),border-color var(--dur-micro) var(--ease-soothing)}
-    .mayo-sound-btn:hover{border-color:#141413}
-    .mayo-sound-btn[aria-pressed="true"]{background:#8AB4F2;border-color:#3B6DB3;color:#141413}
-    .mayo-cinema-video{display:block;width:100%;height:auto;aspect-ratio:1200 / 420;background:#FAF9F5}
-    .mayo-cinema-poster{display:none;width:100%;height:auto;aspect-ratio:1200 / 420;background:#FAF9F5}
+    .mayo-cinema-video{display:block;width:100%;height:auto;aspect-ratio:1200 / 440;background:#FAF9F5}
+    .mayo-cinema-poster{display:none;width:100%;height:auto;aspect-ratio:1200 / 440;background:#FAF9F5}
     .terminal{background:#191918;color:#F8F7F2;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(20,20,19,.2);border:1px solid #30302D}
     .terminal-bar{min-height:46px;border-bottom:1px solid #323230;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;flex-wrap:nowrap}
     .dots{display:flex;gap:5px;align-items:center;flex:none}.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#656560}.dots i:first-child{background:#E05454}.dots i:nth-child(2){background:#D7A62D}.dots i:nth-child(3){background:#4EA767}
@@ -514,7 +510,7 @@
     }
     @media print{
       html,body{background:#FFFFFF !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      .skip,.skip-link,.mobile-toggle,.dispatch-popover,.mayo-sound-btn{display:none !important}
+      .skip,.skip-link,.mobile-toggle,.dispatch-popover{display:none !important}
       .site-header{position:static !important;backdrop-filter:none !important;background:#FFFFFF !important}
       .announcement{background:#141413 !important;color:#FFFFFF !important}
       .page:not(.active){display:none !important}
@@ -677,20 +673,17 @@
           </div>
         </div>
 
-        <section class="container mayo-cinema-wrap" id="mayoCinema" aria-label="MONAA-Guard Mayo 60fps Showcase">
+        <section class="container mayo-cinema-wrap" id="mayoCinema" aria-label="MONAA-Guard Scene 01 Effort Routing Micro-Illustration">
           <div class="mayo-cinema-frame">
             <div class="mayo-cinema-bar">
-              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS MONEY &middot; FULL INTELLIGENCE &middot; SAFE EXECUTION</span>
-              <div class="mayo-cinema-meta">
-                <button type="button" class="mayo-sound-btn" id="mayoSoundBtn" aria-pressed="false" aria-label="Toggle showcase sound effects">Sound FX: Muted</button>
-                <span class="mono-lbl">monaa-guard v0.2.6 &middot; 60fps Live Loop</span>
-              </div>
+              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS INPUT NOISE &middot; 100% FRONTIER IQ</span>
+              <span class="mono-lbl">Scene 01 &middot; Effort &amp; Context Routing</span>
             </div>
-            <video class="mayo-cinema-video" id="mayoVideo" autoplay muted loop playsinline preload="metadata" width="1200" height="420" poster="/assets/mayo-web-poster.jpg">
-              <source src="/assets/monaa-mayo-web-loop.webm" type="video/webm">
-              <source src="/assets/monaa-mayo-web-loop.mp4" type="video/mp4">
+            <video class="mayo-cinema-video" autoplay muted loop playsinline preload="metadata" width="1200" height="440" poster="/assets/scene01-poster.jpg">
+              <source src="/assets/scene01-effort.webm" type="video/webm">
+              <source src="/assets/scene01-effort.mp4" type="video/mp4">
             </video>
-            <img class="mayo-cinema-poster" src="/assets/mayo-web-poster.jpg" alt="MONAA-Guard v0.2.6 Mayo 60fps Showcase Poster" width="1200" height="420" decoding="async">
+            <img class="mayo-cinema-poster" src="/assets/scene01-poster.jpg" alt="MONAA-Guard Scene 01 Effort Routing Poster" width="1200" height="440" decoding="async">
           </div>
         </section>
 
@@ -701,6 +694,17 @@
               <h2>3 Turns &rarr; 14 Turns Before Window Stall.</h2>
             </div>
             <p>Cumulative T1–T14 context growth against the 8K cap across Mobile &amp; Web Chat and Deep-Tech Coding CLI—while model thinking stays 100% unthrottled.</p>
+          </div>
+          <div class="mayo-cinema-frame" style="margin-bottom:22px">
+            <div class="mayo-cinema-bar">
+              <span class="mono-lbl" style="color:#741822;font-weight:700">FAT 40.5 KB BLOAT &rarr; 3.2 KB SLIM</span>
+              <span class="mono-lbl">Scene 02 &middot; Prism Context Compaction</span>
+            </div>
+            <video class="mayo-cinema-video" id="scene02Video" muted loop playsinline preload="none" width="1200" height="440" poster="/assets/scene02-poster.jpg" data-lazy-mayo>
+              <source src="/assets/scene02-compaction.webm" type="video/webm">
+              <source src="/assets/scene02-compaction.mp4" type="video/mp4">
+            </video>
+            <img class="mayo-cinema-poster" src="/assets/scene02-poster.jpg" alt="MONAA-Guard Scene 02 Prism Context Compaction Poster" width="1200" height="440" loading="lazy" decoding="async">
           </div>
           <div class="arch-frame">
             <div class="frame-toolbar">
@@ -792,6 +796,17 @@
               <h2>Two-Stage Pre-Flight Checks &amp; Fail-Closed Fork.</h2>
             </div>
             <p>Two-stage pre-execution path &amp; DNS-pinned SSRF inspection routing safe commands upstream while dropping violations into fail-closed quarantine.</p>
+          </div>
+          <div class="mayo-cinema-frame" style="margin-bottom:22px">
+            <div class="mayo-cinema-bar">
+              <span class="mono-lbl" style="color:#741822;font-weight:700">10 &micro;s FAIL-CLOSED BOUNDARY &middot; BLOCK -32022</span>
+              <span class="mono-lbl">Scene 03 &middot; Wire-Shield &amp; .env Vault</span>
+            </div>
+            <video class="mayo-cinema-video" id="scene03Video" muted loop playsinline preload="none" width="1200" height="440" poster="/assets/scene03-poster.jpg" data-lazy-mayo>
+              <source src="/assets/scene03-shield.webm" type="video/webm">
+              <source src="/assets/scene03-shield.mp4" type="video/mp4">
+            </video>
+            <img class="mayo-cinema-poster" src="/assets/scene03-poster.jpg" alt="MONAA-Guard Scene 03 Wire-Shield Poster" width="1200" height="440" loading="lazy" decoding="async">
           </div>
           <div class="arch-frame">
             <div class="frame-toolbar">
@@ -943,6 +958,19 @@
           </div>
         </section>
 
+        <section class="container mayo-cinema-wrap" style="margin:36px auto" aria-label="MONAA-Guard Scene 04 Universal Convergence Micro-Illustration">
+          <div class="mayo-cinema-frame">
+            <div class="mayo-cinema-bar">
+              <span class="mono-lbl" style="color:#141413;font-weight:700">ANY AI MODEL &middot; $0 CORE &middot; LIVE BETA $3.90 / &#8377;9</span>
+              <span class="mono-lbl">Scene 04 &middot; Universal MCP Convergence</span>
+            </div>
+            <video class="mayo-cinema-video" id="scene04Video" muted loop playsinline preload="none" width="1200" height="440" poster="/assets/scene04-poster.jpg" data-lazy-mayo>
+              <source src="/assets/scene04-universal.webm" type="video/webm">
+              <source src="/assets/scene04-universal.mp4" type="video/mp4">
+            </video>
+            <img class="mayo-cinema-poster" src="/assets/scene04-poster.jpg" alt="MONAA-Guard Scene 04 Universal Convergence Poster" width="1200" height="440" loading="lazy" decoding="async">
+          </div>
+        </section>
         <section class="section section-green">
           <div class="container">
             <div class="section-head center">
@@ -2561,7 +2589,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       reduceMotionQuery.addEventListener("change",e=>{if(e.matches) lockStaticFinalState();});
     }
 
-    // Optional Non-Intrusive Research Dispatch Popover (22s delay OR 55% scroll depth)
+    // Optional Non-Intrusive Research Dispatch Popover (45s delay OR 90% scroll depth, never over Mayo cinema stages)
     const DISPATCH_KEY="monaa_dispatch_dismissed_v1";
     const DISPATCH_TTL_MS=30*86400*1000;
     const dispatchPop=document.getElementById("dispatchPopover");
@@ -2596,8 +2624,22 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       if(dispatchPop) dispatchPop.classList.remove("is-open");
       setDispatchDismissed();
     }
+    function mayoCoversBottomRight(){
+      const frames=document.querySelectorAll(".mayo-cinema-frame");
+      const minY=(window.innerHeight||900)-360;
+      const minX=(window.innerWidth||1366)-400;
+      for(let i=0;i<frames.length;i++){
+        const r=frames[i].getBoundingClientRect();
+        if(r.width>0 && r.height>0 && r.bottom>minY && r.top<window.innerHeight && r.right>minX) return true;
+      }
+      return false;
+    }
     function openDispatchPopover(){
       if(dispatchShown || !dispatchPop || isDispatchDismissed() || isPrinting) return;
+      if(mayoCoversBottomRight()){
+        if(!dispatchTimerId) dispatchTimerId=setTimeout(()=>{dispatchTimerId=null;openDispatchPopover();},3500);
+        return;
+      }
       dispatchShown=true;
       if(dispatchTimerId){clearTimeout(dispatchTimerId);dispatchTimerId=null;}
       dispatchPop.classList.add("is-open");
@@ -2607,10 +2649,10 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       const maxH=document.documentElement.scrollHeight||1;
       const vh=window.innerHeight||900;
       const sy=window.scrollY||window.pageYOffset||0;
-      if((sy+vh)/maxH >= 0.55) openDispatchPopover();
+      if((sy+vh)/maxH >= 0.90) openDispatchPopover();
     }
     if(!isDispatchDismissed()){
-      dispatchTimerId=setTimeout(openDispatchPopover, 22000);
+      dispatchTimerId=setTimeout(openDispatchPopover, 45000);
     }
     if(dispatchCloseBtn) dispatchCloseBtn.addEventListener("click", closeDispatchPopover);
     if(dispatchNoThanks) dispatchNoThanks.addEventListener("click", closeDispatchPopover);
@@ -2720,6 +2762,6 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       },850);
     });
   </script>
-  <script src="/assets/mayo-sound.js" defer></script>
+  <script src="/assets/mayo-lazy.js" defer></script>
 </body>
 </html>
