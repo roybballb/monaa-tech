@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
-  <meta name="description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (150/150 tests, 11 MCP tools).">
+  <meta name="description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (Apache-2.0 core · RLVR-verified test suite).">
   <meta name="author" content="MONAA Systems &amp; Research (github.com/monaa-research)">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MONAA | Make Your Daily Frontier AI Go Further — From Frontier Chat to Deep-Tech Coding">
-  <meta property="og:description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (150/150 tests, 11 MCP tools).">
+  <meta property="og:description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (Apache-2.0 core · RLVR-verified test suite).">
   <meta property="og:url" content="https://monaa.tech/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
   <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
@@ -50,8 +50,7 @@
       {
         "@type": "SoftwareApplication",
         "@id": "https://monaa.tech/#monaa-guard",
-        "name": "monaa-guard",
-        "softwareVersion": "0.2.6",
+        "name": "MONAA-Guard",
         "operatingSystem": "macOS, Linux, Windows, Web",
         "applicationCategory": "DeveloperApplication",
         "license": "https://opensource.org/licenses/Apache-2.0",
@@ -135,6 +134,7 @@
     .section{padding:84px 0}
     .section-sm{padding:52px 0}
     .section-dark{background:var(--dark);color:#FFFFFF}
+    .section-dark-paths{padding:116px 0 92px;scroll-margin-top:96px}
     .section-blue{background:var(--blue-soft)}
     .section-green{background:var(--green-soft)}
     .section-head{max-width:730px;margin-bottom:38px}
@@ -465,6 +465,7 @@
       .trust-item:nth-child(2){border-right:0}
       .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
       .section{padding:58px 0}
+      .section-dark-paths{padding:88px 0 64px;scroll-margin-top:78px}
       .section-sm{padding:40px 0}
       .bar-row{grid-template-columns:100px 1fr 60px;gap:8px;font-size:9px}
       .flow{grid-template-columns:1fr}
@@ -552,7 +553,7 @@
   </svg>
 
   <div class="announcement">
-    <span>monaa-guard v0.2.6 · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
+    <span>MONAA-Guard <span class="mono" data-live-version>Latest Release</span> · Free local compactor and firewall · <a href="#page:Pricing">7-day cloud trial starts on your first cloud call</a></span>
   </div>
 
   <header class="site-header">
@@ -571,7 +572,7 @@
         <a class="page-link" href="#page:Company">Company</a>
       </div>
       <div class="nav-actions">
-        <a class="icon-link" href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener" aria-label="View monaa-guard on GitHub">
+        <a class="icon-link" href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener" aria-label="View MONAA-Guard on GitHub">
           <svg class="ico"><use href="#github"/></svg>
         </a>
         <a class="btn btn-primary btn-small page-link" href="#page:Install">Install free</a>
@@ -599,10 +600,10 @@
               <span>$0 forever local path</span>
               <span>No card</span>
               <span>0 outbound LLM keys</span>
-              <span>Pure Safe Rust · 150/150 tests</span>
+              <span>Pure Safe Rust · RLVR-verified test suite</span>
             </div>
           </div>
-          <div class="terminal" aria-label="Interactive monaa-guard installation and Remote MCP demonstration">
+          <div class="terminal" aria-label="Interactive MONAA-Guard installation and Remote MCP demonstration">
             <div class="terminal-bar">
               <span class="dots"><i></i><i></i><i></i></span>
               <div class="hero-term-tabs" role="tablist" aria-label="Hero quickstart modes">
@@ -618,7 +619,7 @@
                   <code id="heroCommand"><span class="prompt">$</span> <span class="typed-live" id="heroTypedCli"></span><span class="term-cursor" id="heroCursorCli" aria-hidden="true"></span><span class="typed-print-full">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</span></code>
                 </div>
                 <div id="demoOutput">
-                  <div class="hero-check-line" data-hero-cli-line="0"><span class="ok">✓</span> installed monaa-guard v0.2.6</div>
+                  <div class="hero-check-line" data-hero-cli-line="0"><span class="ok">✓</span> installed monaa-guard (Apache-2.0)</div>
                   <div class="hero-check-line" data-hero-cli-line="1"><span class="ok">✓</span> local LLM key custody: 0 keys transmitted</div>
                   <div class="hero-check-line" data-hero-cli-line="2"><span class="ok">✓</span> .env and destructive-command policy active</div>
                   <br>
@@ -632,7 +633,7 @@
                 <div class="remote-endpoint-pill">
                   <span>Streamable HTTP:</span>
                   <code>https://monaa.dev/mcp</code> / <code>monaa.tech/mcp</code>
-                  <b>11 tools</b>
+                  <b>Multi-Region MCP</b>
                 </div>
                 <div class="terminal-prompt-box">
                   <div class="terminal-prompt-head">
@@ -656,7 +657,7 @@
           <div class="verified-audit-strip">
             <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
               <strong>Official MCP Registry</strong>
-              <span>v0.2.6 · 11 Tools</span>
+              <span>Official Claimed · Read-Only MCP</span>
             </a>
             <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
               <strong>BOTERNITY MCP Index</strong>
@@ -888,7 +889,7 @@
             <div class="section-head">
               <div class="eyebrow">The access problem</div>
               <h2>You should not need a bigger AI plan just to send less waste.</h2>
-              <p class="lede">Long web pages, documents, JSON payloads, lockfiles, and build logs consume the same frontier context budget as high-signal work. monaa-guard removes deterministic bloat before it reaches the model.</p>
+              <p class="lede">Long web pages, documents, JSON payloads, lockfiles, and build logs consume the same frontier context budget as high-signal work. MONAA-Guard removes deterministic bloat before it reaches the model.</p>
             </div>
             <div class="grid-3">
               <article class="card">
@@ -1013,7 +1014,7 @@
                 <h2>Use more of the AI access you already have.</h2>
                 <p>Install locally in about ten seconds. No account or payment card required.</p>
               </div>
-              <a class="btn page-link" href="#page:Install">Get monaa-guard <svg class="ico"><use href="#arrow"/></svg></a>
+              <a class="btn page-link" href="#page:Install">Get MONAA-Guard <svg class="ico"><use href="#arrow"/></svg></a>
             </div>
           </div>
         </section>
@@ -1024,9 +1025,9 @@
       <div class="page" data-page="Product">
         <section class="page-hero">
           <div class="container">
-            <div class="eyebrow">monaa-guard</div>
+            <div class="eyebrow">MONAA-Guard</div>
             <h1>One local boundary between your agents and costly mistakes.</h1>
-            <p class="lede">monaa-guard combines deterministic context compaction with a fail-closed MCP and tool-call firewall, built in Pure Safe Rust.</p>
+            <p class="lede">MONAA-Guard combines deterministic context compaction with a fail-closed MCP and tool-call firewall, built in Pure Safe Rust.</p>
             <div class="hero-actions">
               <a class="btn btn-primary page-link" href="#page:Install">Install free</a>
               <a class="btn btn-secondary" href="https://github.com/monaa-research/monaa-guard" target="_blank" rel="noopener">Inspect the source</a>
@@ -1044,7 +1045,7 @@
               <div class="flow">
                 <div class="flow-node"><strong>AI client or agent</strong><span>Claude · Gemini · ChatGPT · Cursor · Codex · Antigravity</span></div>
                 <div class="flow-arrow">→</div>
-                <div class="flow-node" style="border-color:#CB171E"><strong>monaa-guard</strong><span>compact · inspect · fail closed</span></div>
+                <div class="flow-node" style="border-color:#CB171E"><strong>MONAA-Guard</strong><span>compact · inspect · fail closed</span></div>
                 <div class="flow-arrow">→</div>
                 <div class="flow-node"><strong>Tools and model</strong><span>local MCP · filesystem · your BYOK provider</span></div>
               </div>
@@ -1090,7 +1091,7 @@
               <h2>Replace prompt luck with a deterministic boundary.</h2>
             </div>
             <table class="comparison">
-              <thead><tr><th>Problem</th><th>Without a local guard</th><th>With monaa-guard Free</th><th>Optional Cloud Pro</th></tr></thead>
+              <thead><tr><th>Problem</th><th>Without a local guard</th><th>With MONAA-Guard Free</th><th>Optional Cloud Pro</th></tr></thead>
               <tbody>
                 <tr><td>Context bloat</td><td>Raw dumps enter the model window.</td><td>Local deterministic compaction.</td><td>Adds KV-prefix alignment.</td></tr>
                 <tr><td>Sensitive files</td><td>Depends on agent instructions.</td><td>Policy checked before tool execution.</td><td>Signed verification receipts.</td></tr>
@@ -1124,7 +1125,7 @@
           <div class="container">
             <div class="eyebrow">Install locally</div>
             <h1>Start protecting your AI workflow&mdash;from mobile chat to deep-tech CLI.</h1>
-            <p class="lede">Choose your platform or ask your coding agent to install and configure monaa-guard in the current project.</p>
+            <p class="lede">Choose your platform or ask your coding agent to install and configure MONAA-Guard in the current project.</p>
           </div>
         </section>
 
@@ -1289,7 +1290,7 @@ cd monaa-guard
             <div class="verified-audit-strip">
               <a class="verified-audit-pill" href="https://registry.modelcontextprotocol.io/?search=monaa-guard" target="_blank" rel="noopener noreferrer">
                 <strong>Official MCP Registry</strong>
-                <span>v0.2.6 · 11 Tools</span>
+                <span>Official Claimed · Read-Only MCP</span>
               </a>
               <a class="verified-audit-pill" href="https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard" target="_blank" rel="noopener noreferrer">
                 <strong>BOTERNITY MCP Index</strong>
@@ -1428,7 +1429,7 @@ monaa-guard setup --project &amp;&amp; monaa-guard doctor &amp;&amp; monaa-guard
                     <tr><td><code>doctor</code></td><td>Check installation, policies, key custody and local measurements.</td></tr>
                     <tr><td><code>savings</code></td><td>Print a local context-savings report.</td></tr>
                     <tr><td><code>telemetry --status</code></td><td>Confirm default-OFF local telemetry state (0 network calls unless opted in).</td></tr>
-                    <tr><td><code>mcp</code></td><td>Run the standalone local MCP stdio server (11 tools).</td></tr>
+                    <tr><td><code>mcp</code></td><td>Run the standalone local MCP stdio server.</td></tr>
                     <tr><td><code>hook pre-tool</code></td><td>Inspect a tool request before execution.</td></tr>
                     <tr><td><code>hook post-tool</code></td><td>Compact and inspect tool output.</td></tr>
                   </tbody>
@@ -1437,10 +1438,10 @@ monaa-guard setup --project &amp;&amp; monaa-guard doctor &amp;&amp; monaa-guard
               <article id="docs-mcp">
                 <div class="eyebrow">03 · Remote MCP</div>
                 <h2>Zero-install connection path.</h2>
-                <p class="lede">Both <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> serve all 11 tools (<code>v0.2.6</code>), including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
-                <div class="code-box"><pre>Primary: https://monaa.dev/mcp (11 tools)
-Unified Edge: https://monaa.tech/mcp (11 tools)
-Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
+                <p class="lede">Both <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> serve the full read-only Multi-Region Streamable HTTP MCP toolset, including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
+                <div class="code-box"><pre>Primary: https://monaa.dev/mcp
+Unified Edge: https://monaa.tech/mcp
+Geo-routed: https://mcp.monaa.dev/mcp</pre></div>
                 <p style="margin-top:14px"><a class="btn btn-secondary btn-small" href="/workbench/">Launch Live Workbench &rarr;</a></p>
               </article>
               <article id="docs-config">
@@ -1495,7 +1496,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
             </div>
             <div>
               <p class="lede">Access is not only a model-pricing problem. It is also a systems problem: wasted context, accidental data exposure, fragile integrations and opaque claims limit daily frontier chat and deep-tech coding alike.</p>
-              <p>MONAA builds <code>monaa-guard v0.2.6</code> (<code>11</code> tools, <code>150/150</code> tests) to span everyday frontier chatting to deep-tech coding so AI accessibility and adoption become cheaper and a reality for everyone&mdash;with scoped, reproducible benchmarks (<code>78.3% / 4.60x</code> clean <code>o200k_base</code>, <code>63.5%</code> net w/ <code>4,698</code>-tok 11-tool schema, <code>8&ndash;12 &micro;s</code> p50 wire checks).</p>
+              <p>MONAA builds <strong>MONAA-Guard</strong> (Apache-2.0 core &middot; RLVR-verified test suite) to span everyday frontier chatting to deep-tech coding so AI accessibility and adoption become cheaper and a reality for everyone&mdash;with scoped, reproducible benchmarks (<code>78.3% / 4.60x</code> clean <code>o200k_base</code>, <code>8&ndash;12 &micro;s</code> p50 wire checks).</p>
             </div>
           </div>
         </section>
@@ -1527,18 +1528,18 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
               <div class="eyebrow">Founder and systems architect</div>
               <h2>The story behind MONAA.</h2>
               <p class="lede">Aniruddha Roy's background spans intellectual-property law, high-frequency Rust infrastructure, and patent-pending non-neural deterministic NLP infrastructure (zero model weights, bit-exact token preservation).</p>
-              <p>While building AI-assisted systems, he encountered a recurring gap: models can produce convincing explanations while still wasting context, exposing secrets or attempting unsafe actions. monaa-guard was built to place deterministic checks before those actions execute.</p>
+              <p>While building AI-assisted systems, he encountered a recurring gap: models can produce convincing explanations while still wasting context, exposing secrets or attempting unsafe actions. MONAA-Guard was built to place deterministic checks before those actions execute.</p>
               <p class="micro">Organization: MONAA Systems &amp; Research · Official contact: contact@monaa.tech</p>
             </div>
           </div>
         </section>
 
-        <section class="section section-dark">
+        <section class="section section-dark section-dark-paths">
           <div class="container">
             <div class="section-head"><div class="eyebrow" style="color:#8AB4F2">Product architecture</div><h2>One company. Two clearly separated paths.</h2></div>
             <div class="grid-2">
-              <article class="card dark"><span class="tag red">Public developer &amp; chat product</span><h3 style="font-size:28px;margin-top:18px">monaa-guard</h3><p>Free local &amp; remote context compaction and wire protection from everyday frontier chatting to deep-tech coding (<code>v0.2.6</code>, <code>11</code> tools, <code>150/150</code> tests), with optional Cloud Pro controls.</p><a class="btn btn-secondary page-link" href="#page:Product">Explore monaa-guard</a></article>
-              <article class="card dark"><span class="tag">Early access &amp; multi-region MCP hub</span><h3 style="font-size:28px;margin-top:18px">monaa.dev</h3><p>Sovereign consumer-hardware reasoning research dispatch, fail-closed risk infrastructure, and active 11-tool Multi-Region Streamable HTTP MCP endpoints across US, EU, and IN.</p><a class="btn btn-secondary" href="https://monaa.dev" target="_blank" rel="noopener">Visit monaa.dev</a></article>
+              <article class="card dark"><span class="tag red">Public developer &amp; chat product</span><h3 style="font-size:28px;margin-top:18px">MONAA-Guard</h3><p>Free local &amp; remote context compaction and wire protection from everyday frontier chatting to deep-tech coding (Apache-2.0 core &middot; RLVR-verified test suite), with optional Cloud Pro controls.</p><a class="btn btn-secondary page-link" href="#page:Product">Explore MONAA-Guard</a></article>
+              <article class="card dark"><span class="tag">Early access &amp; multi-region MCP hub</span><h3 style="font-size:28px;margin-top:18px">monaa.dev</h3><p>Sovereign consumer-hardware reasoning research dispatch, fail-closed risk infrastructure, and active Multi-Region Streamable HTTP MCP endpoints across US, EU, and IN.</p><a class="btn btn-secondary" href="https://monaa.dev" target="_blank" rel="noopener">Visit monaa.dev</a></article>
             </div>
           </div>
         </section>
@@ -1558,7 +1559,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
         <section class="section">
           <div class="container grid-2">
             <article class="legal-block"><h2>Impersonal software publisher</h2><p>MONAA publishes computational software and does not provide personalised financial, investment, legal, medical or clinical advice. It does not custody user funds.</p></article>
-            <article class="legal-block"><h2>Zero-retention local path</h2><p>The local monaa-guard path transmits zero user LLM API keys or private source files to MONAA. Optional cloud calls operate under separately disclosed processing boundaries.</p></article>
+            <article class="legal-block"><h2>Zero-retention local path</h2><p>The local MONAA-Guard path transmits zero user LLM API keys or private source files to MONAA. Optional cloud calls operate under separately disclosed processing boundaries.</p></article>
             <article class="legal-block"><h2>Open and closed components</h2><p>The local open-core repository remains governed by Apache-2.0. Proprietary cloud engines and billing infrastructure retain separate terms and intellectual-property protections.</p></article>
             <article class="legal-block"><h2>Service limitations</h2><p>The software is provided subject to published warranty disclaimers, acceptable-use restrictions, liability terms and jurisdiction-specific statutory notices.</p></article>
           </div>
@@ -1590,7 +1591,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
         </div>
         <div class="footer-col">
           <h3>Product</h3>
-          <a class="page-link" href="#page:Product">monaa-guard</a>
+          <a class="page-link" href="#page:Product">MONAA-Guard</a>
           <a class="page-link" href="#page:Install">Install</a>
           <a class="page-link" href="#page:Benchmarks">Benchmarks</a>
           <a class="page-link" href="#page:Pricing">Pricing</a>
@@ -1650,11 +1651,11 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
   <script>
     const routes = {
       Home:{title:"MONAA | Make Your Daily Frontier AI Go Further — From Frontier Chat to Deep-Tech Coding",description:"From everyday frontier chat on mobile and web to deep-tech coding — free local & remote context compaction and fail-closed MCP wire protection."},
-      Product:{title:"monaa-guard | Local AI Coding Firewall and Compactor",description:"Explore monaa-guard local compaction, Wire-Shield policies, agent hooks and BYOK custody."},
-      Install:{title:"Install monaa-guard | macOS, Linux, Windows and Cargo",description:"Install and verify monaa-guard locally in one command."},
-      Benchmarks:{title:"monaa-guard Reproducible Benchmarks",description:"Inspect the pinned corpus, token reductions and properly scoped latency measurements."},
-      Pricing:{title:"monaa-guard Pricing | Free Local and Optional Cloud Pro",description:"Free local compaction and firewall protection, plus optional Cloud Pro controls."},
-      Docs:{title:"monaa-guard Documentation",description:"Quick-start documentation, commands, MCP configuration and security boundaries."},
+      Product:{title:"MONAA-Guard | Local AI Coding Firewall and Compactor",description:"Explore MONAA-Guard local compaction, Wire-Shield policies, agent hooks and BYOK custody."},
+      Install:{title:"Install MONAA-Guard | macOS, Linux, Windows and Cargo",description:"Install and verify MONAA-Guard locally in one command."},
+      Benchmarks:{title:"MONAA-Guard Reproducible Benchmarks",description:"Inspect the pinned corpus, token reductions and properly scoped latency measurements."},
+      Pricing:{title:"MONAA-Guard Pricing | Free Local and Optional Cloud Pro",description:"Free local compaction and firewall protection, plus optional Cloud Pro controls."},
+      Docs:{title:"MONAA-Guard Documentation",description:"Quick-start documentation, commands, MCP configuration and security boundaries."},
       Company:{title:"About MONAA | Affordable, Accessible Frontier AI",description:"MONAA builds deterministic infrastructure to make capable AI more affordable and accessible."},
       Legal:{title:"MONAA Legal and Privacy",description:"Plain-language software, privacy and legal boundaries for MONAA products."}
     };
@@ -2114,7 +2115,7 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       survEl.style.color=(!guarded && tInt>=3) ? "#CB171E" : "#141413";
       document.getElementById("rwXCumul").textContent=guarded
         ? `Headroom at T${tInt}: ${Math.round(d.headroom).toLocaleString("en-US")} tok left`
-        : (tInt<3 ? `Turns left before breach: ${3-tInt}` : "Compact with monaa-guard to recover");
+        : (tInt<3 ? `Turns left before breach: ${3-tInt}` : "Compact with MONAA-Guard to recover");
     }
 
     function updateRunway(turnFloat, opts={}){
