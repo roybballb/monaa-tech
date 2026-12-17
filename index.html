@@ -164,6 +164,10 @@
     .mayo-cinema-wrap{margin:0 auto 42px;scroll-margin-top:88px}
     .mayo-cinema-frame{background:#FFFFFF;border:1px solid rgba(20,20,19,0.10);border-radius:8px;overflow:hidden}
     .mayo-cinema-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(20,20,19,0.09);background:#FCFBF8;flex-wrap:wrap}
+    .mayo-cinema-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .mayo-sound-btn{appearance:none;background:#FFFFFF;border:1px solid rgba(20,20,19,0.22);border-radius:6px;padding:4px 10px;font:600 10.5px/1.2 var(--mono);color:#141413;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-soothing),border-color var(--dur-micro) var(--ease-soothing)}
+    .mayo-sound-btn:hover{border-color:#141413}
+    .mayo-sound-btn[aria-pressed="true"]{background:#8AB4F2;border-color:#3B6DB3;color:#141413}
     .mayo-cinema-video{display:block;width:100%;height:auto;aspect-ratio:1200 / 420;background:#FAF9F5}
     .mayo-cinema-poster{display:none;width:100%;height:auto;aspect-ratio:1200 / 420;background:#FAF9F5}
     .terminal{background:#191918;color:#F8F7F2;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(20,20,19,.2);border:1px solid #30302D}
@@ -510,7 +514,7 @@
     }
     @media print{
       html,body{background:#FFFFFF !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      .skip,.skip-link,.mobile-toggle,.dispatch-popover{display:none !important}
+      .skip,.skip-link,.mobile-toggle,.dispatch-popover,.mayo-sound-btn{display:none !important}
       .site-header{position:static !important;backdrop-filter:none !important;background:#FFFFFF !important}
       .announcement{background:#141413 !important;color:#FFFFFF !important}
       .page:not(.active){display:none !important}
@@ -676,10 +680,13 @@
         <section class="container mayo-cinema-wrap" id="mayoCinema" aria-label="MONAA-Guard Mayo 60fps Showcase">
           <div class="mayo-cinema-frame">
             <div class="mayo-cinema-bar">
-              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS INPUT NOISE &middot; 100% FRONTIER IQ</span>
-              <span class="mono-lbl">monaa-guard v0.2.6 &middot; 60fps Live Loop</span>
+              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS MONEY &middot; FULL INTELLIGENCE &middot; SAFE EXECUTION</span>
+              <div class="mayo-cinema-meta">
+                <button type="button" class="mayo-sound-btn" id="mayoSoundBtn" aria-pressed="false" aria-label="Toggle showcase sound effects">Sound FX: Muted</button>
+                <span class="mono-lbl">monaa-guard v0.2.6 &middot; 60fps Live Loop</span>
+              </div>
             </div>
-            <video class="mayo-cinema-video" autoplay muted loop playsinline preload="metadata" width="1200" height="420" poster="/assets/mayo-web-poster.jpg">
+            <video class="mayo-cinema-video" id="mayoVideo" autoplay muted loop playsinline preload="metadata" width="1200" height="420" poster="/assets/mayo-web-poster.jpg">
               <source src="/assets/monaa-mayo-web-loop.webm" type="video/webm">
               <source src="/assets/monaa-mayo-web-loop.mp4" type="video/mp4">
             </video>
@@ -2713,5 +2720,6 @@ Geo-routed: https://mcp.monaa.dev/mcp (11 tools)</pre></div>
       },850);
     });
   </script>
+  <script src="/assets/mayo-sound.js" defer></script>
 </body>
 </html>
