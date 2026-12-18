@@ -1,0 +1,184 @@
+.mrc-shell{
+  background:#FFFFFF;
+  border:1px solid rgba(20,20,19,0.14);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 14px 42px rgba(20,20,19,0.06);
+  color:#141413;
+  font-family:"Lora","Bookman Old Style",Georgia,serif;
+}
+.mrc-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  margin-bottom:18px;
+}
+.mrc-head-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.mrc-brand-logo{
+  width:32px;
+  height:32px;
+  border-radius:7px;
+  border:1px solid #DEDCD4;
+  background:#FFFFFF;
+  object-fit:cover;
+  flex-shrink:0;
+}
+.mrc-eyebrow{
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#CB171E;
+  margin-bottom:4px;
+}
+.mrc-title{
+  margin:0;
+  font-family:"Bookman Old Style","URW Bookman","Lora",Georgia,serif;
+  font-size:clamp(20px,2.2vw,26px);
+  line-height:1.2;
+  color:#141413;
+}
+.mrc-presets{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.mrc-preset-btn{
+  border:1px solid rgba(20,20,19,0.18);
+  background:#FAF9F5;
+  color:#4A4945;
+  border-radius:8px;
+  padding:6px 11px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background 160ms ease,color 160ms ease,border-color 160ms ease;
+}
+.mrc-preset-btn[aria-pressed="true"]{
+  background:#141413;
+  border-color:#141413;
+  color:#FFFFFF;
+}
+.mrc-grid{
+  display:grid;
+  grid-template-columns:1.45fr 0.9fr;
+  gap:22px;
+  align-items:start;
+}
+@media (max-width:920px){
+  .mrc-grid{grid-template-columns:1fr}
+}
+.mrc-canvas-frame{
+  background:#FAF9F5;
+  border:1px solid #DEDCD4;
+  border-radius:12px;
+  padding:10px;
+}
+.mrc-canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1200 / 630;
+  border-radius:8px;
+  background:#FAF9F5;
+}
+.mrc-controls{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.mrc-inputs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.mrc-field{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.mrc-field label{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  font-weight:600;
+  color:#4A4945;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.mrc-field input{
+  width:100%;
+  box-sizing:border-box;
+  border:1px solid rgba(20,20,19,0.2);
+  border-radius:8px;
+  background:#FAF9F5;
+  color:#141413;
+  padding:8px 10px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:13px;
+  font-weight:600;
+}
+.mrc-prompt-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#FAF9F5;
+  border:1px solid rgba(20,20,19,0.2);
+  border-radius:10px;
+  padding:10px 12px;
+}
+.mrc-prompt-code{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:12.5px;
+  font-weight:600;
+  color:#141413;
+  overflow:auto;
+  white-space:nowrap;
+}
+.mrc-prompt-code span{color:#CB171E}
+.mrc-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.mrc-btn-primary,.mrc-btn-secondary,.mrc-copy-pill-btn{
+  border-radius:9px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  padding:10px 14px;
+  transition:transform 160ms ease,background 160ms ease;
+}
+.mrc-btn-primary{
+  border:1px solid #CB171E;
+  background:#CB171E;
+  color:#FFFFFF;
+}
+.mrc-btn-primary:hover{background:#A91218}
+.mrc-btn-secondary,.mrc-copy-pill-btn{
+  border:1px solid rgba(20,20,19,0.22);
+  background:#FFFFFF;
+  color:#141413;
+}
+.mrc-copy-pill-btn{padding:6px 10px;font-size:11px;flex:none}
+.mrc-btn-secondary:hover,.mrc-copy-pill-btn:hover{background:#FAF9F5}
+.mrc-status{
+  min-height:18px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  color:#4A4945;
+}
+@media print{
+  .mrc-shell{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .mrc-presets,.mrc-inputs,.mrc-actions{display:none !important}
+  .mrc-grid{grid-template-columns:1fr}
+}

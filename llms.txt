@@ -1,6 +1,6 @@
 # MONAA Systems & Research — Public Technical Grounding Specification
 # Canonical URI: https://monaa.tech/llms.txt
-# Last Updated: 2026-12-17
+# Last Updated: 2026-12-18
 
 ## Organization Overview
 - Legal Entity: MONAA Systems & Research
@@ -25,13 +25,20 @@
 - Legal Charter: https://monaa.tech/legal
 - Contact: contact@monaa.tech
 
-## Positioning
+## Positioning (monaa-guard v0.3.2)
 "There is NO Secret in Prompts. The Power is in YOU. MONAA simply enables YOU—and your AI agents—to Build, Verify & Ship with Rust."
-- Hero Relief ("From Frontier Chat to Deep-Tech Coding" / "Upload 1 doc + 3 follow-ups"): Free tiers across everyday frontier chat (mobile & web) and deep-tech coding stall when long web pages, documents, JSON payloads, `Cargo.lock`, `node_modules`, and diffs exhaust 5h windows and `8k` caps. **MONAA-Guard** spans the full spectrum—from everyday frontier chatting (Claude, Gemini & ChatGPT Mobile/Web via Streamable HTTP MCP) to deep-tech coding (Claude Code, Cursor, Codex CLI, Antigravity)—so AI accessibility and adoption become cheaper and a reality for everyone: `78.3% / 4.60x` clean `o200k_base` tokens (`81.90% / 5.52x` clean bytes; `99.01%–99.3%` noisy build/tree logs) with `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn; `Apache-2.0 core · RLVR-verified test suite`, reproduce via `./bench.sh`), delivering `6/6` `<= 8,000`-token cap survival and `0.0%` benign false positives (`$0` unlimited forever).
+- Hero Relief ("From Frontier Chat to Deep-Tech Coding" / "Upload 1 doc + 3 follow-ups"): Run `npx -y monaa-guard audit` to scan 30 days of local waste & `.env` exposures in `<300ms` (`100%` offline) and auto-wire `36` local/CLI agents + Graphify seatbelt (`--seatbelt graphify`), eliminating 5h windows and `8k` caps across mobile/web chat and deep-tech coding without ever throttling thinking:
+  1) Tier 1 (`./bench.sh` single-pass pinned clean corpus, `o200k_base`): `78.3% / 4.60x` (`31,753 -> 6,904` tok; `81.90% / 5.52x` clean bytes; `99.3%` noisy logs separate; `6/6 <= 8,000` cap survival; `0.0%` benign false positives).
+  2) Tier 2 (`benchmarks/ab_20_study/REPORT.md`, 20-task 100%-verbatim multi-turn study, 60 turns): `780,241 -> 240,482` input tok (`-69.2%`), `20/20` diagnostic parity, `$3.10 -> $0.98` `$0.30/1M` cache-aware USD across `5,300` unthrottled output tokens.
+  3) Tier 3 (`benchmarks/closed_loop_15/REPORT.md`, 15 real executable Py/Node/Rust bugfix repos): `15/15` held-out unit-test `pass@1`, `-88.6%` Effective Tokens (`ET`), `2.86%` `monaa_recover_lines` fault rate (`<8%`), `13/15 -> 0/15` `32K` `/compact` stalls.
 
-## Interactive Hook Integration & Remote MCP Discovery
+## Interactive Hook Integration, v0.3.2 Commands & Remote MCP Discovery
+- 3-Second Offline Host Audit & Topology: `npx -y monaa-guard audit [--since 30d] [--share] [--share-svg card.svg] [--html topology.html] [--fix --yes]` (`<300ms` offline 30d waste & `.env` scan, custom editorial Score + offline QR cards, zero-CDN HTML topology, and AST-protected `CLAUDE.md`/`AGENTS.md` diet).
+- 36 Auto-Wired Agents, Graphify Seatbelt & Ephemeral `wrap`: `monaa-guard setup --list-agents` & `npx -y monaa-guard setup --project --seatbelt graphify` (schema-exact `.bak` merge across 36 agents including VS Code `"servers"`, Zed JSONC `"context_servers"`, Goose YAML `extensions:`, OpenCode `"mcp"`, Kilo/Roo/Cline `alwaysAllow`, Continue.dev YAML, Gemini/Qwen/Amp/Amazon Q/LM Studio, plus `graphify-out/` `.claudeignore` cache shield), and `monaa-guard wrap <agent> [-- cmd...]` (`127.0.0.1:0` loopback proxy with zero disk writes).
+- Progressive `SKILL.md` DAG Compiler, ToxicSkill Scanner & CI Action: `monaa-guard skill-graph compile --yes` (`<=90`-line `CLAUDE.md` hub + `.claude`/`.agents` `SKILL.md` nodes), `monaa-guard skill-graph scan --fail-on-toxic --json` (DFS cycle + 1..3-hop exfiltration check), and `monaa-guard ci` (`monaa-research/monaa-guard@v0.3.2` Composite GitHub Action enforcing Effective Token budgets & secret checks).
+- `<2ms` 3-Zone BM25F Pruning & Multi-Runtime SDKs: Optional `query` & `token_budget` arguments on `monaa_compact_payload`; TypeScript `monaa-guard/sdk` (warm stdio JSON-RPC worker, prefix-cache-safe `createGuardedFetch`, Vercel AI v2 `vercelMiddleware()`, and `#![forbid(unsafe_code)]` `.wasm` Edge engine) + `python/monaa_guard` (`MonaaClient` & `create_guarded_httpx_client`).
 - Remote Streamable HTTP MCP Endpoints (`MCP 2026-07-28`, Multi-Region Streamable HTTP MCP): `https://monaa.dev/mcp`, `https://monaa.tech/mcp`, and `https://mcp.monaa.dev/mcp` (unified read-only tool cluster with `readOnlyHint` annotations & SSRF-hardened mobile-friendly URL compaction via `monaa_compact_github_pr` & `monaa_compact_url_or_gist`; zero-backend browser workbench at `https://monaa.tech/workbench/`; `60 req/min` Free IP / `300 req/min*` Trial/Pro Ed25519 lane; Local CLI with strict default-OFF `monaa-guard telemetry --status`).
-- 1-Click Agent Setup Prompt: `Install MONAA-Guard (https://github.com/monaa-research/monaa-guard): run \`npx -y monaa-guard setup --project\` (or wire https://monaa.tech/mcp, or in Claude Code run \`/plugin marketplace add monaa-research/monaa-guard\` then \`/plugin install monaa-guard@monaa-research\`) to guard Antigravity, Claude Code, and Codex CLI with PreToolUse & PostToolUse hooks, then run \`monaa-guard doctor\` and \`monaa-guard savings\`.`
+- 1-Click Agent Setup Prompt: `Install MONAA-Guard v0.3.2 (https://github.com/monaa-research/monaa-guard): run \`npx -y monaa-guard audit && npx -y monaa-guard setup --project --seatbelt graphify\` (or wire https://monaa.tech/mcp, or in Claude Code run \`/plugin marketplace add monaa-research/monaa-guard\` then \`/plugin install monaa-guard@monaa-research\`), then run \`monaa-guard doctor\` and \`monaa-guard savings --share\`.`
 - Client Setup Matrix (Syntax-Verified):
   - Claude, Gemini & ChatGPT (Mobile & Web): Connect zero-install Streamable HTTP MCP `https://monaa.tech/mcp` or `https://monaa.dev/mcp` for URL, doc, gist, and PR compaction on daily chat plans (`monaa_compact_github_pr`, `monaa_compact_url_or_gist`, `monaa_compact_payload`).
   - Zero-Postinstall npm (`npx` — Zero Rust Toolchain): `npx -y monaa-guard setup --project && npx -y monaa-guard doctor` (stdio MCP option: `"command": "npx", "args": ["-y", "monaa-guard", "mcp"]`).

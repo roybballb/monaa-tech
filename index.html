@@ -72,6 +72,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/receipt-card.css">
   <style>
     :root{
       --bg:#FAF9F5;--surface:#FFFFFF;--ink:#141413;--muted:#4A4945;
@@ -155,6 +156,12 @@
     .proof-line{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 11px/1.5 var(--mono);color:var(--muted)}
     .proof-line span{display:flex;align-items:center;gap:6px}
     .proof-line span:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%}
+    .hero-audit-pill{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;background:#FFFFFF;border:1px solid rgba(20,20,19,0.16);border-left:4px solid var(--red);border-radius:12px}
+    .hero-audit-pill strong{display:block;font:700 12.5px/1.35 var(--font-body);color:var(--ink)}
+    .hero-audit-pill p{margin:2px 0 0;font:500 11px/1.45 var(--mono);color:var(--muted)}
+    .hero-audit-cmd{display:inline-flex;align-items:center;gap:8px;background:#191918;color:#F8F7F2;border:1px solid #30302D;border-radius:9px;padding:6px 10px;max-width:100%}
+    .hero-audit-cmd code{font:600 11.5px var(--mono);white-space:nowrap;overflow:auto}
+    .hero-audit-cmd .prompt{color:#8AB4F2}
     .verified-audit-wrap{margin:0 auto 28px}
     .verified-audit-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
     .verified-audit-pill{display:flex;flex-direction:column;gap:3px;padding:11px 13px;background:#FFFFFF;border:1px solid rgba(20,20,19,0.16);border-radius:8px;text-decoration:none;color:#141413;transition:transform var(--dur-micro) var(--ease-soothing),border-color var(--dur-micro) var(--ease-soothing),box-shadow var(--dur-micro) var(--ease-soothing)}
@@ -534,7 +541,7 @@
       .cta-band{background:#F4F1EA !important;color:#111111 !important;border:1.5px solid #DEDCD4 !important;border-left:5px solid #CB171E !important;padding:24px 28px !important;break-inside:avoid;page-break-inside:avoid}
       .cta-band h2{color:#111111 !important}
       .cta-band p{color:#4E4C47 !important}
-      .card,.step,.metric,.bars,.price-card,.legal-block,.trust-strip,.site-footer,.code-box{break-inside:avoid;page-break-inside:avoid}
+      .card,.step,.metric,.bars,.price-card,.legal-block,.trust-strip,.site-footer,.code-box,.hero-audit-pill{break-inside:avoid;page-break-inside:avoid}
     }
   </style>
 </head>
@@ -595,6 +602,16 @@
               <a class="btn btn-primary page-link" href="#page:Install">Install free <svg class="ico"><use href="#arrow"/></svg></a>
               <a class="btn btn-secondary page-link" href="#page:Benchmarks">See reproducible evidence</a>
               <a class="btn btn-secondary" href="/workbench/">Launch Live Workbench &rarr;</a>
+            </div>
+            <div class="hero-audit-pill soothing-card">
+              <div>
+                <strong>3-Second Offline Host Audit (v0.3.2)</strong>
+                <p>Scan 30 days of local waste &amp; <code>.env</code> exposures in &lt; 300 ms &mdash; auto-wires 36 agents + Graphify seatbelt, 100% offline</p>
+              </div>
+              <div class="hero-audit-cmd">
+                <code id="heroAuditCmd"><span class="prompt">$</span> npx -y monaa-guard audit</code>
+                <button type="button" class="copy-btn" data-copy="heroAuditCmd" data-copy-text="npx -y monaa-guard audit">Copy</button>
+              </div>
             </div>
             <div class="proof-line">
               <span>$0 forever local path</span>
@@ -919,19 +936,19 @@
             </div>
             <div class="grid-3 steps">
               <article class="step">
-                <h3>Install the verified binary</h3>
-                <p>Use npx (zero Rust toolchain), shell script, PowerShell or Cargo.</p>
-                <code>npx -y monaa-guard setup --project</code>
+                <h3>Audit in &lt; 300 ms (0 writes)</h3>
+                <p>Scan 30 days of local sessions and <code>.env</code> exposures completely offline via npx or native binary.</p>
+                <code>npx -y monaa-guard audit --share</code>
               </article>
               <article class="step">
-                <h3>Wire your project</h3>
-                <p>Create project hooks and guarded MCP configuration with a reversible setup command.</p>
-                <code>monaa-guard setup --project</code>
+                <h3>Auto-wire 36 agents + seatbelt</h3>
+                <p>Non-destructively configure hooks, native schemas, and Graphify <code>.claudeignore</code> protection.</p>
+                <code>monaa-guard setup --project --seatbelt graphify</code>
               </article>
               <article class="step">
-                <h3>Verify and measure</h3>
-                <p>Check policy health, local latency and context savings from your own workload.</p>
-                <code>monaa-guard doctor &amp;&amp; monaa-guard savings</code>
+                <h3>Verify, govern &amp; prune</h3>
+                <p>Compile monolithic <code>CLAUDE.md</code> into progressive <code>SKILL.md</code> DAG nodes and verify wire health.</p>
+                <code>monaa-guard doctor &amp;&amp; monaa-guard skill-graph scan --fail-on-toxic</code>
               </article>
             </div>
           </div>
@@ -956,6 +973,7 @@
               <div class="bar-row"><span>Cargo.lock</span><div class="bar-track"><div class="bar-fill green" style="width:82.8%"></div></div><strong>82.8%</strong></div>
               <p class="micro" style="margin:16px 0 0">Pinned synthetic claims corpus · o200k_base tokens · reproduce with ./bench.sh</p>
             </div>
+            <div id="monaaShareCardMount" style="margin-top:32px" data-mode-label="20-TASK VERBATIM STUDY" data-score="95" data-reduction-pct="69.2" data-tokens-saved="539759" data-usd-saved="2.12" data-shield-detail="20/20 parity · $3.10-&gt;$0.98" data-scope-label="20-task verbatim study · 36 agents"></div>
           </div>
         </section>
 
@@ -1133,7 +1151,8 @@
           <div class="container">
             <div class="tabs" role="tablist" aria-label="Installation options">
               <button type="button" class="tab active" data-tab="mac" role="tab">macOS / Linux</button>
-              <button type="button" class="tab" data-tab="npx" role="tab">npx (npm)</button>
+              <button type="button" class="tab" data-tab="npx" role="tab">npx (audit / setup)</button>
+              <button type="button" class="tab" data-tab="sdk" role="tab">SDK (TS / Vercel / Python / WASM)</button>
               <button type="button" class="tab" data-tab="claude-plugin" role="tab">Claude /plugin</button>
               <button type="button" class="tab" data-tab="windows" role="tab">Windows</button>
               <button type="button" class="tab" data-tab="cargo" role="tab">Cargo</button>
@@ -1143,7 +1162,19 @@
               <div class="code-box"><button type="button" class="copy-btn" data-copy="macInstall">Copy</button><pre id="macInstall">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</pre></div>
             </div>
             <div class="tab-panel" data-panel="npx">
-              <div class="code-box"><button type="button" class="copy-btn" data-copy="npxInstall">Copy</button><pre id="npxInstall">npx -y monaa-guard setup --project</pre></div>
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="npxInstall">Copy</button><pre id="npxInstall">npx -y monaa-guard audit --share
+npx -y monaa-guard setup --project --seatbelt graphify</pre></div>
+            </div>
+            <div class="tab-panel" data-panel="sdk">
+              <div class="code-box"><button type="button" class="copy-btn" data-copy="sdkInstall">Copy</button><pre id="sdkInstall">// npm i monaa-guard (TypeScript / Fetch / Vercel AI v2 / Offline #![forbid(unsafe_code)] .wasm)
+const { createMonaaSdk } = require("monaa-guard/sdk");
+const sdk = createMonaaSdk({ autoFallbackWasm: true });
+const guardedFetch = sdk.createGuardedFetch(fetch); // preserves cached prefix bytes [0..lastToolIdx-1]
+const middleware = sdk.vercelMiddleware(); // compacts trailing tool-result only
+const wasm = await sdk.loadWasmEngine(); // 73 KB offline Rust .wasm (0 child_process calls)
+
+# Python stdlib / httpx wrapper (python/monaa_guard)
+from monaa_guard import MonaaClient, create_guarded_httpx_client</pre></div>
             </div>
             <div class="tab-panel" data-panel="claude-plugin">
               <div class="code-box"><button type="button" class="copy-btn" data-copy="claudePluginInstall">Copy</button><pre id="claudePluginInstall">/plugin marketplace add monaa-research/monaa-guard
@@ -1166,22 +1197,22 @@
           <div class="container">
             <div class="section-head"><div class="eyebrow">Project setup</div><h2>Configure, verify, measure.</h2></div>
             <div class="grid-3 steps">
-              <article class="step"><h3>Wire the project</h3><p>Create supported hooks and local MCP configuration.</p><code>monaa-guard setup --project</code></article>
-              <article class="step"><h3>Check health</h3><p>Confirm key custody, policies and measured local latency.</p><code>monaa-guard doctor</code></article>
-              <article class="step"><h3>See your impact</h3><p>Print the savings card based on your own local activity.</p><code>monaa-guard savings</code></article>
+              <article class="step"><h3>Audit &amp; wire 36 agents</h3><p>Audit local waste in &lt;300ms, wire native schemas, and seatbelt third-party MCPs like Graphify.</p><code>npx -y monaa-guard audit &amp;&amp; monaa-guard setup --project --seatbelt graphify</code></article>
+              <article class="step"><h3>Compile skills &amp; CI ET gate</h3><p>Split bloated <code>CLAUDE.md</code> into progressive <code>SKILL.md</code> DAGs and scan for ToxicSkill exfiltration.</p><code>monaa-guard skill-graph compile --yes &amp;&amp; monaa-guard ci</code></article>
+              <article class="step"><h3>Wrap, recover &amp; share</h3><p>Run any CLI inside an ephemeral loopback wire proxy and export scannable score cards.</p><code>monaa-guard wrap claude -- &amp;&amp; monaa-guard savings --share</code></article>
             </div>
           </div>
         </section>
 
         <section class="section">
           <div class="container">
-            <div class="section-head"><div class="eyebrow">Supported workflows</div><h2>From daily frontier chat to deep-tech coding.</h2></div>
+            <div class="section-head"><div class="eyebrow">Supported workflows</div><h2>From daily frontier chat to 36 auto-wired CLI &amp; IDE agents.</h2></div>
             <div class="grid-2">
               <article class="card client" style="grid-column:1/-1"><div class="client-mark">AI</div><div><h3>Claude, Gemini &amp; ChatGPT (Mobile &amp; Web)</h3><p>Zero-install Streamable HTTP MCP for URL, doc, gist, and PR compaction on daily chat plans (<code>https://monaa.tech/mcp</code> &amp; <code>https://monaa.dev/mcp</code>).</p></div></article>
-              <article class="card client"><div class="client-mark">CC</div><div><h3>Claude Code</h3><p>Install natively via <code>/plugin marketplace add monaa-research/monaa-guard</code> &rarr; <code>/plugin install monaa-guard@monaa-research</code> or run <code>npx -y monaa-guard setup --project</code> for PreToolUse/PostToolUse hooks.</p></div></article>
-              <article class="card client"><div class="client-mark">CU</div><div><h3>Cursor</h3><p>Add the guarded tools server to your project-level MCP configuration.</p></div></article>
-              <article class="card client"><div class="client-mark">CX</div><div><h3>Codex CLI</h3><p>Configure the local proxy or Streamable HTTP endpoint in your Codex MCP settings.</p></div></article>
-              <article class="card client"><div class="client-mark">AG</div><div><h3>Antigravity</h3><p>Use local MCP configuration and shared project state under the same deterministic policy boundary.</p></div></article>
+              <article class="card client"><div class="client-mark">CC</div><div><h3>Claude Code &amp; <code>CLAUDE.md</code> DAG</h3><p>Install via <code>/plugin marketplace add monaa-research/monaa-guard</code> &rarr; <code>/plugin install monaa-guard@monaa-research</code> or <code>npx -y monaa-guard setup --project --seatbelt graphify</code>.</p></div></article>
+              <article class="card client"><div class="client-mark">36</div><div><h3>VS Code, Cursor, Zed JSONC, OpenCode &amp; Goose</h3><p>Schema-exact atomic merge across 36 agents (<code>monaa-guard setup --list-agents</code>): VS Code <code>"servers"</code>, Zed JSONC <code>"context_servers"</code>, Goose YAML, OpenCode <code>"mcp"</code>, and Kilo/Roo/Cline <code>alwaysAllow</code>.</p></div></article>
+              <article class="card client"><div class="client-mark">CX</div><div><h3>Codex, Gemini CLI, Qwen, Amp &amp; Wrap Proxy</h3><p>Configure native MCP settings or launch zero-write ephemeral loopback wire defense via <code>monaa-guard wrap &lt;agent&gt; -- &lt;cmd...&gt;</code>.</p></div></article>
+              <article class="card client"><div class="client-mark">CI</div><div><h3>GitHub Action &amp; Progressive <code>SKILL.md</code></h3><p>Enforce Effective Token (<code>ET</code>) budgets in CI (<code>monaa-guard ci</code> / <code>action.yml</code>) and detect 1..3-hop ToxicSkill leaks via <code>skill-graph scan</code>.</p></div></article>
             </div>
           </div>
         </section>
@@ -1230,6 +1261,41 @@ Run: monaa-guard savings</pre>
 
         <section class="section">
           <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">3-Tier Scoped Evidence Ledger</div>
+              <h2>Single-pass corpus, 20-task verbatim study &amp; 15-task closed-loop unit tests.</h2>
+              <p class="lede">Three independent verification tiers isolate clean single-pass compaction, multi-turn verbatim artifacts with prompt-cache math, and live executable bugfix <code>pass@1</code>.</p>
+            </div>
+            <div class="data-table-wrap" style="margin-bottom:44px">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Evaluation Tier</th><th>Corpus &amp; Scope</th><th>Headline Cut</th><th>Parity / Outcome</th><th>Cost &amp; Recovery Detail</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tier 1 · <code>./bench.sh</code></strong></td>
+                    <td>Single-pass pinned clean corpus (<code>o200k_base</code>)</td>
+                    <td><strong>-78.3% / 4.60x</strong></td>
+                    <td>6/6 &lt;= 8K cap · 0.0% doc inflation</td>
+                    <td>31,753 &rarr; 6,904 tok (99.3% noisy logs separate)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 2 · <code>ab_20_study</code></strong></td>
+                    <td>20-task 100%-verbatim multi-turn study (60 turns)</td>
+                    <td><strong>-69.2% direct in</strong></td>
+                    <td>20/20 parity · 5,300 out tok</td>
+                    <td>780,241 &rarr; 240,482 tok · $3.10 &rarr; $0.98 ($0.30/1M cache)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 3 · <code>closed_loop_15</code></strong></td>
+                    <td>15 real executable repos (Py / Node / Rust tests)</td>
+                    <td><strong>-88.6% ET</strong></td>
+                    <td>15/15 unit-test <code>pass@1</code></td>
+                    <td>2.86% recovery rate (&lt;8%) · 13/15 &rarr; 0/15 32K stalls</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div class="section-head"><div class="eyebrow">Pinned corpus</div><h2>Clean fixtures are reported separately from noisy logs.</h2></div>
             <div class="data-table-wrap">
               <table class="data-table">
@@ -1399,39 +1465,35 @@ cd monaa-guard
           <div class="container docs-layout">
             <aside class="docs-nav" aria-label="Documentation sections">
               <a href="#docs-quick">Quick start</a>
-              <a href="#docs-commands">CLI commands</a>
+              <a href="#docs-commands">CLI &amp; Skill Graph</a>
               <a href="#docs-mcp">Remote MCP</a>
+              <a href="#docs-sdk">SDK &amp; CI Action</a>
               <a href="#docs-config">Configuration</a>
               <a href="#docs-security">Security boundary</a>
             </aside>
             <div class="docs-content">
               <article id="docs-quick">
                 <div class="eyebrow">01 · Quick start</div>
-                <h2>Install and verify.</h2>
-                <div class="code-box"><pre># Zero-Rust npm (npx)
-npx -y monaa-guard setup --project
-npx -y monaa-guard doctor
+                <h2>Audit in &lt;300ms, auto-wire 36 agents, and verify.</h2>
+                <div class="code-box"><pre># 3-second 100% offline 30-day audit + custom share card:
+npx -y monaa-guard audit --share --share-svg audit-card.svg
 
-# Or Claude Code native plugin:
-# /plugin marketplace add monaa-research/monaa-guard
-# /plugin install monaa-guard@monaa-research
-
-# Or native shell installer:
-curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh
-monaa-guard setup --project &amp;&amp; monaa-guard doctor &amp;&amp; monaa-guard savings</pre></div>
+# Auto-wire 36 agents (VS Code, Zed JSONC, Goose, OpenCode, Cursor, Claude) + Graphify seatbelt:
+npx -y monaa-guard setup --project --seatbelt graphify
+monaa-guard doctor &amp;&amp; monaa-guard savings --share</pre></div>
               </article>
               <article id="docs-commands">
-                <div class="eyebrow">02 · CLI commands</div>
-                <h2>Core local workflow.</h2>
+                <div class="eyebrow">02 · CLI &amp; Skill Graph</div>
+                <h2>v0.3.2 deterministic workflow.</h2>
                 <table class="comparison">
                   <tbody>
-                    <tr><td><code>setup --project</code></td><td>Wire supported project hooks and configuration.</td></tr>
-                    <tr><td><code>doctor</code></td><td>Check installation, policies, key custody and local measurements.</td></tr>
-                    <tr><td><code>savings</code></td><td>Print a local context-savings report.</td></tr>
+                    <tr><td><code>audit [--since 30d] [--html|--fix|--share]</code></td><td>Offline scan of 30d session waste &amp; <code>.env</code> leaks; interactive zero-CDN HTML topology &amp; AST-protected memory diet.</td></tr>
+                    <tr><td><code>setup [--project] [--list-agents] [--seatbelt graphify]</code></td><td>Atomic `.bak` merge across 36 agents + Graphify <code>.claudeignore</code> protection.</td></tr>
+                    <tr><td><code>skill-graph compile|scan</code></td><td>Compile <code>CLAUDE.md</code> to progressive <code>SKILL.md</code> DAG nodes; detect cycles &amp; 1..3-hop ToxicSkill leaks.</td></tr>
+                    <tr><td><code>wrap &lt;agent&gt; [-- cmd...]</code></td><td>Ephemeral <code>127.0.0.1:0</code> wire proxy with zero disk writes.</td></tr>
+                    <tr><td><code>ci [--max-effective-tokens N]</code></td><td>Enforce Effective Tokens (<code>ET</code>), secret scans &amp; ToxicSkill checks via GitHub Action (<code>action.yml</code>).</td></tr>
+                    <tr><td><code>mcp</code> &amp; <code>monaa_compact_payload</code></td><td>Local stdio MCP server with <code>&lt;2ms</code> 3-zone BM25F <code>query</code> + <code>token_budget</code> pruning.</td></tr>
                     <tr><td><code>telemetry --status</code></td><td>Confirm default-OFF local telemetry state (0 network calls unless opted in).</td></tr>
-                    <tr><td><code>mcp</code></td><td>Run the standalone local MCP stdio server.</td></tr>
-                    <tr><td><code>hook pre-tool</code></td><td>Inspect a tool request before execution.</td></tr>
-                    <tr><td><code>hook post-tool</code></td><td>Compact and inspect tool output.</td></tr>
                   </tbody>
                 </table>
               </article>
@@ -1444,8 +1506,22 @@ Unified Edge: https://monaa.tech/mcp
 Geo-routed: https://mcp.monaa.dev/mcp</pre></div>
                 <p style="margin-top:14px"><a class="btn btn-secondary btn-small" href="/workbench/">Launch Live Workbench &rarr;</a></p>
               </article>
+              <article id="docs-sdk">
+                <div class="eyebrow">04 · SDK &amp; CI Action</div>
+                <h2>TypeScript, Vercel AI v2, Python &amp; Pure-Rust <code>.wasm</code>.</h2>
+                <div class="code-box"><pre>// npm: monaa-guard/sdk (warm JSON-RPC worker + prefix-cache-safe Fetch + #![forbid(unsafe_code)] .wasm)
+import { createMonaaSdk } from "monaa-guard/sdk";
+const sdk = createMonaaSdk({ autoFallbackWasm: true });
+const guardedFetch = sdk.createGuardedFetch(fetch);
+
+// GitHub Actions (.github/workflows/monaa-ci.yml)
+- uses: monaa-research/monaa-guard@v0.3.2
+  with:
+    max-effective-tokens: "250000"
+    fail-on-exposure: "true"</pre></div>
+              </article>
               <article id="docs-config">
-                <div class="eyebrow">04 · Configuration</div>
+                <div class="eyebrow">05 · Configuration</div>
                 <h2>Guard an MCP filesystem server (or run zero-Rust npx stdio).</h2>
                 <div class="code-box"><pre>{
   "mcpServers": {
@@ -1465,7 +1541,7 @@ Geo-routed: https://mcp.monaa.dev/mcp</pre></div>
 }</pre></div>
               </article>
               <article id="docs-security">
-                <div class="eyebrow">05 · Security boundary</div>
+                <div class="eyebrow">06 · Security boundary</div>
                 <h2>What the local path does and does not claim.</h2>
                 <div class="grid-2">
                   <div class="card"><h3>Enforced locally</h3><p>Configured sensitive-path checks, destructive-command policy, path canonicalisation, payload compaction and local key custody.</p></div>
@@ -2764,5 +2840,6 @@ Geo-routed: https://mcp.monaa.dev/mcp</pre></div>
     });
   </script>
   <script src="/assets/mayo-lazy.js" defer></script>
+  <script src="/assets/receipt-card.js" defer></script>
 </body>
 </html>
