@@ -7,6 +7,9 @@
   box-shadow:0 14px 42px rgba(20,20,19,0.06);
   color:#141413;
   font-family:"Lora","Bookman Old Style",Georgia,serif;
+  box-sizing:border-box;
+  max-width:100%;
+  overflow-x:hidden;
 }
 .mrc-head{
   display:flex;
@@ -70,18 +73,24 @@
 }
 .mrc-grid{
   display:grid;
-  grid-template-columns:1.45fr 0.9fr;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,0.9fr);
   gap:22px;
   align-items:start;
 }
 @media (max-width:920px){
-  .mrc-grid{grid-template-columns:1fr}
+  .mrc-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .mrc-shell{padding:14px}
 }
 .mrc-canvas-frame{
   background:#FAF9F5;
   border:1px solid #DEDCD4;
   border-radius:12px;
   padding:10px;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
 }
 .mrc-canvas{
   display:block;
@@ -95,6 +104,8 @@
   display:flex;
   flex-direction:column;
   gap:14px;
+  min-width:0;
+  max-width:100%;
 }
 .mrc-inputs{
   display:grid;
@@ -135,14 +146,19 @@
   border:1px solid rgba(20,20,19,0.2);
   border-radius:10px;
   padding:10px 12px;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
 }
 .mrc-prompt-code{
   font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:12.5px;
+  font-size:11.5px;
   font-weight:600;
   color:#141413;
-  overflow:auto;
+  overflow-x:auto;
   white-space:nowrap;
+  min-width:0;
+  flex:1;
 }
 .mrc-prompt-code span{color:#CB171E}
 .mrc-actions{

@@ -2,7 +2,7 @@
   "use strict";
 
   var DEFAULT_QR_URL = "https://monaa.tech";
-  var DEFAULT_PROMPT = "npx -y monaa-guard audit";
+  var DEFAULT_PROMPT = "npx -y monaa-guard doctor && npx -y monaa-guard setup --project";
   var LOGO_SRC = "/assets/logo.jpg";
   var cachedLogoImg = null;
   var redrawSubscribers = [];
@@ -414,16 +414,23 @@
     roundRect(ctx, 80, 438, 660, 118, 10, "#FAF9F5", "rgba(20,20,19,0.22)", 1.2);
     ctx.font = "600 11px " + monoFont;
     ctx.fillStyle = "#4A4945";
-    ctx.fillText("DIRECT COPY PROMPT — AUDIT IN <300ms (0 CONFIG WRITES)", 102, 468);
+    ctx.fillText("DIRECT COPY PROMPT — VERIFY & AUTO-WIRE IN <300ms", 102, 468);
     roundRect(ctx, 102, 482, 616, 44, 7, "#FFFFFF", "#DEDCD4", 1);
-    ctx.font = "600 17px " + monoFont;
+    var promptText = "$ " + state.copyPrompt;
+    var promptSize = promptText.length > 44 ? 12.5 : 17;
+    ctx.font = "600 " + promptSize + "px " + monoFont;
+    while (promptSize > 9.5 && ctx.measureText(promptText).width > 580) {
+      promptSize -= 0.5;
+      ctx.font = "600 " + promptSize + "px " + monoFont;
+    }
+    var dollarW = ctx.measureText("$ ").width;
     ctx.fillStyle = "#CB171E";
-    ctx.fillText("$", 120, 510);
+    ctx.fillText("$", 118, 509);
     ctx.fillStyle = "#141413";
-    ctx.fillText(" " + state.copyPrompt, 134, 510);
+    ctx.fillText(state.copyPrompt, 118 + dollarW, 509);
     ctx.font = "500 11px " + monoFont;
     ctx.fillStyle = "#4A4945";
-    ctx.fillText("Apache-2.0 · Zero API Keys · 21 RLVR gates · 183 passing tests", 102, 546);
+    ctx.fillText("Apache-2.0 · Zero API Keys · 22 RLVR gates · 183 passing tests", 102, 546);
 
     // Right Column: Setup Score Panel beside Scannable Offline QR
     roundRect(ctx, 768, 66, 352, 114, 10, "#FAF9F5", "#DEDCD4", 1.2);
@@ -524,7 +531,7 @@
       '      </div>',
       '      <div class="mrc-prompt-box">',
       '        <code class="mrc-prompt-code"><span>$</span> ' + DEFAULT_PROMPT + '</code>',
-      '        <button type="button" class="mrc-copy-pill-btn" data-mrc-copy-prompt>Copy Audit Prompt</button>',
+      '        <button type="button" class="mrc-copy-pill-btn" data-mrc-copy-prompt>Copy Prompt</button>',
       '      </div>',
       '      <div class="mrc-actions">',
       '        <button type="button" class="mrc-btn-primary" data-mrc-download>Download Custom Card (PNG)</button>',
@@ -596,7 +603,7 @@
         navigator.clipboard.writeText(DEFAULT_PROMPT).then(function () {
           copyPromptBtn.textContent = "✓ Copied";
           statusEl.textContent = "Copied `" + DEFAULT_PROMPT + "` to clipboard.";
-          setTimeout(function () { copyPromptBtn.textContent = "Copy Audit Prompt"; }, 1800);
+          setTimeout(function () { copyPromptBtn.textContent = "Copy Prompt"; }, 1800);
         }).catch(function () {
           statusEl.textContent = "Run manually: " + DEFAULT_PROMPT;
         });
@@ -646,7 +653,7 @@
         var txt = [
           "monaa-guard v0.3.2 | " + pct + "% input bloat cut (" + tokens + " o200k_base tok, ~$" + usd + " saved) | Score " + score + "/100",
           "Wire-Shield: ~" + state.wireUs + " us p50 (" + state.shieldDetail + ") · 0 outbound LLM keys · #![forbid(unsafe_code)]",
-          "Audit offline in <300ms: $ npx -y monaa-guard audit --share · https://monaa.tech"
+          "Verify & wire in <300ms: $ npx -y monaa-guard doctor && npx -y monaa-guard setup --project · https://monaa.tech"
         ].join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(function () {
