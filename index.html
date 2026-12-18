@@ -1167,11 +1167,11 @@ npx -y monaa-guard setup --project --seatbelt graphify</pre></div>
             </div>
             <div class="tab-panel" data-panel="sdk">
               <div class="code-box"><button type="button" class="copy-btn" data-copy="sdkInstall">Copy</button><pre id="sdkInstall">// npm i monaa-guard (TypeScript / Fetch / Vercel AI v2 / Offline #![forbid(unsafe_code)] .wasm)
-const { createMonaaSdk } = require("monaa-guard/sdk");
+const { createMonaaSdk, loadWasmEngine } = require("monaa-guard/sdk");
 const sdk = createMonaaSdk({ autoFallbackWasm: true });
 const guardedFetch = sdk.createGuardedFetch(fetch); // preserves cached prefix bytes [0..lastToolIdx-1]
 const middleware = sdk.vercelMiddleware(); // compacts trailing tool-result only
-const wasm = await sdk.loadWasmEngine(); // 73 KB offline Rust .wasm (0 child_process calls)
+const wasm = await loadWasmEngine(); // 73 KB offline Rust .wasm (0 child_process calls)
 
 # Python stdlib / httpx wrapper (python/monaa_guard)
 from monaa_guard import MonaaClient, create_guarded_httpx_client</pre></div>
