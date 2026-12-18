@@ -15,17 +15,24 @@
     <meta property="og:url" content="https://monaa.tech/workbench/" />
     <meta name="twitter:card" content="summary_large_image" />
     <script src="/workbench/assets/wasm-runner.js" defer></script>
-    <script type="module" crossorigin src="/workbench/assets/index-73578f0e.js"></script>
+    <script type="module" crossorigin src="/workbench/assets/index-74b91e0f.js"></script>
     <link rel="stylesheet" crossorigin href="/workbench/assets/index-BmnRb2QU.css">
     <link rel="stylesheet" href="/assets/receipt-card.css">
+    <link rel="stylesheet" href="/assets/per-task-explorer.css">
   </head>
   <body class="bg-[#FAF9F5] text-[#141413] antialiased selection:bg-[#8AB4F2]/40 selection:text-[#141413]">
     <div id="root" class="min-h-screen"></div>
+    <section class="lg:pl-68 px-4 sm:px-8 pb-10" aria-label="Closed-Loop 4-Head Cost Explorer">
+      <div class="mx-auto w-full max-w-[1160px]">
+        <div id="workbenchPerTaskMount"></div>
+      </div>
+    </section>
     <section class="lg:pl-68 px-4 sm:px-8 pb-14" aria-label="Custom Score &amp; QR Share Card">
       <div class="mx-auto w-full max-w-[1160px]">
-        <div id="workbenchShareMount" data-mode-label="20-TASK VERBATIM STUDY" data-score="95" data-reduction-pct="69.2" data-tokens-saved="539759" data-usd-saved="2.12" data-shield-detail="20/20 parity · $3.10-&gt;$0.98" data-scope-label="20-task verbatim study · 36 agents"></div>
+        <div id="monaaShareCardMount" data-mode-label="20-TASK VERBATIM STUDY" data-score="95" data-reduction-pct="69.2" data-tokens-saved="539759" data-usd-saved="2.12" data-shield-detail="20/20 parity · $3.10-&gt;$0.98" data-scope-label="20-task verbatim study · 36 agents"></div>
       </div>
     </section>
     <script src="/assets/receipt-card.js" defer></script>
+    <script src="/assets/per-task-explorer.js" defer></script>
   </body>
 </html>
