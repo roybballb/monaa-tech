@@ -1,3 +1,4 @@
+#root{min-height:110vh}
 .mrc-shell{
   background:#FFFFFF;
   border:1px solid rgba(20,20,19,0.14);
@@ -178,7 +179,8 @@
   color:#4A4945;
 }
 @media print{
-  .mrc-shell{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  #root{min-height:110vh}
+.mrc-shell{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
   .mrc-presets,.mrc-inputs,.mrc-actions{display:none !important}
   .mrc-grid{grid-template-columns:1fr}
 }
