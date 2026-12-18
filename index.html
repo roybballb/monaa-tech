@@ -179,17 +179,17 @@
               <div class="hero-term-panel" data-hero-panel="remote" role="tabpanel">
                 <div class="remote-endpoint-pill">
                   <span>Streamable HTTP:</span>
-                  <code>https://monaa.dev/mcp</code> / <code>monaa.tech/mcp</code>
+                  <code>https://monaa.tech/mcp</code> / <code>monaa.dev/mcp</code>
                   <b>Multi-Region MCP</b>
                 </div>
                 <div class="terminal-prompt-box">
                   <div class="terminal-prompt-head">
                     <span>1-Click Copy Prompt</span>
-                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt" data-copy-text='Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.'>Copy prompt</button>
+                    <button type="button" class="copy-btn copy-btn-accent" data-copy="heroRemotePrompt" data-copy-text='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.'>Copy prompt</button>
                   </div>
                   <div class="hero-prompt-stack">
-                    <pre class="terminal-prompt-text hero-prompt-ghost" aria-hidden="true">Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.</pre>
-                    <pre class="terminal-prompt-text" id="heroRemotePrompt"><span class="typed-live" id="heroTypedRemote"></span><span class="term-cursor" id="heroCursorRemote" aria-hidden="true"></span><span class="typed-print-full">Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.</span></pre>
+                    <pre class="terminal-prompt-text hero-prompt-ghost" aria-hidden="true">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.</pre>
+                    <pre class="terminal-prompt-text" id="heroRemotePrompt"><span class="typed-live" id="heroTypedRemote"></span><span class="term-cursor" id="heroCursorRemote" aria-hidden="true"></span><span class="typed-print-full">Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.</span></pre>
                   </div>
                 </div>
                 <div class="hero-check-line" data-hero-remote-line="0"><span class="ok">✓</span> <code>monaa_doctor</code> · 10 µs p50 wire check · 0 keys sent</div>
@@ -1033,9 +1033,9 @@ npx -y monaa-guard audit --share --share-svg audit-card.svg</pre></div>
               <article id="docs-mcp">
                 <div class="eyebrow">03 · Remote MCP</div>
                 <h2>Zero-install connection path.</h2>
-                <p class="lede">Both <code>https://monaa.dev/mcp</code> and <code>https://monaa.tech/mcp</code> serve the full read-only Multi-Region Streamable HTTP MCP toolset, including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
-                <div class="code-box"><pre>Primary: https://monaa.dev/mcp
-Unified Edge: https://monaa.tech/mcp
+                <p class="lede">Both <code>https://monaa.tech/mcp</code> and <code>https://monaa.dev/mcp</code> serve the full read-only Multi-Region Streamable HTTP MCP toolset, including mobile-friendly <code>monaa_compact_github_pr</code> &amp; <code>monaa_compact_url_or_gist</code>. Local installation gives the strongest local tool boundary with default-OFF telemetry (<code>monaa-guard telemetry --status</code>).</p>
+                <div class="code-box"><pre>Primary: https://monaa.tech/mcp
+Secondary: https://monaa.dev/mcp
 Geo-routed: https://mcp.monaa.dev/mcp</pre></div>
                 <p style="margin-top:14px"><a class="btn btn-secondary btn-small" href="/workbench/">Launch Live Workbench &rarr;</a></p>
               </article>
@@ -1226,7 +1226,7 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
       </div>
       <div class="footer-bottom">
         <span>© 2026 MONAA Systems &amp; Research · Pure Safe Rust · 100% BYOK · Zero LLM Keys Escrowed</span>
-        <span>Apache-2.0 Local Core · <a href="https://monaa.dev/mcp" target="_blank" rel="noopener">monaa.dev/mcp</a></span>
+        <span>Apache-2.0 Local Core · <a href="https://monaa.tech/mcp" target="_blank" rel="noopener">monaa.tech/mcp</a> · <a href="https://monaa.dev/mcp" target="_blank" rel="noopener">monaa.dev/mcp</a></span>
       </div>
     </div>
   </footer>
@@ -1489,7 +1489,7 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
     });
 
     const HERO_CLI_CMD="curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh";
-    const HERO_REMOTE_PROMPT='Connect to https://monaa.dev/mcp (or https://monaa.tech/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.';
+    const HERO_REMOTE_PROMPT='Connect to https://monaa.tech/mcp (or https://monaa.dev/mcp) and run monaa_doctor, test monaa_check_command_safety with candidate_input="cat .env" and path=".env", and compact https://raw.githubusercontent.com/monaa-research/monaa-guard/main/Cargo.lock via monaa_compact_url_or_gist.';
     const heroSlider=document.getElementById("heroTermSlider");
     const heroTypedCli=document.getElementById("heroTypedCli");
     const heroTypedRemote=document.getElementById("heroTypedRemote");
