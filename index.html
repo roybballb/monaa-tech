@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
-  <meta name="description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (Apache-2.0 core · RLVR-verified test suite).">
+  <meta name="description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (80.1% / 5.02x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (Apache-2.0 core · RLVR-verified test suite).">
   <meta name="author" content="MONAA Systems &amp; Research (github.com/monaa-research)">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MONAA | Make Your Daily Frontier AI Go Further — From Frontier Chat to Deep-Tech Coding">
-  <meta property="og:description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (78.3% / 4.60x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (Apache-2.0 core · RLVR-verified test suite).">
+  <meta property="og:description" content="From everyday frontier chat on mobile and web to deep-tech coding — free local &amp; remote context compaction (80.1% / 5.02x clean o200k_base) and fail-closed MCP wire protection. Built in Pure Safe Rust (Apache-2.0 core · RLVR-verified test suite).">
   <meta property="og:url" content="https://monaa.tech/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
   <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
@@ -136,7 +136,7 @@
             </div>
             <div class="hero-audit-pill soothing-card">
               <div>
-                <strong>3-Second Offline Verification (v0.3.2)</strong>
+                <strong>3-Second Offline Verification (v0.3.3)</strong>
                 <p>Verify ~10 &mu;s local Wire-Shield &amp; 0 outbound LLM keys in &lt; 300 ms &mdash; then run <code>setup --project</code> (36 agents) &amp; <code>audit --share</code></p>
               </div>
               <div class="hero-audit-cmd">
@@ -172,8 +172,8 @@
                   <div class="hero-check-line" data-hero-cli-line="2"><span class="ok">✓</span> .env and destructive-command policy active</div>
                   <br>
                   <div class="dim">Pinned clean token corpus</div>
-                  <div class="demo-meter"><span id="heroMeterFill"></span></div>
-                  <div><span class="ok typed-live" id="heroPctVal">0.0%</span><span class="ok typed-print-full">78.3%</span> token reduction · <span class="warn typed-live" id="heroMultVal">1.00x</span><span class="warn typed-print-full">4.60x</span></div>
+                  <div class="demo-meter"><span id="heroMeterFill" style="transform:scaleX(0.801)"></span></div>
+                  <div><span class="ok typed-live" id="heroPctVal">80.1%</span><span class="ok typed-print-full">80.1%</span> token reduction · <span class="warn typed-live" id="heroMultVal">5.02x</span><span class="warn typed-print-full">5.02x</span></div>
                 </div>
                 <button type="button" class="copy-btn" id="runDemo" style="margin-top:15px;padding:8px 11px">Run doctor demo</button>
               </div>
@@ -216,16 +216,52 @@
               <span>10.0/10 Security · 0 CVEs</span>
             </a>
             <a class="verified-audit-pill" href="https://glama.ai/mcp/servers/monaa-research/monaa-guard" target="_blank" rel="noopener noreferrer">
-              <strong>Glama &amp; Crates.io</strong>
+              <strong>Glama MCP</strong>
               <span>Official Claimed · Apache-2.0</span>
             </a>
+            <a class="verified-audit-pill" href="https://crates.io/crates/monaa-guard" target="_blank" rel="noopener noreferrer">
+              <strong>Crates.io</strong>
+              <span>Pure Safe Rust · Apache-2.0</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="container p0-dl-wrap" id="heroDownloads" aria-label="Direct v0.3.3 Binary Downloads">
+          <div class="p0-dl-strip">
+            <div class="p0-dl-head">
+              <div class="p0-dl-title">
+                <strong>Direct v0.3.3 Downloads · SHA-256 Verified (0 Python, 0 Rust Toolchain)</strong>
+                <span id="p0TrustLine">$0 forever local · 0 keys leave host · --compact-schema default (-51.2% $/solved)</span>
+              </div>
+              <div class="p0-dl-actions">
+                <a class="p0-dl-btn is-primary" id="heroPrimaryBin" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.tar.gz" rel="noopener noreferrer">Download macOS ARM64 (.tar.gz)</a>
+                <a class="p0-dl-btn is-mcpb" id="heroPrimaryMcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.mcpb" rel="noopener noreferrer">1-Click Claude .mcpb</a>
+                <a class="p0-dl-btn" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt</a>
+                <button type="button" class="p0-dl-btn" id="heroAgentPromptCopy" data-copy-text="Install MONAA-Guard v0.3.3 (https://github.com/monaa-research/monaa-guard): run npx -y monaa-guard doctor &amp;&amp; npx -y monaa-guard setup --project --seatbelt graphify &amp;&amp; npx -y monaa-guard audit --share" data-copied-label="✓ Copied — paste into Claude, Cursor, Codex, or Antigravity">Copy Agent Prompt</button>
+              </div>
+            </div>
+            <div class="p0-dl-after" id="heroDlAfter" role="status" aria-live="polite">
+              <code id="heroDlVerifyCmd">shasum -a 256 -c SHA256SUMS.txt --ignore-missing &amp;&amp; npx -y monaa-guard doctor &amp;&amp; npx -y monaa-guard setup --project --seatbelt graphify</code>
+              <button type="button" class="p0-dl-btn" data-copy="heroDlVerifyCmd" data-copy-text="shasum -a 256 -c SHA256SUMS.txt --ignore-missing &amp;&amp; npx -y monaa-guard doctor &amp;&amp; npx -y monaa-guard setup --project --seatbelt graphify" data-copied-label="✓ Copied verify command">Copy Verify Command</button>
+            </div>
+            <details class="p0-dl-details">
+              <summary>All 5 platforms &amp; .mcpb bundles (11 release.yml v0.3.3 assets) &#9662;</summary>
+              <div class="p0-dl-matrix">
+                <div class="p0-dl-card"><strong>macOS Apple Silicon (arm64)</strong><span>aarch64-apple-darwin</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>macOS Intel (x64)</strong><span>x86_64-apple-darwin</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-apple-darwin.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-apple-darwin.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Windows (x64)</strong><span>x86_64-pc-windows-gnu</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-pc-windows-gnu.zip" rel="noopener noreferrer">.zip</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-pc-windows-gnu.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Linux (x64 musl static)</strong><span>x86_64-unknown-linux-musl</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-unknown-linux-musl.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-unknown-linux-musl.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Linux (ARM64 musl static)</strong><span>aarch64-unknown-linux-musl</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-unknown-linux-musl.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-unknown-linux-musl.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>SHA-256 Checksums</strong><span>All 10 binary &amp; .mcpb digests</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt</a></div></div>
+              </div>
+            </details>
           </div>
         </div>
 
         <section class="container mayo-cinema-wrap" id="mayoCinema" aria-label="MONAA-Guard Scene 01 Effort Routing Micro-Illustration">
           <div class="mayo-cinema-frame">
             <div class="mayo-cinema-bar">
-              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS INPUT NOISE &middot; 100% FRONTIER IQ</span>
+              <span class="mono-lbl" style="color:#741822;font-weight:700">LESS INPUT NOISE &middot; 0 OUTPUT TOKENS CAPPED</span>
               <span class="mono-lbl">Scene 01 &middot; Effort &amp; Context Routing</span>
             </div>
             <video class="mayo-cinema-video" autoplay muted loop playsinline preload="metadata" width="1200" height="440" poster="/assets/scene01-poster.jpg">
@@ -262,8 +298,8 @@
                 <button type="button" class="seg-btn rw-surface" data-rw-surface="cli" aria-pressed="false">Deep-Tech CLI</button>
               </div>
               <div class="seg-group" role="group" aria-label="Workload toggle">
-                <button type="button" class="seg-btn rw-work" data-rw-work="docs" aria-pressed="true">1 Doc + Follow-Ups (-78.3%)</button>
-                <button type="button" class="seg-btn rw-work" data-rw-work="pr" aria-pressed="false">GitHub PR (-66.1%)</button>
+                <button type="button" class="seg-btn rw-work" data-rw-work="docs" aria-pressed="true">1 Doc + Follow-Ups (-80.1%)</button>
+                <button type="button" class="seg-btn rw-work" data-rw-work="pr" aria-pressed="false">GitHub PR (-71.8%)</button>
                 <button type="button" class="seg-btn rw-work" data-rw-work="url" aria-pressed="false">Web Log (-99.3%)</button>
               </div>
               <div class="seg-group">
@@ -317,7 +353,7 @@
               <div class="rw-xcell">
                 <div class="mono-lbl">Selected Turn X-Ray</div>
                 <div class="rw-xval" id="rwXTurn">Turn 06 · 2,640 tok</div>
-                <div class="rw-xsub" id="rwXSave">Stripped 6,264 bloat tok (-78.3%)</div>
+                <div class="rw-xsub" id="rwXSave">Stripped 6,264 bloat tok (-80.1%)</div>
               </div>
               <div class="rw-xcell">
                 <div class="mono-lbl">Thinking Allocation</div>
@@ -425,7 +461,7 @@
 
         <section class="trust-strip" aria-label="Verified product facts">
           <div class="container trust-grid">
-            <div class="trust-item"><strong>78.3%</strong><span>clean-token reduction on pinned corpus</span></div>
+            <div class="trust-item"><strong>80.1%</strong><span>clean-token reduction on pinned corpus</span></div>
             <div class="trust-item"><strong>8–12 µs</strong><span>p50 in-process wire checks</span></div>
             <div class="trust-item"><strong>6 / 6</strong><span>fixtures kept at or below 8,000 tokens</span></div>
             <div class="trust-item"><strong>0 keys</strong><span>outbound user LLM keys</span></div>
@@ -493,25 +529,25 @@
               <p class="lede">The published corpus separates clean source material, noisy logs, in-process checks and process-spawn overhead. Your results will depend on workload mix.</p>
             </div>
             <div class="grid-4" style="margin-bottom:22px">
-              <div class="metric"><b>4.60x</b><span>clean o200k_base token multiplier</span><small>78.3% reduction before schema overhead.</small></div>
-              <div class="metric"><b>5.52x</b><span>clean byte multiplier</span><small>105,650 B reduced to 19,126 B.</small></div>
+              <div class="metric"><b>5.02x</b><span>clean o200k_base token multiplier</span><small>80.1% reduction before schema overhead.</small></div>
+              <div class="metric"><b>6.44x</b><span>clean byte multiplier</span><small>105,650 B reduced to 16,402 B.</small></div>
               <div class="metric"><b>99.3%</b><span>noisy-log token reduction</span><small>Reported separately from clean code.</small></div>
               <div class="metric"><b>2.21–2.78 ms</b><span>CLI hook process spawn</span><small>Never conflated with in-process checks.</small></div>
             </div>
             <div class="bars">
               <div class="bar-row"><span>Clean code</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><strong>86.0%</strong></div>
-              <div class="bar-row"><span>Git diff</span><div class="bar-track"><div class="bar-fill blue" style="width:66.1%"></div></div><strong>66.1%</strong></div>
+              <div class="bar-row"><span>Git diff</span><div class="bar-track"><div class="bar-fill blue" style="width:71.8%"></div></div><strong>71.8%</strong></div>
               <div class="bar-row"><span>Cargo.lock</span><div class="bar-track"><div class="bar-fill green" style="width:82.8%"></div></div><strong>82.8%</strong></div>
               <p class="micro" style="margin:16px 0 0">Pinned synthetic claims corpus · o200k_base tokens · reproduce with ./bench.sh</p>
             </div>
-            <div id="monaaShareCardMount" style="margin-top:32px" data-mode-label="20-TASK VERBATIM STUDY" data-score="95" data-reduction-pct="69.2" data-tokens-saved="539759" data-usd-saved="2.12" data-shield-detail="20/20 parity · $3.10-&gt;$0.98" data-scope-label="20-task verbatim study · 36 agents"></div>
+            <div id="monaaShareCardMount" style="margin-top:32px" data-mode-label="20-TASK VERBATIM STUDY" data-score="95" data-reduction-pct="67.9" data-tokens-saved="529669" data-usd-saved="2.08" data-shield-detail="20/20 parity · $3.10-&gt;$1.02" data-scope-label="20-task verbatim study · 36 agents"></div>
           </div>
         </section>
 
         <section class="container mayo-cinema-wrap" style="margin:36px auto" aria-label="MONAA-Guard Scene 04 Universal Convergence Micro-Illustration">
           <div class="mayo-cinema-frame">
             <div class="mayo-cinema-bar">
-              <span class="mono-lbl" style="color:#141413;font-weight:700">ANY AI MODEL &middot; $0 CORE &middot; LIVE BETA $3.90 / &#8377;9</span>
+              <span class="mono-lbl" style="color:#141413;font-weight:700">ANY AI MODEL &middot; $0 CORE &middot; $3.90 MO 1 ($25/MO) &middot; &#8377;9 FIRST 30D (&#8377;999/30D MANUAL)</span>
               <span class="mono-lbl">Scene 04 &middot; Universal MCP Convergence</span>
             </div>
             <video class="mayo-cinema-video" id="scene04Video" muted loop playsinline preload="none" width="1200" height="440" poster="/assets/scene04-poster.jpg" data-lazy-mayo>
@@ -725,6 +761,35 @@ from monaa_guard import MonaaClient, create_guarded_httpx_client</pre></div>
           </div>
         </section>
 
+        <section class="section-sm" id="directDownloads">
+          <div class="container">
+            <div class="p0-dl-strip">
+              <div class="p0-dl-head">
+                <div class="p0-dl-title">
+                  <strong>Direct v0.3.3 Prebuilt Binaries &amp; Claude Desktop .mcpb (All 11 Release Assets)</strong>
+                  <span>$0 forever local · 0 keys leave host · --compact-schema default (-51.2% $/solved)</span>
+                </div>
+                <div class="p0-dl-actions">
+                  <a class="p0-dl-btn is-primary" id="installPrimaryBin" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.tar.gz" rel="noopener noreferrer">Download macOS ARM64 (.tar.gz)</a>
+                  <a class="p0-dl-btn is-mcpb" id="installPrimaryMcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.mcpb" rel="noopener noreferrer">1-Click Claude .mcpb</a>
+                </div>
+              </div>
+              <div class="p0-dl-matrix">
+                <div class="p0-dl-card"><strong>macOS Apple Silicon (arm64)</strong><span>monaa-guard-v0.3.3-aarch64-apple-darwin</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-apple-darwin.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>macOS Intel (x64)</strong><span>monaa-guard-v0.3.3-x86_64-apple-darwin</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-apple-darwin.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-apple-darwin.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Windows (x64)</strong><span>monaa-guard-v0.3.3-x86_64-pc-windows-gnu</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-pc-windows-gnu.zip" rel="noopener noreferrer">.zip</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-pc-windows-gnu.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Linux (x64 musl static)</strong><span>monaa-guard-v0.3.3-x86_64-unknown-linux-musl</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-unknown-linux-musl.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-x86_64-unknown-linux-musl.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Linux (ARM64 musl static)</strong><span>monaa-guard-v0.3.3-aarch64-unknown-linux-musl</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-unknown-linux-musl.tar.gz" rel="noopener noreferrer">.tar.gz</a><a class="is-mcpb" data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/monaa-guard-v0.3.3-aarch64-unknown-linux-musl.mcpb" rel="noopener noreferrer">.mcpb</a></div></div>
+                <div class="p0-dl-card"><strong>Verify Release Integrity</strong><span>SHA-256 manifest for all 10 assets</span><div class="p0-dl-links"><a data-p0-dl href="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt</a></div></div>
+              </div>
+              <div class="p0-dl-after" id="installDlAfter" role="status" aria-live="polite">
+                <code id="installDlVerifyCmd">shasum -a 256 -c SHA256SUMS.txt --ignore-missing &amp;&amp; npx -y monaa-guard doctor &amp;&amp; npx -y monaa-guard setup --project --seatbelt graphify</code>
+                <button type="button" class="p0-dl-btn" data-copy="installDlVerifyCmd" data-copy-text="shasum -a 256 -c SHA256SUMS.txt --ignore-missing &amp;&amp; npx -y monaa-guard doctor &amp;&amp; npx -y monaa-guard setup --project --seatbelt graphify" data-copied-label="✓ Copied verify command">Copy Verify Command</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="section section-blue">
           <div class="container">
             <div class="section-head"><div class="eyebrow">Project setup</div><h2>Configure, verify, measure.</h2></div>
@@ -784,9 +849,9 @@ Run: monaa-guard savings</pre>
 
         <section class="section-sm">
           <div class="container grid-4">
-            <div class="metric"><b>78.3%</b><span>clean token reduction</span><small>4.60x on o200k_base.</small></div>
-            <div class="metric"><b>62.9%</b><span>net token reduction</span><small>After 4,881-token 11-tool schema.</small></div>
-            <div class="metric"><b>81.90%</b><span>clean byte reduction</span><small>5.52x aggregate.</small></div>
+            <div class="metric"><b>80.1%</b><span>clean token reduction</span><small>5.02x on o200k_base.</small></div>
+            <div class="metric"><b>64.7%</b><span>net token reduction</span><small>After 4,881-tok TDQS lock (1,032 tok compact).</small></div>
+            <div class="metric"><b>84.48%</b><span>clean byte reduction</span><small>6.44x aggregate.</small></div>
             <div class="metric"><b>6 / 6</b><span>cap survival</span><small>At or below 8,000 tokens.</small></div>
           </div>
         </section>
@@ -807,23 +872,37 @@ Run: monaa-guard savings</pre>
                   <tr>
                     <td><strong>Tier 1 · <code>./bench.sh</code></strong></td>
                     <td>Single-pass pinned clean corpus (<code>o200k_base</code>)</td>
-                    <td><strong>-78.3% / 4.60x</strong></td>
+                    <td><strong>-80.1% / 5.02x</strong></td>
                     <td>6/6 &lt;= 8K cap · 0.0% doc inflation</td>
-                    <td>31,753 &rarr; 6,904 tok (99.3% noisy logs separate)</td>
+                    <td>31,753 &rarr; 6,320 tok (99.0%–99.3% noisy logs separate)</td>
                   </tr>
                   <tr>
                     <td><strong>Tier 2 · <code>ab_20_study</code></strong></td>
                     <td>20-task 100%-verbatim multi-turn study (60 turns)</td>
-                    <td><strong>-69.2% direct in</strong></td>
+                    <td><strong>-67.9% direct in</strong></td>
                     <td>20/20 parity · 5,300 out tok</td>
-                    <td>780,241 &rarr; 240,482 tok · $3.10 &rarr; $0.98 ($0.30/1M cache)</td>
+                    <td>780,241 &rarr; 250,572 tok · $2.42 &rarr; $0.83 uncached · $3.10 &rarr; $1.02 (-67.1% cached)</td>
                   </tr>
                   <tr>
                     <td><strong>Tier 3 · <code>closed_loop_15</code></strong></td>
                     <td>15 real executable repos (Py / Node / Rust tests)</td>
-                    <td><strong>-88.6% ET</strong></td>
+                    <td><strong>-87.9% ET</strong></td>
                     <td>15/15 unit-test <code>pass@1</code></td>
-                    <td>2.86% recovery rate (&lt;8%) · 13/15 &rarr; 0/15 32K stalls</td>
+                    <td>1,004,186.9 &rarr; 121,909.3 ET · $3.03 &rarr; $0.39 · 2.86% rec · 13/15 &rarr; 0/15 32K stalls</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Held-Out · <code>Real100-v4</code></strong></td>
+                    <td>100 fresh zero-overlap tasks (<code>v4</code>, blind)</td>
+                    <td><strong>-62.35% compact</strong></td>
+                    <td>95/100 strict (<code>QRY+REC</code>)</td>
+                    <td>-50.79% <code>$/solved</code> compact (-66.37% / -54.43% CLI 0-schema)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Held-Out · <code>Real150-v5</code></strong></td>
+                    <td>150 fresh zero-overlap tasks (<code>v5</code>, blind)</td>
+                    <td><strong>-63.00% compact</strong></td>
+                    <td>146/150 <code>NOQ</code> (75/75 PR) · 140/150 <code>QRY+REC</code></td>
+                    <td>-51.15% <code>$/solved</code> compact (-66.74% / -54.61% CLI 0-schema)</td>
                   </tr>
                 </tbody>
               </table>
@@ -835,10 +914,10 @@ Run: monaa-guard savings</pre>
                 <thead><tr><th>Fixture</th><th>Raw bytes</th><th>Compacted bytes</th><th>Byte reduction</th><th>Multiplier</th></tr></thead>
                 <tbody>
                   <tr><td>clean_code_sample.rs</td><td>33,047</td><td>4,335</td><td>86.88%</td><td>7.62x</td></tr>
-                  <tr><td>clean_git_diff_sample.patch</td><td>33,396</td><td>10,785</td><td>67.71%</td><td>3.10x</td></tr>
+                  <tr><td>clean_git_diff_sample.patch</td><td>33,396</td><td>8,061</td><td>75.86%</td><td>4.14x</td></tr>
                   <tr><td>clean_cargo_lock_sample.lock</td><td>39,207</td><td>4,006</td><td>89.78%</td><td>9.79x</td></tr>
-                  <tr><td><strong>Clean-suite aggregate</strong></td><td><strong>105,650</strong></td><td><strong>19,126</strong></td><td><strong>81.90%</strong></td><td><strong>5.52x</strong></td></tr>
-                  <tr><td>noisy_cargo_build.log</td><td>14,538</td><td>194</td><td>98.67%</td><td>74.94x</td></tr>
+                  <tr><td><strong>Clean-suite aggregate</strong></td><td><strong>105,650</strong></td><td><strong>16,402</strong></td><td><strong>84.48%</strong></td><td><strong>6.44x</strong></td></tr>
+                  <tr><td>noisy_cargo_build.log</td><td>14,538</td><td>246</td><td>98.31%</td><td>59.10x</td></tr>
                   <tr><td>noisy_tree_listing.txt</td><td>18,796</td><td>137</td><td>99.27%</td><td>137.20x</td></tr>
                 </tbody>
               </table>
@@ -852,7 +931,7 @@ Run: monaa-guard savings</pre>
             <div class="section-head"><div class="eyebrow">Latency scope</div><h2>In-process checks and CLI startup are different measurements.</h2></div>
             <div class="grid-3">
               <article class="card"><h3>8–12 µs p50</h3><p>Persistent-process LocalWireGuard policy checks on published release runs.</p></article>
-              <article class="card"><h3>23–37 µs p99</h3><p>Tail latency for the same in-process wire-check scope.</p></article>
+              <article class="card"><h3>19–37 µs p99</h3><p>Tail latency for the same in-process wire-check scope.</p></article>
               <article class="card"><h3>2.21–2.78 ms</h3><p>Fresh operating-system process startup for a CLI hook. This is not described as microsecond latency.</p></article>
             </div>
             <div class="notice" style="margin-top:20px">The retired 6–9 µs payload-compaction claim was not reproduced on the current tree. Current measured in-process payload compaction is 154–165 µs p50 and 250–316 µs p99 for 14.5–39 KiB workloads.</div>
@@ -900,8 +979,12 @@ cd monaa-guard
                 <span>10.0/10 Security · 0 CVEs</span>
               </a>
               <a class="verified-audit-pill" href="https://glama.ai/mcp/servers/monaa-research/monaa-guard" target="_blank" rel="noopener noreferrer">
-                <strong>Glama &amp; Crates.io</strong>
+                <strong>Glama MCP</strong>
                 <span>Official Claimed · Apache-2.0</span>
+              </a>
+              <a class="verified-audit-pill" href="https://crates.io/crates/monaa-guard" target="_blank" rel="noopener noreferrer">
+                <strong>Crates.io</strong>
+                <span>Pure Safe Rust · Apache-2.0</span>
               </a>
             </div>
           </div>
@@ -920,11 +1003,12 @@ cd monaa-guard
               </ul>
               <a class="btn btn-primary page-link" href="#page:Install">Install free</a>
             </article>
-            <article class="price-card">
+            <article class="price-card" data-price-card="in">
               <span class="tag">India · No AutoPay</span>
+              <div class="region-match-note">Detected India · Strictly 0 UPI/Card AutoPay</div>
               <h3 style="margin-top:18px">Cloud Pro</h3>
               <div class="price">₹9 <small>first 30 days</small></div>
-              <p class="price-note">Then ₹999 per 30 days or ₹10,190 per year, paid manually.</p>
+              <p class="price-note">₹9 first 30d, then ₹999/30d manual · no AutoPay (or ₹10,190/yr).</p>
               <ul class="check-list">
                 <li>Everything in Free local</li>
                 <li>M-PrefixLock KV alignment</li>
@@ -935,13 +1019,14 @@ cd monaa-guard
                 <li>First-wave release &amp; new MCP tool access</li>
                 <li>High-throughput hosted MCP burst — enough for any agent or human* (<code>300 req/min*</code>)</li>
               </ul>
-              <a class="btn btn-primary" href="https://monaa.tech/guard">Start seven-day trial</a>
+              <a class="btn btn-primary" href="https://monaa.tech/guard?region=in" data-guard-region="in">Start seven-day trial</a>
             </article>
-            <article class="price-card">
+            <article class="price-card" data-price-card="global">
               <span class="tag">Global · USD</span>
+              <div class="region-match-note">Detected Global · MoR Billing w/ VAT/GST</div>
               <h3 style="margin-top:18px">Cloud Pro</h3>
               <div class="price">$3.90 <small>month one</small></div>
-              <p class="price-note">Then $25 per month or $255 per year through the merchant of record.</p>
+              <p class="price-note">$3.90 mo 1, then $25/mo (or $255/yr) through the merchant of record.</p>
               <ul class="check-list">
                 <li>Everything in Free local</li>
                 <li>M-PrefixLock KV alignment</li>
@@ -952,7 +1037,7 @@ cd monaa-guard
                 <li>First-wave release &amp; new MCP tool access</li>
                 <li>High-throughput hosted MCP burst — enough for any agent or human* (<code>300 req/min*</code>)</li>
               </ul>
-              <a class="btn btn-primary" href="https://monaa.tech/guard">Start seven-day trial</a>
+              <a class="btn btn-primary" href="https://monaa.tech/guard?region=global" data-guard-region="global">Start seven-day trial</a>
             </article>
           </div>
           <p class="micro" style="margin-top:17px">*300 req/min hosted URL fetch fair-use ceiling (vs 60/min Free; local CLI &amp; RAM tools uncapped). Local CLI privacy stays default-OFF (<code>monaa-guard telemetry --status</code>). Introductory prices shown from the current public repository. Checkout displays the controlling price before payment.</p>
@@ -1019,7 +1104,7 @@ npx -y monaa-guard audit --share --share-svg audit-card.svg</pre></div>
               </article>
               <article id="docs-commands">
                 <div class="eyebrow">02 · CLI &amp; Skill Graph</div>
-                <h2>v0.3.2 deterministic workflow.</h2>
+                <h2>v0.3.3 deterministic workflow.</h2>
                 <table class="comparison">
                   <tbody>
                     <tr><td><code>audit [--since 30d] [--html|--fix|--share]</code></td><td>Offline scan of 30d session waste &amp; <code>.env</code> leaks; interactive zero-CDN HTML topology &amp; AST-protected memory diet.</td></tr>
@@ -1050,7 +1135,7 @@ const sdk = createMonaaSdk({ autoFallbackWasm: true });
 const guardedFetch = sdk.createGuardedFetch(fetch);
 
 // GitHub Actions (.github/workflows/monaa-ci.yml)
-- uses: monaa-research/monaa-guard@v0.3.2
+- uses: monaa-research/monaa-guard@v0.3.3
   with:
     max-effective-tokens: "250000"
     fail-on-exposure: "true"</pre></div>
@@ -1062,7 +1147,7 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
   "mcpServers": {
     "monaa-guard": {
       "command": "npx",
-      "args": ["-y", "monaa-guard", "mcp"]
+      "args": ["-y", "monaa-guard", "mcp", "--compact-schema"]
     },
     "guarded-tools": {
       "command": "monaa-guard",
@@ -1074,6 +1159,7 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
     }
   }
 }</pre></div>
+                <p class="micro" style="margin-top:10px"><code>monaa-guard setup --project</code> defaults stdio entries to <code>--compact-schema</code> (4,324 B / 1,032 <code>o200k</code> tok across 11 read-only tools); bare <code>mcp</code> serves the verbose 21,452 B / 4,865-tok Glama TDQS lock.</p>
               </article>
               <article id="docs-security">
                 <div class="eyebrow">06 · Security boundary</div>
@@ -1107,7 +1193,7 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
             </div>
             <div>
               <p class="lede">Access is not only a model-pricing problem. It is also a systems problem: wasted context, accidental data exposure, fragile integrations and opaque claims limit daily frontier chat and deep-tech coding alike.</p>
-              <p>MONAA builds <strong>MONAA-Guard</strong> (Apache-2.0 core &middot; RLVR-verified test suite) to span everyday frontier chatting to deep-tech coding so AI accessibility and adoption become cheaper and a reality for everyone&mdash;with scoped, reproducible benchmarks (<code>78.3% / 4.60x</code> clean <code>o200k_base</code>, <code>8&ndash;12 &micro;s</code> p50 wire checks).</p>
+              <p>MONAA builds <strong>MONAA-Guard</strong> (Apache-2.0 core &middot; RLVR-verified test suite) to span everyday frontier chatting to deep-tech coding so AI accessibility and adoption become cheaper and a reality for everyone&mdash;with scoped, reproducible benchmarks (<code>80.1% / 5.02x</code> clean <code>o200k_base</code>, <code>8&ndash;12 &micro;s</code> p50 wire checks).</p>
             </div>
           </div>
         </section>
@@ -1325,16 +1411,19 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
       el.addEventListener("pointerleave",()=>{clearTimeout(timer);});
     }
 
-    document.querySelectorAll(".copy-btn[data-copy]").forEach(button=>{
+    document.querySelectorAll(".copy-btn[data-copy], [data-copy-text]").forEach(button=>{
+      if(button.dataset.copyBound==="1") return;
+      button.dataset.copyBound="1";
       button.addEventListener("click",async()=>{
-        const target=document.getElementById(button.dataset.copy);
+        const target=button.dataset.copy ? document.getElementById(button.dataset.copy) : null;
         const text=button.dataset.copyText || (target ? (target.dataset.origText || target.innerText).replace(/^\$\s*/,"") : "");
         if(!text) return;
         try{
           await navigator.clipboard.writeText(text);
-          const old=button.textContent;
-          button.textContent="Copied";
-          setTimeout(()=>button.textContent=old,1300);
+          const old=button.dataset.origLabel || button.textContent;
+          button.dataset.origLabel=old;
+          button.textContent=button.dataset.copiedLabel || "Copied";
+          setTimeout(()=>{ button.textContent=old; },2000);
         }catch(e){
           button.textContent="Select text";
         }
@@ -1355,13 +1444,13 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
       el.innerHTML=el.dataset.origHtml;
       el.style.minHeight="";
     }
-    function animateCommandBlock(el){
+    function animateCommandBlock(el, forceAnimate){
       if(!el) return;
       if(!el.dataset.origHtml){
         el.dataset.origHtml=el.innerHTML;
         el.dataset.origText=el.textContent;
       }
-      if(isStaticMotion()){restoreCmdBlock(el);return;}
+      if(!forceAnimate || isStaticMotion()){restoreCmdBlock(el);return;}
       const rect=el.getBoundingClientRect();
       if(rect.height===0) return;
 
@@ -1456,29 +1545,26 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
     cmdBlocks.forEach(el=>{ if(cmdObserver) cmdObserver.observe(el); });
 
     function primeVisibleCommands(){
-      const vh=window.innerHeight||900;
       cmdBlocks.forEach(el=>{
-        const page=el.closest(".page");
-        const panel=el.closest(".tab-panel");
-        if((page && !page.classList.contains("active")) || (panel && !panel.classList.contains("active"))) return;
-        const r=el.getBoundingClientRect();
-        if(r.height>0 && r.top<vh*0.9 && r.bottom>0 && el.dataset.cmdPlayed!=="1"){
-          el.dataset.cmdPlayed="1";
-          animateCommandBlock(el);
+        if(!el.dataset.origHtml){
+          el.dataset.origHtml=el.innerHTML;
+          el.dataset.origText=el.textContent;
         }
+        el.dataset.cmdPlayed="1";
+        restoreCmdBlock(el);
       });
     }
 
     document.querySelectorAll(".code-box").forEach(box=>{
       const pre=box.querySelector("pre");
-      if(pre) bindSoothingHoverReplay(box,()=>animateCommandBlock(pre));
+      if(pre) bindSoothingHoverReplay(box,()=>animateCommandBlock(pre,true));
     });
     document.querySelectorAll(".step").forEach(step=>{
       const code=step.querySelector("code");
-      if(code) bindSoothingHoverReplay(step,()=>animateCommandBlock(code));
+      if(code) bindSoothingHoverReplay(step,()=>animateCommandBlock(code,true));
     });
     document.querySelectorAll(".founder-terminal").forEach(ft=>{
-      bindSoothingHoverReplay(ft,()=>animateCommandBlock(ft));
+      bindSoothingHoverReplay(ft,()=>animateCommandBlock(ft,true));
     });
     document.querySelectorAll(".diagram").forEach(diag=>{
       const nodes=[...diag.querySelectorAll(".flow-node")];
@@ -1518,14 +1604,14 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
         const meter=document.getElementById("heroMeterFill");
         const pct=document.getElementById("heroPctVal");
         const mult=document.getElementById("heroMultVal");
-        if(meter) meter.style.transform="scaleX(0.783)";
-        if(pct) pct.textContent="78.3%";
-        if(mult) mult.textContent="4.60x";
+        if(meter) meter.style.transform="scaleX(0.801)";
+        if(pct){pct.textContent="80.1%";pct.dataset.settled="true";}
+        if(mult){mult.textContent="5.02x";mult.dataset.settled="true";}
       }
     }
 
-    function playHeroSequence(mode){
-      if(isStaticMotion()){lockHeroStatic();return;}
+    function playHeroSequence(mode, forceAnimate){
+      if(!forceAnimate || isStaticMotion()){lockHeroStatic();return;}
       stopHeroSeq();
       const tok=heroSeqToken;
       const isRemote=mode==="remote";
@@ -1537,7 +1623,8 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
       const meter=document.getElementById("heroMeterFill");
       const pctEl=document.getElementById("heroPctVal");
       const multEl=document.getElementById("heroMultVal");
-      if(!isRemote && !heroDoctorRan && meter && pctEl && multEl){
+      const alreadySettled=Boolean(pctEl && pctEl.dataset.settled==="true" && multEl && multEl.dataset.settled==="true");
+      if(!isRemote && !heroDoctorRan && !alreadySettled && meter && pctEl && multEl){
         meter.style.transition="none";
         meter.style.transform="scaleX(0)";
         void meter.offsetWidth;
@@ -1557,19 +1644,20 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
             if(tok===heroSeqToken) el.classList.add("is-visible");
           }, i*220));
         });
-        if(!isRemote && !heroDoctorRan && meter && pctEl && multEl){
+        if(!isRemote && !heroDoctorRan && !alreadySettled && meter && pctEl && multEl){
           heroCheckTimers.push(setTimeout(()=>{
             if(tok!==heroSeqToken) return;
-            meter.style.transform="scaleX(0.783)";
+            meter.style.transform="scaleX(0.801)";
             const c0=performance.now();
             const dur=860;
             function countTick(now){
               if(tok!==heroSeqToken) return;
               const p=clamp01((now-c0)/dur);
               const e=1-Math.pow(1-p,3);
-              pctEl.textContent=(78.3*e).toFixed(1)+"%";
-              multEl.textContent=(1+3.60*e).toFixed(2)+"x";
+              pctEl.textContent=(80.1*e).toFixed(1)+"%";
+              multEl.textContent=(1+4.02*e).toFixed(2)+"x";
               if(p<1) heroCountRaf=requestAnimationFrame(countTick);
+              else{pctEl.textContent="80.1%";multEl.textContent="5.02x";pctEl.dataset.settled="true";multEl.dataset.settled="true";}
             }
             heroCountRaf=requestAnimationFrame(countTick);
           }, lines.length*220));
@@ -1629,8 +1717,8 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
 
     // Runway Explorer (V3+): Scroll-Scrubbed T1-T14 Waterfall Relay + Persistent DOM
     const RW_WORK={
-      docs:{sigStep:365,rawStep:2400,cut:"-78.3%",chatCmd:["monaa_compact_url_or_gist","monaa_compact_payload (follow-up)"],cliCmd:["monaa-guard compact doc.md","hook post-tool (doc cache)"]},
-      pr:{sigStep:385,rawStep:2400,cut:"-66.1%",chatCmd:["monaa_compact_github_pr","monaa_compact_payload (diff hunk)"],cliCmd:["monaa-guard hook pre-tool (diff)","hook post-tool (pr hunk)"]},
+      docs:{sigStep:365,rawStep:2400,cut:"-80.1%",chatCmd:["monaa_compact_url_or_gist","monaa_compact_payload (follow-up)"],cliCmd:["monaa-guard compact doc.md","hook post-tool (doc cache)"]},
+      pr:{sigStep:385,rawStep:2400,cut:"-71.8%",chatCmd:["monaa_compact_github_pr","monaa_compact_payload (diff hunk)"],cliCmd:["monaa-guard hook pre-tool (diff)","hook post-tool (pr hunk)"]},
       url:{sigStep:48,rawStep:2400,cut:"-99.3%",chatCmd:["monaa_compact_url_or_gist","monaa_recover_lines (slice)"],cliCmd:["hook post-tool (log-trim)","monaa_recover_lines (ram)"]}
     };
     const RW_SURFACE={
@@ -2338,11 +2426,91 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
       });
     }
 
+    // Zero-CLS OS-smart P0 v0.3.3 release picker + Next 10s activation helper + smart region highlight
+    (function(){
+      const REL_BASE="https://github.com/monaa-research/monaa-guard/releases/download/v0.3.3/";
+      function detectTarget(){
+        const ua=(navigator.userAgent||"").toLowerCase();
+        const plat=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"").toLowerCase();
+        const isArm=/arm64|aarch64/.test(ua)||/arm64|aarch64/.test(plat);
+        if(/win/.test(plat)||/windows/.test(ua)){
+          return {label:"Download Windows x64 (.zip)",bin:"monaa-guard-v0.3.3-x86_64-pc-windows-gnu.zip",mcpb:"monaa-guard-v0.3.3-x86_64-pc-windows-gnu.mcpb"};
+        }
+        if(/linux/.test(plat)||(/linux/.test(ua)&&!/android/.test(ua))){
+          if(isArm) return {label:"Download Linux ARM64 (.tar.gz)",bin:"monaa-guard-v0.3.3-aarch64-unknown-linux-musl.tar.gz",mcpb:"monaa-guard-v0.3.3-aarch64-unknown-linux-musl.mcpb"};
+          return {label:"Download Linux x64 (.tar.gz)",bin:"monaa-guard-v0.3.3-x86_64-unknown-linux-musl.tar.gz",mcpb:"monaa-guard-v0.3.3-x86_64-unknown-linux-musl.mcpb"};
+        }
+        return {label:"Download macOS ARM64 (.tar.gz)",bin:"monaa-guard-v0.3.3-aarch64-apple-darwin.tar.gz",mcpb:"monaa-guard-v0.3.3-aarch64-apple-darwin.mcpb",checkMacArch:true};
+      }
+      const picked=detectTarget();
+      function applyPicked(p){
+        ["heroPrimaryBin","installPrimaryBin"].forEach(id=>{
+          const el=document.getElementById(id);
+          if(el){el.textContent=p.label;el.href=REL_BASE+p.bin;}
+        });
+        ["heroPrimaryMcpb","installPrimaryMcpb"].forEach(id=>{
+          const el=document.getElementById(id);
+          if(el){el.href=REL_BASE+p.mcpb;}
+        });
+      }
+      applyPicked(picked);
+      if(picked.checkMacArch&&navigator.userAgentData&&typeof navigator.userAgentData.getHighEntropyValues==="function"){
+        navigator.userAgentData.getHighEntropyValues(["architecture"]).then(h=>{
+          if(h&&h.architecture==="x86"){
+            applyPicked({label:"Download macOS Intel (.tar.gz)",bin:"monaa-guard-v0.3.3-x86_64-apple-darwin.tar.gz",mcpb:"monaa-guard-v0.3.3-x86_64-apple-darwin.mcpb"});
+          }
+        }).catch(()=>{});
+      }
+      document.querySelectorAll("[data-p0-dl]").forEach(a=>{
+        a.addEventListener("click",()=>{
+          ["heroDlAfter","installDlAfter"].forEach(id=>{
+            const bar=document.getElementById(id);
+            if(bar){
+              bar.classList.add("is-active");
+              bar.dataset.activated="true";
+            }
+          });
+          const trust=document.getElementById("p0TrustLine");
+          if(trust) trust.textContent="Downloaded? Verify & activate in 10s below · $0 forever local · 0 keys leave host";
+        });
+      });
+
+      const qp=new URLSearchParams(window.location.search);
+      const qReg=(qp.get("region")||"").trim().toLowerCase();
+      let tz="";
+      try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(_e){}
+      const lang=(navigator.language||"").toUpperCase();
+      const autoIn=(tz==="Asia/Kolkata"||tz==="Asia/Calcutta"||lang.endsWith("-IN"));
+      const activeReg=qReg==="in" ? "in" : (qReg==="global"||qReg==="us") ? "global" : (autoIn ? "in" : "global");
+      const inCard=document.querySelector('[data-price-card="in"]');
+      const glCard=document.querySelector('[data-price-card="global"]');
+      if(inCard&&glCard){
+        inCard.classList.toggle("region-highlight",activeReg==="in");
+        glCard.classList.toggle("region-highlight",activeReg==="global");
+      }
+      const s4=document.querySelector(".mayo-cinema-bar .mono-lbl");
+      document.querySelectorAll(".mayo-cinema-bar .mono-lbl").forEach(el=>{
+        if(el.textContent && el.textContent.includes("$3.90 MO 1")){
+          el.textContent=activeReg==="in"
+            ? "ANY AI MODEL · $0 CORE · ₹9 FIRST 30D (₹999/30D MANUAL · 0 AUTOPAY) · $3.90 MO 1 GLOBAL"
+            : "ANY AI MODEL · $0 CORE · $3.90 MO 1 ($25/MO GLOBAL) · ₹9 FIRST 30D INDIA";
+        }
+      });
+      document.querySelectorAll('a[href^="https://monaa.tech/guard"], a[href^="/guard"]').forEach(a=>{
+        if(a.dataset.guardRegion) return;
+        try{
+          const u=new URL(a.getAttribute("href"), window.location.origin);
+          if(!u.searchParams.has("region")) u.searchParams.set("region", activeReg);
+          a.setAttribute("href", a.getAttribute("href").startsWith("http") ? u.toString() : u.pathname+u.search+u.hash);
+        }catch(_e){}
+      });
+    })();
+
     // Initial Boot Sequence
     if(isStaticMotion()){
       lockStaticFinalState();
     }else{
-      playHeroSequence("local");
+      lockHeroStatic();
       updateRunway(1,{snap:true});
       triggerWireFork({snapImmediate:false});
       refreshScrollTargets();
@@ -2357,7 +2525,7 @@ const guardedFetch = sdk.createGuardedFetch(fetch);
         const panel=document.querySelector('[data-panel="'+tab.dataset.tab+'"]');
         panel.classList.add("active");
         const pre=panel.querySelector("pre");
-        if(pre) animateCommandBlock(pre);
+        if(pre) restoreCmdBlock(pre);
       });
     });
 

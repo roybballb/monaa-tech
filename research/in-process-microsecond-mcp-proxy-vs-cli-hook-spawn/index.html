@@ -37,7 +37,7 @@
           {
             "@type": "Question",
             "name": "What is the exact speed difference between monaa-guard proxy mode and hook mode?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In persistent proxy or mcp server mode, in-process wire checks run in 8-12 us p50 (23-37 us p99) and 14.5-39 KiB compaction runs in 154-165 us p50 (250-316 us p99). Per-call CLI subprocess hooks add OS fork/exec and TOML loading overhead, totaling 2.21-2.78 ms." }
+            "acceptedAnswer": { "@type": "Answer", "text": "In persistent proxy or mcp server mode, in-process wire checks run in 8-12 us p50 (19-37 us p99) and 14.5-39 KiB compaction runs in 154-165 us p50 (250-316 us p99). Per-call CLI subprocess hooks add OS fork/exec and TOML loading overhead, totaling 2.21-2.78 ms." }
           },
           {
             "@type": "Question",
@@ -115,7 +115,7 @@
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p><code>monaa-guard v0.2.6</code> strictly separates three benchmark surfaces: persistent in-process wire checks at <strong>8–12 us p50</strong> (<code>23–37 us p99</code>), in-process 14.5–39 KiB compaction at <strong>154–165 us p50</strong> (<code>250–316 us p99</code>), and OS CLI hook spawn at <strong>2.21–2.78 ms</strong>.</p>
+          <p><code>monaa-guard v0.3.3</code> strictly separates three benchmark surfaces: persistent in-process wire checks at <strong>8–12 us p50</strong> (<code>19–37 us p99</code>), in-process 14.5–39 KiB compaction at <strong>154–165 us p50</strong> (<code>250–316 us p99</code>), and OS CLI hook spawn at <strong>2.21–2.78 ms</strong>.</p>
         </div>
       </div>
 
@@ -185,7 +185,7 @@
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Wire-Shield p99</div>
                 <div class="xray-val" data-x-val>27 us</div>
-                <div class="xray-sub" data-x-sub>23-37 us p99 verified</div>
+                <div class="xray-sub" data-x-sub>19-37 us p99 verified</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Compaction p50</div>
                 <div class="xray-val" data-x-val>161 us</div>
@@ -274,7 +274,7 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>

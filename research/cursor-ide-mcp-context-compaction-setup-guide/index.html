@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
   <title>Cursor, Windsurf &amp; Codex CLI MCP Context Compaction Setup Guide | MONAA Research</title>
-  <meta name="description" content="Stop burning fast requests in Cursor, Windsurf, Codex CLI, and Antigravity with zero-key BYOK .cursor/mcp.json wrapping in monaa-guard v0.2.6.">
+  <meta name="description" content="Stop burning fast requests in Cursor, Windsurf, Codex CLI, and Antigravity with zero-key BYOK .cursor/mcp.json wrapping in monaa-guard v0.3.3.">
   <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cursor, Windsurf &amp; Codex CLI MCP Compaction Setup Guide">
-  <meta property="og:description" content="Copy-paste .cursor/mcp.json and local stdio proxy configurations cutting 78.3% clean tokens and blocking .env leaks in 8-12 us with zero API keys sent.">
+  <meta property="og:description" content="Copy-paste .cursor/mcp.json and local stdio proxy configurations cutting 80.1% clean tokens and blocking .env leaks in 8-12 us with zero API keys sent.">
   <meta property="og:url" content="https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
   <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
@@ -23,7 +23,7 @@
       {
         "@type": "TechArticle",
         "headline": "Cursor, Windsurf, and Codex CLI MCP Context Compaction Setup Guide",
-        "description": "How to wire monaa-guard v0.2.6 as a transparent stdio proxy or Streamable HTTP MCP endpoint inside Cursor, Windsurf, Codex CLI, Claude Code, and Antigravity.",
+        "description": "How to wire monaa-guard v0.3.3 as a transparent stdio proxy or Streamable HTTP MCP endpoint inside Cursor, Windsurf, Codex CLI, Claude Code, and Antigravity.",
         "datePublished": "2026-12-15",
         "dateModified": "2026-12-15",
         "url": "https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/",
@@ -108,14 +108,14 @@
         <span class="eyebrow">Pillar 08 · IDE Integration &amp; Zero-Key BYOK</span>
         <h1>Stopping Cursor, Windsurf &amp; Codex CLI Fast-Request Burn via Local MCP Proxy</h1>
         <div class="meta-strip">
-          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.6</span>
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.3.3</span>
           <span>Config: <code>.cursor/mcp.json</code></span>
           <span>5 min read</span>
         </div>
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p>Wrapping filesystem and workspace MCP tools inside <code>monaa-guard v0.2.6</code> cuts IDE tool-return token burn by <strong>78.3% clean / 98.67% logs</strong> while keeping <strong>100% BYOK API keys local</strong> (<code>0</code> keys transmitted). Copy one <code>.cursor/mcp.json</code> block or wire <code>https://monaa.tech/mcp</code> for instant setup.</p>
+          <p>Wrapping filesystem and workspace MCP tools inside <code>monaa-guard v0.3.3</code> cuts IDE tool-return token burn by <strong>80.1% clean / 98.31% logs</strong> while keeping <strong>100% BYOK API keys local</strong> (<code>0</code> keys transmitted). Copy one <code>.cursor/mcp.json</code> block or wire <code>https://monaa.tech/mcp</code> for instant setup.</p>
         </div>
       </div>
 
@@ -129,7 +129,7 @@
             <div class="frame-toolbar">
               <div class="seg-group" role="group" aria-label="IDE workload">
                 <button type="button" class="seg-btn" data-wf-work="diff" aria-pressed="true">Cursor Diff (-67.7%)</button>
-                <button type="button" class="seg-btn" data-wf-work="cargo" aria-pressed="false">Cargo Log (-98.67%)</button>
+                <button type="button" class="seg-btn" data-wf-work="cargo" aria-pressed="false">Cargo Log (-98.31%)</button>
                 <button type="button" class="seg-btn" data-wf-work="lock" aria-pressed="false">Cargo.lock (-89.78%)</button>
               </div>
               <div class="seg-group" role="group" aria-label="Proxy state">
@@ -271,7 +271,7 @@
   }
 }</pre>
 
-          <h2>Multi-Client Matrix (v0.2.6)</h2>
+          <h2>Multi-Client Matrix (v0.3.3)</h2>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -341,7 +341,7 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>

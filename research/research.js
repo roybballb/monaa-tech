@@ -32,9 +32,16 @@
     const prefix = (opts && opts.prefix !== undefined ? opts.prefix : el.dataset.prefix) || "";
     const noComma = Boolean(opts && opts.noComma);
     const startVal = Number((opts && opts.from) ?? 0);
+    const force = Boolean(opts && opts.force);
+
+    if (el.dataset.settled === "true" && !force) {
+      el.textContent = formatValue(targetVal, decimals, suffix, prefix, noComma);
+      return;
+    }
 
     if (REDUCED_MOTION) {
       el.textContent = formatValue(targetVal, decimals, suffix, prefix, noComma);
+      el.dataset.settled = "true";
       return;
     }
 
@@ -50,14 +57,15 @@
         el._rafId = requestAnimationFrame(step);
       } else {
         el.textContent = formatValue(targetVal, decimals, suffix, prefix, noComma);
+        el.dataset.settled = "true";
         el._rafId = null;
       }
     }
     el._rafId = requestAnimationFrame(step);
   }
 
-  /* Typed Command Strip (32ms/char + cursor) */
-  function typeCommandStrip(consoleEl, cmdText) {
+  /* Command Strip (Full command visible at rest; animate only when explicitly forced) */
+  function typeCommandStrip(consoleEl, cmdText, forceAnimate) {
     const out = consoleEl.querySelector("[data-cmd-text]");
     if (!out) return;
     if (out._typeRaf) {
@@ -65,7 +73,7 @@
       out._typeRaf = null;
     }
     const clean = String(cmdText || "");
-    if (REDUCED_MOTION || !clean) {
+    if (!forceAnimate || REDUCED_MOTION || !clean) {
       out.textContent = clean;
       return;
     }
@@ -202,13 +210,13 @@
 
       const WORK = isIde
         ? {
-            diff: { sigStep: 420, rawStep: 1300, cut: "-67.7%", cmd0: "monaa-guard proxy -- npx @mcp/fs", cmdN: "monaa_compact_payload(diff)" },
-            cargo: { sigStep: 110, rawStep: 2150, cut: "-98.67%", cmd0: "monaa-guard hook post-tool cargo", cmdN: "monaa_compact_payload(cargo.log)" },
+            diff: { sigStep: 420, rawStep: 1300, cut: "-75.86%", cmd0: "monaa-guard proxy -- npx @mcp/fs", cmdN: "monaa_compact_payload(diff)" },
+            cargo: { sigStep: 110, rawStep: 2150, cut: "-98.31%", cmd0: "monaa-guard hook post-tool cargo", cmdN: "monaa_compact_payload(cargo.log)" },
             lock: { sigStep: 240, rawStep: 2350, cut: "-89.78%", cmd0: "monaa-guard hook post-tool lock", cmdN: "monaa_compact_payload(Cargo.lock)" },
           }
         : {
-            docs: { sigStep: 165, rawStep: 2400, cut: "-78.3%", cmd0: "monaa_compact_url_or_gist(docs)", cmdN: "monaa_evict_history(cap=8000)" },
-            pr: { sigStep: 255, rawStep: 2150, cut: "-66.1%", cmd0: "monaa_compact_github_pr(url)", cmdN: "monaa_compact_payload(patch)" },
+            docs: { sigStep: 165, rawStep: 2400, cut: "-80.1%", cmd0: "monaa_compact_url_or_gist(docs)", cmdN: "monaa_evict_history(cap=8000)" },
+            pr: { sigStep: 255, rawStep: 2150, cut: "-71.8%", cmd0: "monaa_compact_github_pr(url)", cmdN: "monaa_compact_payload(patch)" },
             url: { sigStep: 52, rawStep: 2450, cut: "-99.3%", cmd0: "monaa_compact_url_or_gist(log)", cmdN: "monaa_recover_lines(limit=60)" },
           };
 
@@ -701,25 +709,25 @@
       const SCENARIOS = {
         overview: {
           clean: {
-            pct: 81.9,
-            saved: "86,524 B",
-            kept: "19,126 B",
+            pct: 84.48,
+            saved: "89,248 B",
+            kept: "16,402 B",
             cmd: "./bench.sh --manifest benchmarks/claims/manifest.json",
             xray: [
-              { lbl: "Clean Corpus", countTo: 81.9, decimals: 2, suffix: "% B", tone: "sky", sub: "78.3% / 4.60x o200k_base" },
-              { lbl: "Net Schema Adjusted", countTo: 63.5, decimals: 1, suffix: "% Net", tone: "green", sub: "With 4,698-tok 11 tools" },
+              { lbl: "Clean Corpus", countTo: 84.48, decimals: 2, suffix: "% B", tone: "sky", sub: "80.1% / 5.02x o200k_base" },
+              { lbl: "Net Schema Adjusted", countTo: 64.7, decimals: 1, suffix: "% Net", tone: "green", sub: "With 4,881-tok TDQS (1,032 compact)" },
               { lbl: "Cap Survival", val: "6 / 6 <= 8,000", sub: "vs 3 / 6 raw uncompacted" },
               { lbl: "Wire Shield Bonus", val: "8-12 us p50", tone: "sky", sub: "0.0% benign FP" },
             ],
           },
           cargo: {
-            pct: 98.67,
-            saved: "14,344 B",
-            kept: "194 B",
+            pct: 98.31,
+            saved: "14,292 B",
+            kept: "246 B",
             cmd: "monaa_compact_payload(noisy_cargo_build.log)",
             xray: [
-              { lbl: "Build Log Cut", countTo: 98.67, decimals: 2, suffix: "%", tone: "sky", sub: "74.94x byte shrink" },
-              { lbl: "Raw -> Kept", val: "14,538 -> 194 B", sub: "99.3% o200k_base drop" },
+              { lbl: "Build Log Cut", countTo: 98.31, decimals: 2, suffix: "%", tone: "sky", sub: "59.10x byte shrink" },
+              { lbl: "Raw -> Kept", val: "14,538 -> 246 B", sub: "99.0% o200k_base drop" },
               { lbl: "Error Preservation", val: "100% Intact", tone: "green", sub: "error[E...] verbatim" },
               { lbl: "Compaction Speed", val: "154-165 us p50", sub: "Pure Safe Rust RAM" },
             ],
@@ -739,12 +747,12 @@
         },
         tokens: {
           build: {
-            pct: 98.67,
+            pct: 98.31,
             cmd: "monaa_compact_payload(cargo_build.log) -> preserve error spans",
             xray: [
-              { lbl: "Input Eliminated", countTo: 98.67, decimals: 2, suffix: "%", tone: "sky", sub: "14,538 B -> 194 B" },
+              { lbl: "Input Eliminated", countTo: 98.31, decimals: 2, suffix: "%", tone: "sky", sub: "14,538 B -> 246 B" },
               { lbl: "Model Output IQ", countTo: 100, suffix: "% Uncapped", tone: "green", sub: "Zero terse prompt hacks" },
-              { lbl: "Clean Suite Net", val: "63.5% o200k", sub: "78.3% gross / 4.60x" },
+              { lbl: "Clean Suite Net", val: "64.7% o200k", sub: "80.1% gross / 5.02x" },
               { lbl: "Wire Bonus", val: "8-12 us p50", tone: "sky", sub: "Built-in .env/rm guard" },
             ],
           },
@@ -1056,7 +1064,7 @@
         updateXRayStrip(consoleEl, [
           { lbl: "Active Origin", val: o.label, tone: "red", sub: "Continent-affinity routing" },
           { lbl: "BYOK Keys Sent", countTo: 0, suffix: " Keys", tone: "green", sub: "Mobile/Web URL fetch only" },
-          { lbl: "11-Tool Schema", countTo: 4698, suffix: " tok", tone: "sky", sub: "11/11 readOnlyHint: true" },
+          { lbl: "11-Tool Schema", countTo: 4865, suffix: " tok", tone: "sky", sub: "1,032 tok --compact-schema default" },
           { lbl: "Rate Ceilings", val: "60 / 300 rpm*", sub: "Free IP / Pro Ed25519" },
         ]);
         if (withType) typeCommandStrip(consoleEl, o.cmd);
@@ -1106,33 +1114,33 @@
         variant === "schema"
           ? {
               v025: {
-                cmd: "tools/list -> 4,698 o200k_base tok (Glama TDQS >= 4.85/5.00)",
-                barW: [520, 374, 96],
+                cmd: "tools/list -> 4,865 o200k_base tok (Glama TDQS >= 4.85/5.00)",
+                barW: [520, 388, 82],
                 xray: [
-                  { lbl: "Schema Tokens", countTo: 4698, suffix: " tok", tone: "sky", sub: "Down from 6,527 (-28.0%)" },
-                  { lbl: "Net Clean Savings", countTo: 63.5, decimals: 1, suffix: "% Net", tone: "green", sub: "vs 57.7% in v0.2.4" },
+                  { lbl: "Schema Tokens", countTo: 4865, suffix: " tok", tone: "sky", sub: "Down from 6,527 (-25.5%)" },
+                  { lbl: "Net Clean Savings", countTo: 64.7, decimals: 1, suffix: "% Net", tone: "green", sub: "vs 57.7% in v0.2.4" },
                   { lbl: "TDQS Contract", val: ">= 4.85 / 5.00", sub: "11/11 readOnlyHint: true" },
-                  { lbl: "Wire Size", val: "<= 22,000 B", tone: "sky", sub: "Full input+output schemas" },
+                  { lbl: "Wire Size", val: "21,452 B", tone: "sky", sub: "Full input+output schemas" },
                 ],
               },
               compact: {
-                cmd: "monaa-guard mcp --compact-schema (<= 4.5 KB wire JSON)",
-                barW: [520, 374, 96],
+                cmd: "monaa-guard mcp --compact-schema (4,324 B / 1,032 o200k tok)",
+                barW: [520, 388, 82],
                 xray: [
-                  { lbl: "Compact JSON", val: "<= 4.5 KB Wire", tone: "green", sub: "outputSchema & prose trimmed" },
+                  { lbl: "Compact JSON", val: "4,324 B Wire", tone: "green", sub: "1,032 o200k tok · setup default" },
                   { lbl: "Safety Hints", val: "readOnly/openWorld", tone: "sky", sub: "Minimal MCP annotations kept" },
-                  { lbl: "Target Surface", val: "Tiny Context CLI", sub: "Zero-cap tight windows" },
+                  { lbl: "Target Surface", val: "Default Setup", sub: "78.8% smaller than TDQS lock" },
                   { lbl: "Env Override", val: "MONAA_COMPACT_SCHEMA=1", sub: "Instant toggle" },
                 ],
               },
               v024: {
                 cmd: "v0.2.4 unsanitized baseline -> 6,527 o200k_base tokens",
-                barW: [520, 374, 96],
+                barW: [520, 388, 82],
                 xray: [
-                  { lbl: "Legacy Overhead", countTo: 6527, suffix: " tok", tone: "red", sub: "1,829 redundant tokens" },
-                  { lbl: "Net Savings", countTo: 57.7, decimals: 1, suffix: "% Net", tone: "red", sub: "Superseded by v0.2.5" },
+                  { lbl: "Legacy Overhead", countTo: 6527, suffix: " tok", tone: "red", sub: "1,662 redundant tokens" },
+                  { lbl: "Net Savings", countTo: 57.7, decimals: 1, suffix: "% Net", tone: "red", sub: "Superseded by v0.3.3" },
                   { lbl: "Remediation", val: "TDQS De-Dup Pass", tone: "sky", sub: "rlvr_tdqs_gate CI lock" },
-                  { lbl: "Net Gain", val: "+5.8 pts Lifted", tone: "green", sub: "57.7% -> 63.5% net" },
+                  { lbl: "Net Gain", val: "+7.0 pts Lifted", tone: "green", sub: "57.7% -> 64.7% net" },
                 ],
               },
             }
@@ -1878,8 +1886,8 @@
             if (metricEls.m2) metricEls.m2.textContent = roCount + "/" + tools.length + " RO";
             if (metricEls.m3) animateCounter(metricEls.m3, wireBytes, { decimals: 0, suffix: " B" });
             if (metricEls.m4) animateCounter(metricEls.m4, res.rttMs, { decimals: 0, suffix: " ms" });
-            setBarProgress(bench, 4698 / 6527);
-            if (statusEl) statusEl.textContent = "Live tools/list from " + res.edgeTarget + " (" + res.rttMs + " ms): " + tools.length + " tools (" + wireBytes.toLocaleString() + " JSON bytes, 4,698 pinned o200k_base TDQS tokens vs 6,527 in v0.2.4).";
+            setBarProgress(bench, 4865 / 6527);
+            if (statusEl) statusEl.textContent = "Live tools/list from " + res.edgeTarget + " (" + res.rttMs + " ms): " + tools.length + " tools (" + wireBytes.toLocaleString() + " JSON bytes, 4,865 pinned o200k_base TDQS lock vs 1,032 --compact-schema default / 6,527 in v0.2.4).";
             if (previewEl) {
               previewEl.textContent = tools.map(function (t, idx) {
                 const ann = t.annotations || {};

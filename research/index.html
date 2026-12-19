@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
   <title>MONAA Engineering &amp; Benchmark Atlas | Deterministic Input Compaction &amp; Wire-Shield</title>
-  <meta name="description" content="Twelve reproducible engineering guides and live JSON-RPC 2.0 MCP benchmarks covering 78.3% / 4.60x clean o200k_base token reduction, 3-to-14 turn survival, IPv6 NAT64 SSRF blocking, and 8-12 us wire checks.">
+  <meta name="description" content="Twelve reproducible engineering guides and live JSON-RPC 2.0 MCP benchmarks covering 80.1% / 5.02x clean o200k_base token reduction, 3-to-14 turn survival, IPv6 NAT64 SSRF blocking, and 8-12 us wire checks.">
   <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/research/">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MONAA Engineering &amp; Benchmark Atlas">
-  <meta property="og:description" content="Reproducible systems architecture guides and live HTTP/2 MCP verification tests for monaa-guard v0.2.6.">
+  <meta property="og:description" content="Reproducible systems architecture guides and live HTTP/2 MCP verification tests for monaa-guard v0.3.3.">
   <meta property="og:url" content="https://monaa.tech/research/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
   <meta property="og:image" content="https://monaa.tech/assets/poster-guard.jpg">
@@ -29,11 +29,11 @@
         "@id": "https://monaa.tech/research/#collection",
         "name": "MONAA Engineering & Benchmark Atlas",
         "url": "https://monaa.tech/research/",
-        "description": "Twelve technical architecture guides with inline live Streamable HTTP MCP 2026-07-28 verification tests for monaa-guard v0.2.6.",
+        "description": "Twelve technical architecture guides with inline live Streamable HTTP MCP 2026-07-28 verification tests for monaa-guard v0.3.3.",
         "isPartOf": { "@id": "https://monaa.tech/#organization" },
         "author": { "@type": "Organization", "name": "MONAA Systems & Research", "url": "https://monaa.tech/" },
         "hasPart": [
-          { "@type": "TechArticle", "url": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/", "headline": "Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/", "headline": "Cut Coding Agent Input Tokens 80.1% Without Throttling Model Reasoning" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/extend-ai-context-window-3-to-14-turns/", "headline": "Extend AI Context Windows from 3 to 14 Turns via Deterministic Diff & Log Folding" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/", "headline": "Hardening URL-Fetching MCP Servers Against IPv6 NAT64 and IMDS SSRF" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/", "headline": "Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands" },
@@ -42,7 +42,7 @@
           { "@type": "TechArticle", "url": "https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/", "headline": "Eliminating Cargo.lock (89.78%) and Directory Tree Context Bloat (99.27%)" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/", "headline": "Stopping Cursor, Windsurf & Codex CLI Fast-Request Burn via Local MCP Proxy" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/", "headline": "Zero-Loss Compaction via the 32-Slot Volatile-RAM Line Recovery Ring" },
-          { "@type": "TechArticle", "url": "https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/", "headline": "Cutting MCP Tool Schema Overhead from 6,527 to 4,698 Tokens With Glama TDQS" },
+          { "@type": "TechArticle", "url": "https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/", "headline": "Cutting MCP Tool Schema Overhead from 6,527 to 4,865 Tokens (1,032 Compact Default)" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/", "headline": "In-Process Microsecond MCP Proxy vs. Millisecond CLI Hook Process Spawn" },
           { "@type": "TechArticle", "url": "https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/", "headline": "Adaptive Effort Routing & Savings Attribution Without Throttling Hard Reasoning" }
         ]
@@ -67,7 +67,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="announcement">
-    <span>monaa-guard v0.2.6 Engineering Atlas · Live JSON-RPC 2.0 verification at <a href="https://monaa.tech/workbench/">monaa.tech/workbench</a></span>
+    <span>monaa-guard v0.3.3 Engineering Atlas · Live JSON-RPC 2.0 verification at <a href="https://monaa.tech/workbench/">monaa.tech/workbench</a></span>
   </div>
 
   <header class="site-header">
@@ -98,28 +98,28 @@
           <span aria-hidden="true">/</span>
           <span>Research Atlas</span>
         </div>
-        <span class="eyebrow">Engineering &amp; Benchmark Atlas · monaa-guard v0.2.6</span>
+        <span class="eyebrow">Engineering &amp; Benchmark Atlas · monaa-guard v0.3.3</span>
         <h1>Deterministic Input Savings, Zero Reasoning Throttling, Wire-Speed Safety.</h1>
         <div class="prose-col">
-          <p>Frontier chat and deep-tech coding models stall when raw build output, lockfiles, HTML scrapes, and large git diffs consume context budgets before reasoning begins. Each guide below documents a concrete subsystem in <code>monaa-guard v0.2.6</code>, pairs an animated schematic directly above its walkthrough, and embeds a live same-origin <code>POST https://monaa.tech/mcp</code> verification test.</p>
+          <p>Frontier chat and deep-tech coding models stall when raw build output, lockfiles, HTML scrapes, and large git diffs consume context budgets before reasoning begins. Each guide below documents a concrete subsystem in <code>monaa-guard v0.3.3</code>, pairs an animated schematic directly above its walkthrough, and embeds a live same-origin <code>POST https://monaa.tech/mcp</code> verification test.</p>
         </div>
 
         <div class="fact-ledger">
-          <div class="fact-ledger-label">Pinned Cycle 16D Empirical Fact-Ledger</div>
-          <p>Across the pinned corpus (SHA-256 <code>105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</code>), <code>monaa-guard v0.2.6</code> eliminates <strong>78.3% (4.60x)</strong> clean <code>o200k_base</code> tokens (<strong>63.5%</strong> net with <code>4,698</code>-tok schema), <strong>81.90% (5.52x)</strong> clean bytes (<code>105,650 B -&gt; 19,126 B</code>), and <strong>98.67%–99.27%</strong> noisy logs while running wire checks in <strong>8–12 us p50</strong>.</p>
+          <div class="fact-ledger-label">Pinned v0.3.3 Empirical Fact-Ledger</div>
+          <p>Across the pinned corpus (SHA-256 <code>105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</code>), <code>monaa-guard v0.3.3</code> eliminates <strong>80.1% (5.02x)</strong> clean <code>o200k_base</code> tokens (<strong>64.7%</strong> net with <code>4,881</code>-tok TDQS lock; <code>1,032</code> tok / <code>4,324 B</code> in <code>--compact-schema</code> default via <code>setup</code>), <strong>84.48% (6.44x)</strong> clean bytes (<code>105,650 B -&gt; 16,402 B</code>), and <strong>98.31%–99.27%</strong> noisy logs while running wire checks in <strong>8–12 us p50</strong>. Held-out blind suites: <strong><code>MONAA-Real100-v4</code></strong> (<code>95/100</code> strict, <code>-62.35%</code> compact <code>o200k</code>, <code>-50.79%</code> <code>$/solved</code>) &amp; <strong><code>MONAA-Real150-v5</code></strong> (<code>146/150</code> <code>NOQ</code> w/ <code>75/75</code> PR diffs, <code>140/150</code> <code>QRY+REC</code>, <code>-63.00%</code> compact <code>o200k</code>, <code>-51.15%</code> <code>$/solved</code>).</p>
         </div>
 
-        <div class="atlas-kpi-grid" role="region" aria-label="Verified Cycle 16D Aggregates">
+        <div class="atlas-kpi-grid" role="region" aria-label="Verified v0.3.3 Aggregates">
           <div class="atlas-kpi">
-            <strong class="tabular">78.3%</strong>
-            <span>Clean o200k_base Reduction (4.60x)</span>
+            <strong class="tabular">80.1%</strong>
+            <span>Clean o200k_base Reduction (5.02x)</span>
           </div>
           <div class="atlas-kpi">
-            <strong class="tabular">63.5%</strong>
-            <span>Net After 4,698-Tok 11-Tool Schema</span>
+            <strong class="tabular">64.7%</strong>
+            <span>Net After 4,881-Tok TDQS Lock (1,032 Compact)</span>
           </div>
           <div class="atlas-kpi">
-            <strong class="tabular">98.67%–99.27%</strong>
+            <strong class="tabular">98.31%–99.27%</strong>
             <span>Noisy Cargo &amp; Tree Log Reduction</span>
           </div>
           <div class="atlas-kpi">
@@ -128,7 +128,7 @@
           </div>
         </div>
         <div class="meta-strip">
-          <span><span class="status-dot" aria-hidden="true"></span>Pure Safe Rust (<code>#![forbid(unsafe_code)]</code>) · 150/150 tests</span>
+          <span><span class="status-dot" aria-hidden="true"></span>Pure Safe Rust (<code>#![forbid(unsafe_code)]</code>) · 198 passed; 0 failed; 2 ignored</span>
           <span>11 read-only MCP 2026-07-28 tools</span>
           <span>10.0/10 MCP Marketplace Security</span>
         </div>
@@ -143,15 +143,15 @@
           <div class="arch-console" id="viz-atlas-overview" data-engine="funnel" data-variant="overview">
             <div class="frame-toolbar">
               <div class="seg-group" role="group" aria-label="Corpus preset">
-                <button type="button" class="seg-btn is-sky" data-funnel-mode="clean" aria-pressed="true">Clean Suite (-81.90%)</button>
-                <button type="button" class="seg-btn" data-funnel-mode="cargo" aria-pressed="false">Cargo Log (-98.67%)</button>
+                <button type="button" class="seg-btn is-sky" data-funnel-mode="clean" aria-pressed="true">Clean Suite (-84.48%)</button>
+                <button type="button" class="seg-btn" data-funnel-mode="cargo" aria-pressed="false">Cargo Log (-98.31%)</button>
                 <button type="button" class="seg-btn" data-funnel-mode="tree" aria-pressed="false">Tree Dump (-99.27%)</button>
               </div>
             </div>
             <div class="cmd-strip">
               <div class="cmd-strip-left">
                 <span class="cmd-strip-prefix">$</span>
-                <span class="cmd-strip-text" data-cmd-text></span>
+                <span class="cmd-strip-text" data-cmd-text>./bench.sh --manifest benchmarks/claims/manifest.json</span>
                 <span class="cmd-cursor" aria-hidden="true"></span>
               </div>
               <span class="cmd-strip-badge">Pure Safe Rust &middot; 0 Keys Sent</span>
@@ -192,7 +192,7 @@
 
                 <rect x="732" y="34" width="204" height="72" rx="6" fill="#E9F9F3" stroke="#198754" stroke-width="1.4"/>
                 <text x="748" y="62" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#0F5132">FULL-IQ OUTPUT</text>
-                <text x="748" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">81.90% B / 78.3% o200k</text>
+                <text x="748" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">84.48% B / 80.1% o200k</text>
 
                 <path class="js-bloat-out" d="M 474 156 C 526 156, 540 192, 588 192" fill="none" stroke="#CB171E" stroke-width="2" stroke-dasharray="4 3"/>
                 <circle class="js-rider-bloat" cx="474" cy="156" r="4.5" fill="#CB171E"/>
@@ -211,12 +211,12 @@
             <div class="xray-strip">
               <div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Clean Corpus</div>
-                <div class="xray-val" data-x-val>81.90% B</div>
-                <div class="xray-sub" data-x-sub>78.3% / 4.60x o200k</div>
+                <div class="xray-val" data-x-val>84.48% B</div>
+                <div class="xray-sub" data-x-sub>80.1% / 5.02x o200k</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Net Schema Adjusted</div>
-                <div class="xray-val" data-x-val>63.5% Net</div>
-                <div class="xray-sub" data-x-sub>With 4,698-tok 11 tools</div>
+                <div class="xray-val" data-x-val>64.7% Net</div>
+                <div class="xray-sub" data-x-sub>With 4,881-tok TDQS (1,032 compact)</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Cap Survival</div>
                 <div class="xray-val" data-x-val>6 / 6 <= 8,000</div>
@@ -236,7 +236,7 @@
           <li class="atlas-row">
             <span class="atlas-num">01</span>
             <div>
-              <h2><a href="/research/cut-claude-code-input-tokens-without-throttling-iq/">Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning</a></h2>
+              <h2><a href="/research/cut-claude-code-input-tokens-without-throttling-iq/">Cut Coding Agent Input Tokens 80.1% Without Throttling Model Reasoning</a></h2>
               <p>Why input context drives more than 90% of coding-agent token consumption—and how deterministic AST, lockfile, and log folding beats output-terse prompt hacks that degrade answer quality.</p>
               <div class="atlas-tags">
                 <span class="atlas-tag">SVG: 90/10 Token Bill Funnel</span>
@@ -344,8 +344,8 @@
           <li class="atlas-row">
             <span class="atlas-num">10</span>
             <div>
-              <h2><a href="/research/mcp-tool-schema-token-tax-compact-tdqs/">Cutting MCP Tool Schema Overhead from 6,527 to 4,698 Tokens With Glama TDQS</a></h2>
-              <p>Audit breakdown showing how TDQS schema de-redundancy lifted net Cycle 16D token savings from 57.7% to 63.5% plus <code>--compact-schema</code> (&lt;= 4.5 KB) usage.</p>
+              <h2><a href="/research/mcp-tool-schema-token-tax-compact-tdqs/">Cutting MCP Tool Schema Overhead from 6,527 to 4,865 Tokens (1,032 Compact Default)</a></h2>
+              <p>Audit breakdown showing how TDQS schema de-redundancy lifted net token savings from 57.7% to 64.7% plus <code>--compact-schema</code> (<code>4,324 B</code> / <code>1,032</code> <code>o200k</code> tok default via <code>setup</code>).</p>
               <div class="atlas-tags">
                 <span class="atlas-tag">SVG: Schema-Tax vs. Net Caliper</span>
                 <span class="atlas-tag">Live Test: Live tools/list Byte Verifier</span>
@@ -393,7 +393,7 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>

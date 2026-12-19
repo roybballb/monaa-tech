@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
-  <title>Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning | MONAA Research</title>
-  <meta name="description" content="Why input bloat drives over 90% of AI coding token spend and how deterministic Rust o200k_base folding eliminates 78.3% (4.60x) clean input waste and 98.67% Cargo log bloat without cutting model output IQ.">
+  <title>Cut Coding Agent Input Tokens 80.1% Without Throttling Model Reasoning | MONAA Research</title>
+  <meta name="description" content="Why input bloat drives over 90% of AI coding token spend and how deterministic Rust o200k_base folding eliminates 80.1% (5.02x) clean input waste and 98.31% Cargo log bloat without cutting model output IQ.">
   <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning">
+  <meta property="og:title" content="Cut Coding Agent Input Tokens 80.1% Without Throttling Model Reasoning">
   <meta property="og:description" content="Benchmark analysis and live JSON-RPC 2.0 wire test showing deterministic build-log and AST compaction in Pure Safe Rust.">
   <meta property="og:url" content="https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
@@ -22,8 +22,8 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning",
-        "description": "Why input payloads account for more than 90% of agentic token spend and how deterministic Rust compaction cuts 78.3% clean o200k_base tokens and 98.67% build logs while keeping model reasoning unthrottled.",
+        "headline": "Cut Coding Agent Input Tokens 80.1% Without Throttling Model Reasoning",
+        "description": "Why input payloads account for more than 90% of agentic token spend and how deterministic Rust compaction cuts 80.1% clean o200k_base tokens and 98.31% build logs while keeping model reasoning unthrottled.",
         "datePublished": "2026-12-15",
         "dateModified": "2026-12-15",
         "url": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/",
@@ -42,7 +42,7 @@
           {
             "@type": "Question",
             "name": "How much does monaa-guard save net of its own 11-tool MCP schema?",
-            "acceptedAnswer": { "@type": "Answer", "text": "On the pinned Cycle 16D o200k_base corpus (./bench.sh), clean compaction saves 78.3% (4.60x) gross and 63.5% net after including the full 4,698-token 11-tool MCP schema." }
+            "acceptedAnswer": { "@type": "Answer", "text": "On the pinned Cycle 16D o200k_base corpus (./bench.sh), clean compaction saves 80.1% (5.02x) gross and 64.7% net after including the full 4,881-token 11-tool MCP schema." }
           },
           {
             "@type": "Question",
@@ -56,7 +56,7 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "MONAA", "item": "https://monaa.tech/" },
           { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://monaa.tech/research/" },
-          { "@type": "ListItem", "position": 3, "name": "Cut Input Tokens 78.3%", "item": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/" }
+          { "@type": "ListItem", "position": 3, "name": "Cut Input Tokens 80.1%", "item": "https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/" }
         ]
       }
     ]
@@ -103,19 +103,19 @@
           <span aria-hidden="true">/</span>
           <a href="/research/">Research</a>
           <span aria-hidden="true">/</span>
-          <span>Cut Input Tokens 78.3%</span>
+          <span>Cut Input Tokens 80.1%</span>
         </div>
         <span class="eyebrow">Pillar 01 · Token Economics &amp; Compaction</span>
-        <h1>Cut Coding Agent Input Tokens 78.3% Without Throttling Model Reasoning</h1>
+        <h1>Cut Coding Agent Input Tokens 80.1% Without Throttling Model Reasoning</h1>
         <div class="meta-strip">
-          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.6</span>
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.3.3</span>
           <span>Tool: <code>monaa_compact_payload</code></span>
           <span>6 min read</span>
         </div>
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p>In Cycle 16D benchmarks (Manifest <code>105b97f6...</code>), <code>monaa-guard v0.2.6</code> eliminates <strong>78.3% (4.60x)</strong> clean <code>o200k_base</code> tokens (<strong>63.5%</strong> net after its <code>4,698</code>-tok schema), <strong>81.90%</strong> clean bytes, and <strong>98.67%</strong> Cargo build logs while keeping <strong>100% Full-IQ output</strong> and adding an <strong>8–12 us</strong> wire shield bonus.</p>
+          <p>In Cycle 16D benchmarks (Manifest <code>105b97f6...</code>), <code>monaa-guard v0.3.3</code> eliminates <strong>80.1% (5.02x)</strong> clean <code>o200k_base</code> tokens (<strong>64.7%</strong> net after its <code>4,865</code>-tok schema), <strong>84.48%</strong> clean bytes, and <strong>98.31%</strong> Cargo build logs while keeping <strong>100% Full-IQ output</strong> and adding an <strong>8–12 us</strong> wire shield bonus.</p>
         </div>
       </div>
 
@@ -128,7 +128,7 @@
           <div class="arch-console" id="viz-p1-funnel" data-engine="funnel" data-variant="tokens">
             <div class="frame-toolbar">
               <div class="seg-group" role="group" aria-label="Compaction mode">
-                <button type="button" class="seg-btn is-sky" data-funnel-mode="build" aria-pressed="true">Build Log (-98.67%)</button>
+                <button type="button" class="seg-btn is-sky" data-funnel-mode="build" aria-pressed="true">Build Log (-98.31%)</button>
                 <button type="button" class="seg-btn" data-funnel-mode="ast" aria-pressed="false">Rust AST (-86.88%)</button>
                 <button type="button" class="seg-btn is-red" data-funnel-mode="hack" aria-pressed="false">Prompt Hack (Throttled)</button>
               </div>
@@ -196,16 +196,16 @@
             <div class="xray-strip">
               <div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Input Eliminated</div>
-                <div class="xray-val" data-x-val>98.67%</div>
-                <div class="xray-sub" data-x-sub>14,538 B -> 194 B</div>
+                <div class="xray-val" data-x-val>98.31%</div>
+                <div class="xray-sub" data-x-sub>14,538 B -> 246 B</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Model Output IQ</div>
                 <div class="xray-val" data-x-val>100% Uncapped</div>
                 <div class="xray-sub" data-x-sub>Zero terse prompt hacks</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Clean Suite Net</div>
-                <div class="xray-val" data-x-val>63.5% o200k</div>
-                <div class="xray-sub" data-x-sub>78.3% gross / 4.60x</div>
+                <div class="xray-val" data-x-val>64.7% o200k</div>
+                <div class="xray-sub" data-x-sub>80.1% gross / 5.02x</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Wire Bonus</div>
                 <div class="xray-val" data-x-val>8-12 us p50</div>
@@ -291,9 +291,9 @@
                 <tr>
                   <td><code>clean_git_diff_sample.patch</code></td>
                   <td class="num">33,396</td>
-                  <td class="num">10,785</td>
-                  <td class="num">67.71%</td>
-                  <td class="num">66.1%</td>
+                  <td class="num">8,061</td>
+                  <td class="num">75.86%</td>
+                  <td class="num">71.8%</td>
                 </tr>
                 <tr>
                   <td><code>clean_cargo_lock_sample.lock</code></td>
@@ -305,16 +305,16 @@
                 <tr>
                   <td><strong>Clean Suite Aggregate</strong></td>
                   <td class="num"><strong>105,650</strong></td>
-                  <td class="num"><strong>19,126</strong></td>
-                  <td class="num"><strong>81.90% (5.52x)</strong></td>
-                  <td class="num"><strong>78.3% (4.60x)</strong></td>
+                  <td class="num"><strong>16,402</strong></td>
+                  <td class="num"><strong>84.48% (6.44x)</strong></td>
+                  <td class="num"><strong>80.1% (5.02x)</strong></td>
                 </tr>
                 <tr>
                   <td><code>noisy_cargo_build.log</code></td>
                   <td class="num">14,538</td>
-                  <td class="num">194</td>
-                  <td class="num">98.67%</td>
-                  <td class="num">99.3%</td>
+                  <td class="num">246</td>
+                  <td class="num">98.31%</td>
+                  <td class="num">99.0%</td>
                 </tr>
                 <tr>
                   <td><code>noisy_tree_listing.txt</code></td>
@@ -335,7 +335,7 @@
             </div>
             <div class="faq-item">
               <h3>How much does monaa-guard save net of its own 11-tool MCP schema?</h3>
-              <p>Running <code>./bench.sh</code> over the pinned Cycle 16D corpus shows <strong>78.3% (4.60x)</strong> clean <code>o200k_base</code> reduction and <strong>63.5% net</strong> reduction after accounting for the full <code>4,698</code>-token 11-tool schema.</p>
+              <p>Running <code>./bench.sh</code> over the pinned Cycle 16D corpus shows <strong>80.1% (5.02x)</strong> clean <code>o200k_base</code> reduction and <strong>64.7% net</strong> reduction after accounting for the full <code>4,865</code>-token 11-tool schema.</p>
             </div>
             <div class="faq-item">
               <h3>What happens to compiler errors like Rust error[E0308] during compaction?</h3>
@@ -357,7 +357,7 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>

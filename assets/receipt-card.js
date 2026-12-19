@@ -488,21 +488,21 @@
 
     var state = {
       modeLabel: container.dataset.modeLabel || "20-TASK VERBATIM STUDY",
-      reductionPct: Number(container.dataset.reductionPct || 69.2),
-      tokensSaved: Number(container.dataset.tokensSaved || 539759),
-      usdSaved: Number(container.dataset.usdSaved || 2.12),
+      reductionPct: Number(Number(container.dataset.reductionPct || 67.9).toFixed(1)),
+      tokensSaved: Math.round(Number(container.dataset.tokensSaved || 529669)),
+      usdSaved: Number(Number(container.dataset.usdSaved || 2.08).toFixed(2)),
       wireUs: 10,
-      shieldDetail: container.dataset.shieldDetail || "20/20 parity · $3.10->$0.98",
+      shieldDetail: container.dataset.shieldDetail || "20/20 parity · $3.10->$1.02",
       scopeLabel: container.dataset.scopeLabel || "20-task verbatim study · 36 agents",
-      score: Number(container.dataset.score || 95),
+      score: Math.round(Number(container.dataset.score || 95)),
       qrUrl: DEFAULT_QR_URL,
       copyPrompt: DEFAULT_PROMPT
     };
 
     var presets = [
-      { id: "study", label: "20-Task Verbatim (-69.2%)", pct: 69.2, tok: 539759, usd: 2.12, score: 95, scope: "20-task verbatim study · 36 agents", detail: "20/20 parity · $3.10->$0.98" },
-      { id: "closed", label: "Closed-Loop 15 (-88.6% ET)", pct: 88.6, tok: 890383, usd: 2.67, score: 98, scope: "15-task pass@1 · 2.86% recovery", detail: "15/15 tests · 0/15 32K stalls" },
-      { id: "clean", label: "Clean Corpus (-78.3%)", pct: 78.3, tok: 24849, usd: 0.08, score: 92, scope: "Pinned clean benchmark · ./bench.sh", detail: "6/6 cap survival · 10 µs wire" },
+      { id: "study", label: "20-Task Verbatim (-67.9%)", pct: 67.9, tok: 529669, usd: 2.08, score: 95, scope: "20-task verbatim study · 36 agents", detail: "20/20 parity · $3.10->$1.02" },
+      { id: "closed", label: "Closed-Loop 15 (-87.9% ET)", pct: 87.9, tok: 882278, usd: 2.65, score: 98, scope: "15-task pass@1 · 2.86% recovery", detail: "15/15 tests · 0/15 32K stalls" },
+      { id: "clean", label: "Clean Corpus (-80.1%)", pct: 80.1, tok: 25433, usd: 0.08, score: 92, scope: "Pinned clean benchmark · ./bench.sh", detail: "6/6 cap survival · 10 µs wire" },
       { id: "audit", label: "Sample 30d Host Audit", pct: 74.5, tok: 184200, usd: 0.55, score: 85, scope: "30d offline scan · ~/.claude + .codex", detail: "3 .env blocks · 12 sessions" }
     ];
 
@@ -524,10 +524,10 @@
       '    </div>',
       '    <div class="mrc-controls">',
       '      <div class="mrc-inputs">',
-      '        <div class="mrc-field"><label for="mrcScoreInput">Setup Score (0-100)</label><input id="mrcScoreInput" type="number" min="0" max="100" value="' + state.score + '"></div>',
-      '        <div class="mrc-field"><label for="mrcPctInput">Bloat Cut (%)</label><input id="mrcPctInput" type="number" min="0" max="100" step="0.1" value="' + state.reductionPct + '"></div>',
-      '        <div class="mrc-field"><label for="mrcTokInput">Tokens Saved</label><input id="mrcTokInput" type="number" min="0" step="100" value="' + state.tokensSaved + '"></div>',
-      '        <div class="mrc-field"><label for="mrcUsdInput">Est. USD Saved</label><input id="mrcUsdInput" type="number" min="0" step="0.01" value="' + state.usdSaved + '"></div>',
+      '        <div class="mrc-field"><label for="mrcScoreInput">Setup Score (0-100)</label><input id="mrcScoreInput" type="text" inputmode="numeric" value="' + Math.round(state.score) + '"></div>',
+      '        <div class="mrc-field"><label for="mrcPctInput">Bloat Cut (%)</label><input id="mrcPctInput" type="text" inputmode="decimal" value="' + state.reductionPct.toFixed(1) + '"></div>',
+      '        <div class="mrc-field"><label for="mrcTokInput">Tokens Saved</label><input id="mrcTokInput" type="text" inputmode="numeric" value="' + Math.round(state.tokensSaved) + '"></div>',
+      '        <div class="mrc-field"><label for="mrcUsdInput">Est. USD Saved</label><input id="mrcUsdInput" type="text" inputmode="decimal" value="' + state.usdSaved.toFixed(2) + '"></div>',
       '      </div>',
       '      <div class="mrc-prompt-box">',
       '        <code class="mrc-prompt-code"><span>$</span> ' + DEFAULT_PROMPT + '</code>',
@@ -578,10 +578,10 @@
         state.score = p.score;
         state.scopeLabel = p.scope;
         state.shieldDetail = p.detail;
-        scoreInput.value = String(p.score);
-        pctInput.value = String(p.pct);
-        tokInput.value = String(p.tok);
-        usdInput.value = String(p.usd);
+        scoreInput.value = String(Math.round(p.score));
+        pctInput.value = Number(p.pct).toFixed(1);
+        tokInput.value = String(Math.round(p.tok));
+        usdInput.value = Number(p.usd).toFixed(2);
         redraw();
       });
       presetsWrap.appendChild(btn);
@@ -651,7 +651,7 @@
         var usd = (Number(state.usdSaved) || 0).toFixed(2);
         var score = Math.max(0, Math.min(100, Math.round(Number(state.score) || 0)));
         var txt = [
-          "monaa-guard v0.3.2 | " + pct + "% input bloat cut (" + tokens + " o200k_base tok, ~$" + usd + " saved) | Score " + score + "/100",
+          "monaa-guard v0.3.3 | " + pct + "% input bloat cut (" + tokens + " o200k_base tok, ~$" + usd + " saved) | Score " + score + "/100",
           "Wire-Shield: ~" + state.wireUs + " us p50 (" + state.shieldDetail + ") · 0 outbound LLM keys · #![forbid(unsafe_code)]",
           "Verify & wire in <300ms: $ npx -y monaa-guard doctor && npx -y monaa-guard setup --project · https://monaa.tech"
         ].join("\n");

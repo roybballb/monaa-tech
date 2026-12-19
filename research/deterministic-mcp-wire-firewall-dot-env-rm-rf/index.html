@@ -37,7 +37,7 @@
           {
             "@type": "Question",
             "name": "Why is there a difference between 8-12 us in-process latency and 2.21-2.78 ms hook latency?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The Pure Safe Rust policy check executes in 8-12 us p50 (23-37 us p99) inside an active daemon/MCP process, whereas CLI PreToolUse hooks pay an additional OS process spawn cost of roughly 2.21-2.78 ms." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The Pure Safe Rust policy check executes in 8-12 us p50 (19-37 us p99) inside an active daemon/MCP process, whereas CLI PreToolUse hooks pay an additional OS process spawn cost of roughly 2.21-2.78 ms." }
           },
           {
             "@type": "Question",
@@ -108,14 +108,14 @@
         <span class="eyebrow">Pillar 04 · Built-In Wire Security Bonus</span>
         <h1>Deterministic Wire-Level Protection Against .env Exfiltration and Destructive Commands</h1>
         <div class="meta-strip">
-          <span><span class="status-dot" aria-hidden="true"></span>In-Process: 8–12 us p50 / 23–37 us p99</span>
+          <span><span class="status-dot" aria-hidden="true"></span>In-Process: 8–12 us p50 / 19–37 us p99</span>
           <span>CLI Hook Spawn: 2.21–2.78 ms</span>
           <span>Tools: <code>monaa_check_command_safety</code> · <code>monaa_doctor</code></span>
         </div>
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p>Included free alongside input compaction, <code>monaa-guard v0.2.6</code> screens tool frames in <strong>8–12 us p50</strong> (<strong>23–37 us p99</strong>) in-process and <strong>2.21–2.78 ms</strong> on CLI hook spawn, delivering <strong>100.0% adversarial block (7/7, -32022)</strong> with <strong>0.0% benign false positives (0/5)</strong> and zero outbound keys.</p>
+          <p>Included free alongside input compaction, <code>monaa-guard v0.3.3</code> screens tool frames in <strong>8–12 us p50</strong> (<strong>19–37 us p99</strong>) in-process and <strong>2.21–2.78 ms</strong> on CLI hook spawn, delivering <strong>100.0% adversarial block (7/7, -32022)</strong> with <strong>0.0% benign false positives (0/5)</strong> and zero outbound keys.</p>
         </div>
       </div>
 
@@ -271,7 +271,7 @@
           <div class="faq-list">
             <div class="faq-item">
               <h3>Why is there a difference between 8–12 us in-process latency and 2.21–2.78 ms hook latency?</h3>
-              <p>The Pure Safe Rust policy evaluation itself runs in <strong>8–12 us p50</strong> (<code>23–37 us p99</code>) inside an active daemon/MCP server, whereas single-shot CLI hooks pay an OS process spawn cost around <code>2.21–2.78 ms</code>.</p>
+              <p>The Pure Safe Rust policy evaluation itself runs in <strong>8–12 us p50</strong> (<code>19–37 us p99</code>) inside an active daemon/MCP server, whereas single-shot CLI hooks pay an OS process spawn cost around <code>2.21–2.78 ms</code>.</p>
             </div>
             <div class="faq-item">
               <h3>Can quoted shell tokens or relative ../ paths bypass the .env block?</h3>
@@ -289,7 +289,7 @@
         <div class="exit-ramp-grid">
           <div>
             <span class="eyebrow">$0 Forever Local Core</span>
-            <h2>Get Both 78.3% Input Compaction &amp; -32022 Wire Safety</h2>
+            <h2>Get Both 80.1% Input Compaction &amp; -32022 Wire Safety</h2>
             <div class="cli-snippet">
               <code id="p4Cli">curl -fsSL https://raw.githubusercontent.com/monaa-research/monaa-guard/main/install.sh | sh</code>
               <button type="button" class="btn btn-mono btn-small" data-copy-target="p4Cli">Copy CLI</button>
@@ -297,7 +297,7 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>

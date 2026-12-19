@@ -123,7 +123,7 @@
     var rawTok = estimateTokens(raw);
     var compTok = estimateTokens(compacted);
     var tokensSaved = Math.max(0, rawTok - compTok);
-    var ratio = originalBytes > 0 ? bytesSaved / originalBytes : 0;
+    var ratio = originalBytes > 0 ? Number((bytesSaved / originalBytes).toFixed(4)) : 0;
 
     var stripped = 0;
     var foldMatches = compacted.match(/\[compacted\s+(\d+)/g) || [];
@@ -151,7 +151,7 @@
       text: compacted,
       structured: structured,
       isError: false,
-      serverVersion: "0.3.2-wasm",
+      serverVersion: "0.3.3-wasm",
       envelope: {
         endpointKey: "wasm",
         endpointUrl: "local://monaa_guard_wasm.wasm",
@@ -220,7 +220,7 @@
       text: reason,
       structured: structured,
       isError: false,
-      serverVersion: "0.3.2-wasm",
+      serverVersion: "0.3.3-wasm",
       envelope: {
         endpointKey: "wasm",
         endpointUrl: "local://monaa_guard_wasm.wasm",

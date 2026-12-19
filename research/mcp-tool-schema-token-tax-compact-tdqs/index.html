@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FAF9F5">
-  <title>Cutting MCP Tool Schema Overhead 6,527 -&gt; 4,698 Tokens (TDQS &amp; --compact-schema) | MONAA Research</title>
-  <meta name="description" content="How Glama-aligned RLVR TDQS schema de-redundancy cut monaa-guard's 11-tool tools/list footprint from 6,527 to 4,698 o200k_base tokens, lifting net compaction savings from 57.7% to 63.5%.">
+  <title>Cutting MCP Tool Schema Overhead 6,527 -&gt; 4,865 Tokens (TDQS &amp; --compact-schema) | MONAA Research</title>
+  <meta name="description" content="How Glama-aligned RLVR TDQS schema de-redundancy cut monaa-guard's 11-tool tools/list footprint from 6,527 to 4,865 o200k_base tokens, lifting net compaction savings from 57.7% to 64.7%.">
   <meta name="author" content="MONAA Systems &amp; Research">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/">
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Reducing MCP Schema Tax: From 6,527 to 4,698 o200k_base Tokens With Full TDQS">
+  <meta property="og:title" content="Reducing MCP Schema Tax: From 6,527 to 4,865 o200k_base Tokens With Full TDQS">
   <meta property="og:description" content="Benchmarking tool schema token overhead across 11 MCP 2026-07-28 tools, Glama TDQS scoring, and the &lt;= 4.5 KB --compact-schema switch.">
   <meta property="og:url" content="https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/">
   <meta property="og:site_name" content="MONAA Systems &amp; Research">
@@ -22,7 +22,7 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "Reducing MCP Schema Tax: From 6,527 to 4,698 o200k_base Tokens With Full TDQS",
+        "headline": "Reducing MCP Schema Tax: From 6,527 to 4,865 o200k_base Tokens With Full TDQS",
         "description": "How de-duplicated Glama TDQS descriptions and --compact-schema shrink MCP tools/list prompt overhead while retaining full safety annotations.",
         "datePublished": "2026-12-15",
         "dateModified": "2026-12-15",
@@ -37,7 +37,7 @@
           {
             "@type": "Question",
             "name": "Why do MCP tools/list schemas reduce net token savings?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Every tool schema registered in tools/list sits in the model system prefix on every turn. Shrinking monaa-guard's 11-tool schema from 6,527 to 4,698 o200k_base tokens directly lifted net corpus savings from 57.7% to 63.5%." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Every tool schema registered in tools/list sits in the model system prefix on every turn. Shrinking monaa-guard's 11-tool schema from 6,527 to 4,865 o200k_base tokens directly lifted net corpus savings from 57.7% to 64.7%." }
           },
           {
             "@type": "Question",
@@ -106,7 +106,7 @@
           <span>MCP Schema Tax &amp; TDQS</span>
         </div>
         <span class="eyebrow">Pillar 10 · Tool Description &amp; Schema Hygiene</span>
-        <h1>Cutting MCP Tool Schema Overhead from 6,527 to 4,698 Tokens With Glama TDQS</h1>
+        <h1>Cutting MCP Tool Schema Overhead from 6,527 to 4,865 Tokens With Glama TDQS</h1>
         <div class="meta-strip">
           <span><span class="status-dot" aria-hidden="true"></span><code>tools/list</code> Contract</span>
           <span>11/11 <code>readOnlyHint: true</code></span>
@@ -115,7 +115,7 @@
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p>Sanitizing redundant property prose across all <code>11</code> <code>MCP 2026-07-28</code> definitions cut <code>tools/list</code> schema overhead from <strong>6,527</strong> (<code>v0.2.4</code>) down to <strong>4,698 <code>o200k_base</code> tokens</strong> in <code>v0.2.5</code>, lifting net clean corpus savings from <strong>57.7% to 63.5%</strong> while scoring <strong>&gt;= 4.85/5.00</strong> Glama TDQS.</p>
+          <p>Sanitizing redundant property prose across all <code>11</code> <code>MCP 2026-07-28</code> definitions cut <code>tools/list</code> schema overhead from <strong>6,527</strong> (<code>v0.2.4</code>) down to <strong>4,865 <code>o200k_base</code> tokens</strong> in <code>v0.3.3</code>, lifting net clean corpus savings from <strong>57.7% to 64.7%</strong> while scoring <strong>&gt;= 4.85/5.00</strong> Glama TDQS.</p>
         </div>
       </div>
 
@@ -128,7 +128,7 @@
           <div class="arch-console" id="viz-p10-schema" data-engine="caliper" data-variant="schema">
             <div class="frame-toolbar">
               <div class="seg-group" role="group" aria-label="Schema profile">
-                <button type="button" class="seg-btn is-sky" data-caliper-mode="v025" aria-pressed="true">v0.2.5 Glama TDQS (4,698)</button>
+                <button type="button" class="seg-btn is-sky" data-caliper-mode="v025" aria-pressed="true">v0.3.3 Glama TDQS (4,865)</button>
                 <button type="button" class="seg-btn" data-caliper-mode="compact" aria-pressed="false">--compact-schema (&lt;= 4.5 KB)</button>
                 <button type="button" class="seg-btn is-red" data-caliper-mode="v024" aria-pressed="false">v0.2.4 Baseline (6,527)</button>
               </div>
@@ -150,7 +150,7 @@
                 <line x1="820" y1="28" x2="820" y2="218" stroke="rgba(20,20,19,0.12)" stroke-width="0.75" stroke-dasharray="4 4"/>
                 <text x="140" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">0 tok</text>
                 <text x="310" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">2,000 tok</text>
-                <text x="480" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">4,698 TDQS</text>
+                <text x="480" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">4,865 TDQS</text>
                 <text x="650" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#741822">6,527 v0.2.4</text>
                 <text x="820" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">8,000 cap</text>
 
@@ -163,7 +163,7 @@
                 <circle class="js-rider" cx="140" cy="62" r="5" fill="#198754"/>
 
                 <rect x="28" y="100" width="904" height="50" rx="5" fill="#EAF2FE" stroke="#3B6DB3" stroke-width="1.3"/>
-                <text x="42" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">v0.2.5 Glama TDQS Full Contract (4,698 o200k_base · 63.5% net)</text>
+                <text x="42" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#141413">v0.3.3 Glama TDQS Full Contract (4,865 o200k_base · 64.7% net)</text>
                 <rect x="140" y="124" width="360" height="10" rx="3" fill="#3B6DB3" class="svg-bar-x" style="--stagger:2"/>
                 <path class="js-mid-rail" d="M 140 128 L 500 128" fill="none" stroke="rgba(59,109,179,0.35)" stroke-width="1.5"/>
                 <circle class="js-rider-mid" cx="140" cy="128" r="5" fill="#3B6DB3"/>
@@ -180,11 +180,11 @@
             <div class="xray-strip">
               <div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Schema Tokens</div>
-                <div class="xray-val" data-x-val>4,698 tok</div>
-                <div class="xray-sub" data-x-sub>Down from 6,527 (-28.0%)</div>
+                <div class="xray-val" data-x-val>4,865 tok</div>
+                <div class="xray-sub" data-x-sub>Down from 6,527 (-25.5%)</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>Net Clean Savings</div>
-                <div class="xray-val" data-x-val>63.5% Net</div>
+                <div class="xray-val" data-x-val>64.7% Net</div>
                 <div class="xray-sub" data-x-sub>vs 57.7% in v0.2.4</div>
               </div><div class="xray-cell">
                 <div class="xray-lbl" data-x-lbl>TDQS Contract</div>
@@ -197,7 +197,7 @@
               </div>
             </div>
           </div>
-          <p class="viz-caption">Fig 10: Eliminating redundant schema descriptions shrank recurring tools/list prefix cost by 1,829 tokens while retaining >= 4.85/5.00 Glama clarity.</p>
+          <p class="viz-caption">Fig 10: Eliminating redundant schema descriptions shrank recurring tools/list prefix cost by 1,662 tokens while retaining >= 4.85/5.00 Glama clarity.</p>
         </div>
 
         <section class="wire-bench" data-wire-test="p10-schema-verifier" aria-label="Live tools/list Schema Contract Verifier">
@@ -241,8 +241,8 @@
       <div class="sheet-band">
         <div class="prose-col">
           <h2>The Hidden Prefix Tax Inside Every MCP Connection</h2>
-          <p>Installing an MCP server adds every registered tool definition straight into the model's system prompt before Turn 1 begins. Many benchmarks quietly ignore schema size and report gross payload compaction only. Across our reproducible <code>./bench.sh</code> audit, we publish both numbers side by side: <strong>78.3% (4.60x) gross clean savings</strong> and <strong>63.5% net savings</strong> after subtracting the entire <code>4,698</code>-token 11-tool <code>tools/list</code> payload.</p>
-          <p>Between <code>v0.2.4</code> and <code>v0.2.5</code>, auditing each schema under Glama-aligned RLVR Tool Description Quality Scoring (TDQS) removed repeated boilerplate sentences, capped full schema payload size under <code>22,000 B</code>, and pruned <code>1,829</code> redundant tokens while keeping every safety contract intact.</p>
+          <p>Installing an MCP server adds every registered tool definition straight into the model's system prompt before Turn 1 begins. Many benchmarks quietly ignore schema size and report gross payload compaction only. Across our reproducible <code>./bench.sh</code> audit, we publish both numbers side by side: <strong>80.1% (5.02x) gross clean savings</strong> and <strong>64.7% net savings</strong> after subtracting the entire <code>4,865</code>-token 11-tool <code>tools/list</code> payload.</p>
+          <p>Between <code>v0.2.4</code> and <code>v0.3.3</code>, auditing each schema under Glama-aligned RLVR Tool Description Quality Scoring (TDQS) removed repeated boilerplate sentences, capped full schema payload size under <code>22,000 B</code>, and pruned <code>1,662</code> redundant tokens while keeping every safety contract intact.</p>
 
           <h2>Two Modes: Full TDQS Contract vs. <code>--compact-schema</code></h2>
           <div class="data-table-wrap">
@@ -259,7 +259,7 @@
                 <tr>
                   <td><strong>Full Glama TDQS</strong> (default)</td>
                   <td><code>monaa-guard mcp</code> / <code>https://monaa.tech/mcp</code></td>
-                  <td>4,698 <code>o200k_base</code> tok (&lt;= 22,000 B)</td>
+                  <td>4,865 <code>o200k_base</code> tok (&lt;= 22,000 B)</td>
                   <td>Full <code>inputSchema</code>, <code>outputSchema</code>, all 4 hints, examples</td>
                 </tr>
                 <tr>
@@ -276,7 +276,7 @@
           <div class="faq-list">
             <div class="faq-item">
               <h3>Why do MCP tools/list schemas reduce net token savings?</h3>
-              <p>Because tool schemas live in the system prompt across every turn. Lowering schema weight from <code>6,527</code> to <code>4,698</code> tokens lifts net Cycle 16D savings from <strong>57.7% to 63.5%</strong>.</p>
+              <p>Because tool schemas live in the system prompt across every turn. Lowering schema weight from <code>6,527</code> to <code>4,865</code> tokens lifts net Cycle 16D savings from <strong>57.7% to 64.7%</strong>.</p>
             </div>
             <div class="faq-item">
               <h3>What does --compact-schema strip compared to default tools/list?</h3>
@@ -302,7 +302,7 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>

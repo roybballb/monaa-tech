@@ -1,6 +1,6 @@
 # MONAA Systems & Research — Extended Public Specification
 # Canonical URI: https://monaa.tech/llms-full.txt
-# Last Updated: 2026-12-18
+# Last Updated: 2026-12-19
 
 ## Executive Summary
 MONAA Systems & Research publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning everyday frontier chat to deep-tech coding (**MONAA-Guard** at `https://monaa.tech/guard` & live browser testbench `https://monaa.tech/workbench/`, `Apache-2.0 core · RLVR-verified test suite`) and sovereign consumer-hardware reasoning research + multi-region MCP infrastructure (`https://monaa.dev`). So AI accessibility and adoption become cheaper and a reality for everyone.
@@ -9,13 +9,13 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 
 ## Public Software Architecture
 
-### 1. Original MONAA IP (`https://monaa.tech/guard`, `v0.3.2`)
+### 1. Original MONAA IP (`https://monaa.tech/guard`, `v0.3.3`)
 - `MONAA Spec-Lock`: `Apache-2.0` prototype scaffolder (`SPEC.md`, `TASKS.md`, `SKILL.md`, `.mcp.json`).
-- `MONAA Token-Compactor`: `Apache-2.0` local compactor (`MONAA-Guard`) + `<2ms` 3-Zone Okapi BM25F `query` / `token_budget` pruning (`./bench.sh`: `78.3% / 4.60x` clean `o200k_base` tok, `62.9%` net w/ `4,881`-tok 11-tool schema, `81.90% / 5.52x` bytes, `99.3%` noisy logs, `6/6 <= 8K` cap, `0.0%` doc inflation; `20-Task 100%-Verbatim Study`: `780,241 -> 240,482` input tok `-69.2%`, `20/20` parity, `$3.10 -> $0.98` `$0.30/1M` cache-aware USD; `15-Task Closed-Loop Suite`: `15/15` unit-test `pass@1`, `-88.6%` `ET`, `2.86%` recovery rate, `13/15 -> 0/15` `32K` stalls). Default-OFF local CLI privacy (`monaa-guard telemetry --status`).
-- `MONAA Offline Audit, Skill DAG & CI Gate`: `<300ms` 30-day offline `audit` (`--share`, `--share-svg`, zero-CDN `--html` topology, AST-protected `--fix` memory diet), `skill-graph compile|scan` (progressive `.claude`/`.agents` `SKILL.md` DAG + DFS cycle & 1..3-hop ToxicSkill scanner), and `monaa-guard ci` (`monaa-research/monaa-guard@v0.3.2` Effective Token GitHub Action).
+- `MONAA Token-Compactor`: `Apache-2.0` local compactor (`MONAA-Guard`) + `<2ms` 3-Zone Okapi BM25F `query` / `token_budget` pruning (`./bench.sh`: `80.1% / 5.02x` clean `o200k_base` tok, `64.7%` net w/ `4,881`-tok 11-tool schema, `--compact-schema` default via `setup`: `4,324` B / `1,032` `o200k` tok, `84.48% / 6.44x` bytes, `99.0%–99.3%` noisy logs, `6/6 <= 8K` cap, `0.0%` doc inflation; `20-Task 100%-Verbatim Study`: `780,241 -> 250,572` input tok `-67.9%`, `20/20` parity, `$2.42 -> $0.83` uncached / `$3.10 -> $1.02` `$0.30/1M` cache-aware USD `-67.1%`; `15-Task Closed-Loop Suite`: `15/15` unit-test `pass@1`, `1,004,186.9 -> 121,909.3` `ET` `-87.9%`, `$3.03 -> $0.39` USD, `2.86%` recovery rate, `13/15 -> 0/15` `32K` stalls; Held-Out `MONAA-Real100-v4`: `95/100` strict, `-62.35%` `o200k` / `-50.79%` `$/solved` compact; `MONAA-Real150-v5`: `146/150` `NOQ` w/ `75/75` PR diffs, `140/150` `QRY+REC`, `-63.00%` `o200k` / `-51.15%` `$/solved` compact). Default-OFF local CLI privacy (`monaa-guard telemetry --status`).
+- `MONAA Offline Audit, Skill DAG & CI Gate`: `<300ms` 30-day offline `audit` (`--share`, `--share-svg`, zero-CDN `--html` topology, AST-protected `--fix` memory diet), `skill-graph compile|scan` (progressive `.claude`/`.agents` `SKILL.md` DAG + DFS cycle & 1..3-hop ToxicSkill scanner), and `monaa-guard ci` (`monaa-research/monaa-guard@v0.3.3` Effective Token GitHub Action).
 - `MONAA SDKs & Edge WASM`: `monaa-guard/sdk` (TypeScript warm JSON-RPC worker, prefix-cache-safe `createGuardedFetch`, Vercel AI v2 `vercelMiddleware()`, `#![forbid(unsafe_code)]` `.wasm` Edge engine) and `python/monaa_guard` (`MonaaClient` & `create_guarded_httpx_client`).
 - `MONAA Drift-Zero`: Self-watching anti-hallucination gate catching narrative drift before execution.
-- `MONAA Wire-Shield`: `p50 = 8–12 µs` / `p99 = 23–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn) for `MCP 2026-07-28` inspection (`Mcp-Method` / `Mcp-Name` `-32020`, `W3C traceparent`, `-32022` SSRF/secret firewall, `--seatbelt graphify` wrapper + `.claudeignore`, `monaa-guard wrap <agent>` `127.0.0.1:0` ephemeral proxy).
+- `MONAA Wire-Shield`: `p50 = 8–12 µs` / `p99 = 19–37 µs` in-process wire checks (`2.21–2.78 ms` CLI hook spawn) for `MCP 2026-07-28` inspection (`Mcp-Method` / `Mcp-Name` `-32020`, `W3C traceparent`, `-32022` SSRF/secret firewall, `--seatbelt graphify` wrapper + `.claudeignore`, `monaa-guard wrap <agent>` `127.0.0.1:0` ephemeral proxy).
 - `M-PrefixLock` (Cloud KV-Prefix Alignment) & `M-ReceiptWORM`: `ProByok` closed-cloud KV-prefix canonicalizer, `-32021` anti-rug-pull pinning, constant-time HMAC-SHA256 webhook verification (`Razorpay` India `₹999/mo` | `₹10,190/yr` No-AutoPay & `Lemon Squeezy` Global `$25/mo` | `$255/yr` MoR), `fsync` WORM receipts, automated `429` anti-oracle throttling (`>30/min`), Day-0 priority MCP security & first-wave release access, and high-throughput hosted MCP burst — enough for any agent or human* (`*300 req/min hosted URL fetch fair-use ceiling (vs 60/min Free; local CLI & RAM tools uncapped)`).
 - `M-SafeRust`: `#![forbid(unsafe_code)]` deterministic engineering standard; Zero-Retention Volatile RAM & 100% BYOK (`0` outbound user LLM API keys).
 - Hero Relief ("From Frontier Chat to Deep-Tech Coding" / "Upload 1 doc + 3 follow-ups") & 36-Agent / Remote MCP Integration (`monaa-guard setup --list-agents`):
@@ -41,12 +41,14 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - **Official MCP Registry (`Claimed · Multi-Region MCP`):** `https://registry.modelcontextprotocol.io/?search=monaa-guard` (`v0.1` API: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.monaa-research%2Fmonaa-guard/versions/latest`).
 - **BOTERNITY MCP Index (`96/100 Grade A · 100% Uptime`):** `https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard`.
 - **MCP Marketplace (`10.0/10 Security · 0 CVEs`):** `https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard`.
-- **npm, Glama & Crates.io (`Official Claimed · Apache-2.0`):** `https://www.npmjs.com/package/monaa-guard`, `https://glama.ai/mcp/servers/monaa-research/monaa-guard`, & `https://crates.io/crates/monaa-guard`.
+- **npm (`Official Claimed · Apache-2.0`):** `https://www.npmjs.com/package/monaa-guard`
+- **Glama (`Official Claimed · Apache-2.0`):** `https://glama.ai/mcp/servers/monaa-research/monaa-guard`
+- **Crates.io (`Official Claimed · Apache-2.0`):** `https://crates.io/crates/monaa-guard`
 - **Tool-Safety Annotation Guarantee (`MCP 2026-07-28`):** All exposed tools declare `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` (`openWorldHint: false` on local tools; `openWorldHint: true` on SSRF-hardened `monaa_compact_github_pr` & `monaa_compact_url_or_gist`).
 
 ## Engineering & Benchmark Atlas (`https://monaa.tech/research/`)
 - Index Hub: `https://monaa.tech/research/`
-- Pillar 01 (`78.3% / 4.60x` clean input compaction & `98.67%` build logs without throttling IQ): `https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/`
+- Pillar 01 (`80.1% / 5.02x` clean input compaction & `98.31%` build logs without throttling IQ): `https://monaa.tech/research/cut-claude-code-input-tokens-without-throttling-iq/`
 - Pillar 02 (`3 -> 14 turns` & `6/6 <= 8,000 tok` cap survival via diff folding): `https://monaa.tech/research/extend-ai-context-window-3-to-14-turns/`
 - Pillar 03 (DNS-pinned HTTPS `:443` IPv6 NAT64 & IMDS SSRF protection, `10.0/10` Security): `https://monaa.tech/research/mcp-server-ssrf-ipv6-nat64-imds-protection/`
 - Pillar 04 (`8-12 µs` p50 Wire-Shield blocking `.env` reads & destructive deletes, `-32022`): `https://monaa.tech/research/deterministic-mcp-wire-firewall-dot-env-rm-rf/`
@@ -55,7 +57,7 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - Pillar 07 (`89.78%` Cargo.lock & `99.27%` directory tree folding): `https://monaa.tech/research/compact-cargo-lock-package-lock-json-context-bloat/`
 - Pillar 08 (Cursor, Windsurf, Codex CLI & Antigravity zero-key `.cursor/mcp.json` guide): `https://monaa.tech/research/cursor-ide-mcp-context-compaction-setup-guide/`
 - Pillar 09 (32-slot `16 MiB` volatile-RAM `monaa_recover_lines` ring buffer): `https://monaa.tech/research/ephemeral-ram-line-recovery-zero-loss-compaction/`
-- Pillar 10 (`6,527 -> 4,698` Glama TDQS `tools/list` schema shrink & `--compact-schema`): `https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/`
+- Pillar 10 (`6,527 -> 4,865` Glama TDQS `tools/list` lock & `1,032`-tok `--compact-schema` default via `setup`): `https://monaa.tech/research/mcp-tool-schema-token-tax-compact-tdqs/`
 - Pillar 11 (`8-12 µs` p50 wire checks & `154-165 µs` compaction vs `2.21-2.78 ms` CLI spawn): `https://monaa.tech/research/in-process-microsecond-mcp-proxy-vs-cli-hook-spawn/`
 - Pillar 12 (`monaa_route_effort` bounded `<= 1,024 B` complexity triage & `monaa_savings_report`): `https://monaa.tech/research/adaptive-reasoning-effort-routing-token-budget/`
 

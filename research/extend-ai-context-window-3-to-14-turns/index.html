@@ -108,14 +108,14 @@
         <span class="eyebrow">Pillar 02 · Multi-Turn Survival Math</span>
         <h1>Extend AI Context Windows from 3 to 14 Turns via Deterministic Diff &amp; Log Folding</h1>
         <div class="meta-strip">
-          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.2.6</span>
+          <span><span class="status-dot" aria-hidden="true"></span>monaa-guard v0.3.3</span>
           <span>Corpus Result: <code>6/6 &lt;= 8,000 tok</code> (vs 3/6 raw)</span>
           <span>6 min read</span>
         </div>
 
         <div class="fact-ledger">
           <div class="fact-ledger-label">45-Word Empirical Fact-Ledger</div>
-          <p>In Cycle 16D (<code>./bench.sh</code>), folding unified patches (<strong>67.71%</strong> byte / <strong>66.1%</strong> <code>o200k_base</code> drop) and lockfiles (<strong>89.78%</strong> / <strong>82.8%</strong>) achieves <strong>6/6 &lt;= 8,000-token cap survival</strong> (vs 3/6 raw), lifting multi-turn workflow headroom from <strong>3 turns to 14 turns</strong> in volatile RAM.</p>
+          <p>In Cycle 16D (<code>./bench.sh</code>), folding unified patches (<strong>75.86%</strong> byte / <strong>71.8%</strong> <code>o200k_base</code> drop) and lockfiles (<strong>89.78%</strong> / <strong>82.8%</strong>) achieves <strong>6/6 &lt;= 8,000-token cap survival</strong> (vs 3/6 raw), lifting multi-turn workflow headroom from <strong>3 turns to 14 turns</strong> in volatile RAM.</p>
         </div>
       </div>
 
@@ -128,8 +128,8 @@
           <div class="arch-console" id="viz-p2-waterfall" data-engine="waterfall" data-variant="runway">
             <div class="frame-toolbar">
               <div class="seg-group" role="group" aria-label="Workload preset">
-                <button type="button" class="seg-btn" data-wf-work="docs" aria-pressed="true">Docs (-78.3%)</button>
-                <button type="button" class="seg-btn" data-wf-work="pr" aria-pressed="false">GitHub PR (-66.1%)</button>
+                <button type="button" class="seg-btn" data-wf-work="docs" aria-pressed="true">Docs (-80.1%)</button>
+                <button type="button" class="seg-btn" data-wf-work="pr" aria-pressed="false">GitHub PR (-71.8%)</button>
                 <button type="button" class="seg-btn" data-wf-work="url" aria-pressed="false">Build Log (-99.3%)</button>
               </div>
               <div class="seg-group" role="group" aria-label="Guard mode">
@@ -250,7 +250,7 @@
         <div class="prose-col">
           <h2>Why Session Token Spend Grows Quadratically</h2>
           <p>Stateless completion APIs and consumer web apps resend prior conversation context on every follow-up turn. If an average tool output adds delta tokens <em>d</em> per turn, cumulative token billing across <em>N</em> turns scales as <strong>O(N<sup>2</sup> &middot; d)</strong>, hitting an <code>8,000</code>-token per-turn ceiling or rolling 5-hour session cap within three turns ("upload 1 document plus 3 follow-ups").</p>
-          <p>Compressing <em>d</em> deterministically by <strong>4.60x</strong> across clean artifacts transforms a 3-turn dead end into a <strong>14-turn interactive engineering runway</strong> without downgrading to a smaller model or truncating recent reasoning.</p>
+          <p>Compressing <em>d</em> deterministically by <strong>5.02x</strong> across clean artifacts transforms a 3-turn dead end into a <strong>14-turn interactive engineering runway</strong> without downgrading to a smaller model or truncating recent reasoning.</p>
 
           <h2>Two-Stage Unified Diff Skeleton Folding</h2>
           <p>Inspecting pull requests and multi-file patches generates intense context churn because unified diffs pad every single edit with repetitive leading and trailing context lines alongside lockfile noise:</p>
@@ -289,13 +289,13 @@
           </div>
           <div class="exit-actions">
             <a class="btn btn-primary" href="/workbench/">Test Your Payload in Live Workbench &rarr;</a>
-            <a class="btn btn-secondary" href="/guard/#pricing">7-Day Cloud Pro Trial (₹9 / $3.90 Month 1 · 100% BYOK) &rarr;</a>
+            <a class="btn btn-secondary" href="/guard/?region=in">7-Day Cloud Pro Trial (₹9 first 30d &rarr; ₹999/30d manual · $3.90 mo 1 &rarr; $25/mo) &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="sheet-band atlas-pager">
-        <a href="/research/cut-claude-code-input-tokens-without-throttling-iq/">&larr; Prev: 01 Cut Input Tokens 78.3%</a>
+        <a href="/research/cut-claude-code-input-tokens-without-throttling-iq/">&larr; Prev: 01 Cut Input Tokens 80.1%</a>
         <a href="/research/mcp-server-ssrf-ipv6-nat64-imds-protection/">Next: 03 IPv6 NAT64 SSRF Shield &rarr;</a>
       </div>
     </article>
