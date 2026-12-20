@@ -27,81 +27,57 @@
         <div id="monaaDualTierMount" data-preview-url="https://monaa.tech/workbench/preview"></div>
         <details class="mt-3 rounded-xl border border-[#141413]/12 bg-white px-4 py-2.5 text-xs text-[#141413]">
           <summary class="cursor-pointer font-semibold tracking-tight select-none">
-            Market Proof (100 Uncapped OSS PRs · Blind <code>Pass@1</code>): Cloud Pro <strong>100/100</strong> (-88.6% tok) · Free v0.3.3 <strong>100/100</strong> (-83.5%) vs Caveman v5.1.0 <strong>89/100</strong> · RTK v1.4.0 <strong>69/100</strong> · RAW <strong>88/100</strong>
+            Blind 3&times;125 = 375 <code>$/Solved</code> Proof: Cloud Pro v2 <strong>330/375 (88.0%, #1)</strong> &middot; <strong>$0.01060</strong> $3/$15 (-59.4% vs RAW) vs RTK <strong>296/375</strong> &middot; Caveman <strong>295/375</strong> &middot; RAW <strong>321/375</strong>
           </summary>
           <div class="mt-2.5 overflow-x-auto">
             <table class="w-full min-w-[600px] border-collapse text-left tabular-nums text-[11px]">
               <thead>
                 <tr class="border-b border-[#141413]/15 text-[#4A4945]">
-                  <th class="py-1.5 pr-3 font-semibold">Arm (Standalone CLI Mode)</th>
-                  <th class="py-1.5 px-2 font-semibold">Pass@1</th>
-                  <th class="py-1.5 px-2 font-semibold">&gt;16KB (34)</th>
-                  <th class="py-1.5 px-2 font-semibold">Real API In Tok</th>
-                  <th class="py-1.5 px-2 font-semibold">DS $/Solved</th>
-                  <th class="py-1.5 pl-2 font-semibold">prisma#31490 (86f)</th>
+                  <th class="py-1.5 pr-3 font-semibold">Suite / Metric</th>
+                  <th class="py-1.5 px-2 font-semibold">Cloud Pro v2</th>
+                  <th class="py-1.5 px-2 font-semibold">Free v0.3.3</th>
+                  <th class="py-1.5 px-2 font-semibold">RTK v1.4.0</th>
+                  <th class="py-1.5 px-2 font-semibold">Caveman v5.1.0</th>
+                  <th class="py-1.5 pl-2 font-semibold">RAW</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#141413]/8">
-                <tr class="bg-[#8AB4F2]/12 font-semibold">
-                  <td class="py-1.5 pr-3">MONAA Cloud Pro</td>
-                  <td class="py-1.5 px-2">100/100</td>
-                  <td class="py-1.5 px-2">34/34</td>
-                  <td class="py-1.5 px-2">92,967 (-88.6%)</td>
-                  <td class="py-1.5 px-2">$0.000195</td>
-                  <td class="py-1.5 pl-2">1,982 tok (86/86)</td>
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">S1 Uncapped PRs (<code>$/Solved</code>)</td>
+                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">125/125 &middot; $0.00575</td>
+                  <td class="py-1.5 px-2">125/125 &middot; $0.00673</td>
+                  <td class="py-1.5 px-2">85/125 &middot; $0.01180</td>
+                  <td class="py-1.5 px-2">108/125 &middot; $0.03341</td>
+                  <td class="py-1.5 pl-2">107/125 &middot; $0.03375</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 pr-3 font-medium">MONAA-Guard Free v0.3.3</td>
-                  <td class="py-1.5 px-2">100/100</td>
-                  <td class="py-1.5 px-2">34/34</td>
-                  <td class="py-1.5 px-2">134,953 (-83.5%)</td>
-                  <td class="py-1.5 px-2">$0.000315</td>
-                  <td class="py-1.5 pl-2">12,891 tok (86/86)</td>
+                  <td class="py-1.5 pr-3 font-medium">S2 Code Patch* (<code>$/Solved-Coding</code>)</td>
+                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">86/125 &middot; $0.02376</td>
+                  <td class="py-1.5 px-2">40/125 &middot; $0.02341</td>
+                  <td class="py-1.5 px-2">95/125 &middot; $0.02673</td>
+                  <td class="py-1.5 px-2">68/125 &middot; $0.03290</td>
+                  <td class="py-1.5 pl-2">94/125 &middot; $0.03148</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 pr-3">Caveman bin-v5.1.0 (<code>caveman-engine compress</code>)</td>
-                  <td class="py-1.5 px-2">89/100</td>
-                  <td class="py-1.5 px-2">24/34</td>
-                  <td class="py-1.5 px-2">816,645 (-0.1%)</td>
-                  <td class="py-1.5 px-2">$0.001471</td>
-                  <td class="py-1.5 pl-2">66,210 tok (68/86 cnt)</td>
+                  <td class="py-1.5 pr-3 font-medium">S3 E2E Bugfix (<code>$/Solved-E2E-Fix</code>)</td>
+                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">119/125 &middot; $0.00619</td>
+                  <td class="py-1.5 px-2">101/125 &middot; $0.01136</td>
+                  <td class="py-1.5 px-2">116/125 &middot; $0.00824</td>
+                  <td class="py-1.5 px-2">119/125 &middot; $0.01311</td>
+                  <td class="py-1.5 pl-2">120/125 &middot; $0.01503</td>
                 </tr>
-                <tr>
-                  <td class="py-1.5 pr-3">RAW (uncapped)</td>
-                  <td class="py-1.5 px-2">88/100</td>
-                  <td class="py-1.5 px-2">23/34</td>
-                  <td class="py-1.5 px-2">817,158 (0.0%)</td>
-                  <td class="py-1.5 px-2">$0.001524</td>
-                  <td class="py-1.5 pl-2">66,210 tok (68/86 cnt)</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3">Caveman Prompt Mode (+<code>SKILL.md</code>)</td>
-                  <td class="py-1.5 px-2">84/100</td>
-                  <td class="py-1.5 px-2">18/34</td>
-                  <td class="py-1.5 px-2">933,545 (+14.2%)</td>
-                  <td class="py-1.5 px-2">$0.001604</td>
-                  <td class="py-1.5 pl-2">67,379 tok (76/86 cnt)</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3">16K Agent Cap</td>
-                  <td class="py-1.5 px-2">72/100</td>
-                  <td class="py-1.5 px-2">7/34</td>
-                  <td class="py-1.5 px-2">293,960 (-64.0%)</td>
-                  <td class="py-1.5 px-2">$0.000364*</td>
-                  <td class="py-1.5 pl-2">4,167 tok (5/86)</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3">RTK v1.4.0 (<code>rtk pipe -f git-diff</code>)</td>
-                  <td class="py-1.5 px-2">69/100</td>
-                  <td class="py-1.5 px-2">7/34</td>
-                  <td class="py-1.5 px-2">227,503 (-72.2%)</td>
-                  <td class="py-1.5 px-2">$0.000578</td>
-                  <td class="py-1.5 pl-2">10,566 tok (16/86)</td>
+                <tr class="font-semibold">
+                  <td class="py-1.5 pr-3">Combined (<code>N=375</code> &middot; $3/$15)</td>
+                  <td class="py-1.5 px-2 bg-[#8AB4F2]/15">330/375 &middot; $0.01060</td>
+                  <td class="py-1.5 px-2">266/375 &middot; $0.01099</td>
+                  <td class="py-1.5 px-2">296/375 &middot; $0.01520</td>
+                  <td class="py-1.5 px-2">295/375 &middot; $0.02510</td>
+                  <td class="py-1.5 pl-2">321/375 &middot; $0.02609</td>
                 </tr>
               </tbody>
             </table>
-            <p class="mt-2 text-[10.5px] leading-relaxed text-[#4A4945]">
-              <code>deepseek-flash</code> (<code>temp=0</code>, JSON, off-peak), N=100 uncapped OSS PR diffs (max 264 KB). Report SHA-256 <code>890fa268…</code>. *Uncached 16K Cap is <code>$0.000693/solved</code> vs Free <code>$0.000315</code> and Pro <code>$0.000252</code>. Standalone offline CLI modes tested; upstream trademarks belong to their authors.
+            <p class="mt-2 text-[10.5px] leading-relaxed text-[#4A4945]" style="overflow-wrap:anywhere">
+              Frontier <code>$3/$15</code> per 1M shown (uncached DS <code>$0.15/$0.60</code> Combined: Pro v2 <code>$0.000495/solved</code>, <code>-67.2%</code> API tok, <code>1.06 ms</code> avg). *On Suite 2, single-shot <code>RTK read -l minimal</code> solved <code>95/125</code> at <code>14.1%</code> cut vs Pro v2 <code>86/125</code> at <code>36.6%</code> cut &amp; lower <code>$0.02376</code> <code>$/Solved-Coding</code>. Receipt SHA-256 <code>61686a55…</code> (<code>PRE</code> <code>e3f7e6e4…</code>, <code>POST_V2</code> <code>caa19ffb…</code>). Standalone offline CLI modes tested.
             </p>
           </div>
         </details>
