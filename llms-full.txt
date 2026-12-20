@@ -48,7 +48,7 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 
 ## Independent Third-Party Audits & Registry Verification
 - **Official MCP Registry (`Claimed · Multi-Region MCP`):** `https://registry.modelcontextprotocol.io/?search=monaa-guard` (`v0.1` API: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.monaa-research%2Fmonaa-guard/versions/latest`).
-- **BOTERNITY MCP Index (`96/100 Grade A · 100% Uptime`):** `https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard`.
+- **BOTERNITY MCP Index (`100/100 Audit · 97/100 Index (Grade A · 100% Uptime)` — `16/16` checks, `Claude · ChatGPT · Cursor · VS Code: ready`, `MCP 2026-07-28` `server/discover` verified `2026-12-20T20:00:53Z`):** `https://boternity.com/mcp-index/server?name=io.github.monaa-research%2Fmonaa-guard`.
 - **Jsonry (`#6 of 3,222 in Security · 100% Uptime · Docs Grade A`):** `https://jsonry.com/s/io.github.monaa-research/monaa-guard`.
 - **MCP Marketplace (`10.0/10 Security · 0 CVEs`):** `https://mcp-marketplace.io/server/io-github-monaa-research-monaa-guard`.
 - **npm (`Official Claimed · Apache-2.0`):** `https://www.npmjs.com/package/monaa-guard`
