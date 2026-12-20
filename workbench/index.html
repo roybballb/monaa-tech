@@ -62,7 +62,7 @@
                   <td class="py-1.5 pr-3 font-medium">S3 Real Commits &middot; DS (<code>N=125</code>)</td>
                   <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">25/125 &middot; $0.30119</td>
                   <td class="py-1.5 px-2">0/125 &middot; n/a</td>
-                  <td class="py-1.5 px-2">10/125 &middot; $0.87649</td>
+                  <td class="py-1.5 px-2">20/125 &middot; $0.45137</td>
                   <td class="py-1.5 px-2">21/125 &middot; $0.46833</td>
                   <td class="py-1.5 pl-2">22/125 &middot; $0.45320</td>
                 </tr>
@@ -70,7 +70,7 @@
                   <td class="py-1.5 pr-3 font-medium">S3 Claude Sonnet 4.6 (<code>N=17</code>&ddagger;)</td>
                   <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">6/17 &middot; $0.1757</td>
                   <td class="py-1.5 px-2">1/17 &middot; $0.9453</td>
-                  <td class="py-1.5 px-2">0/17 &middot; n/a</td>
+                  <td class="py-1.5 px-2">0/9 JS&ddagger; &middot; n/a</td>
                   <td class="py-1.5 px-2">2/17 &middot; $0.7623</td>
                   <td class="py-1.5 pl-2">2/17 &middot; $0.7623</td>
                 </tr>
@@ -78,14 +78,14 @@
                   <td class="py-1.5 pr-3">Real-375 Combined (DS &middot; $3/$15)</td>
                   <td class="py-1.5 px-2 bg-[#8AB4F2]/15">236/375 &middot; $0.04361</td>
                   <td class="py-1.5 px-2">165/375 &middot; $0.04727</td>
-                  <td class="py-1.5 px-2">190/375 &middot; $0.06478</td>
+                  <td class="py-1.5 px-2">200/375 &middot; $0.06285</td>
                   <td class="py-1.5 px-2">197/375 &middot; $0.07960</td>
                   <td class="py-1.5 pl-2">223/375 &middot; $0.07417</td>
                 </tr>
               </tbody>
             </table>
             <p class="mt-2 text-[10.5px] leading-relaxed text-[#4A4945]" style="overflow-wrap:anywhere">
-              Frontier <code>$3/$15</code> per 1M shown (uncached DS Real-375: Pro <code>$0.001914</code>, <code>-43.8%</code> vs RAW, <code>-59.1%</code> API tok, <code>1.50 ms</code> avg). *S2 (<code>46</code> repos): <code>RTK</code> <code>95/125</code> (<code>51</code> new-only) at <code>14.1%</code> cut vs Pro <code>86/125</code> (<code>48</code> new-only) at <code>36.6%</code> cut &amp; lower <code>$0.02376</code>. &ddagger;S3 Claude Sonnet 4.6 (<code>max_tokens=4096</code>, <code>$4.81</code> billed cutoff): <code>17/25</code> complete paired tasks (<code>9 js, 8 py</code>; <code>11/17</code> Pro vs <code>4/17</code> RAW non-truncated; <code>54.5%</code> vs <code>50.0%</code> conditional). Receipts: Organic S3 <code>PRE</code> <code>ac42b7d9…</code>, <code>POST</code> <code>874aefe2…</code>, report <code>20133f7f…</code>, outcomes <code>dbb8efe8…</code>.
+              Frontier <code>$3/$15</code> per 1M shown (uncached DS Real-375: Pro <code>$0.001914</code>, <code>-43.8%</code> vs RAW, <code>-59.1%</code> API tok, <code>1.50 ms</code> avg). *S2 (<code>46</code> repos): <code>RTK</code> <code>95/125</code> (<code>51</code> new-only) at <code>14.1%</code> cut vs Pro <code>86/125</code> (<code>48</code> new-only) at <code>36.6%</code> cut &amp; lower <code>$0.02376</code>. &ddagger;S3 Claude Sonnet 4.6 (<code>max_tokens=4096</code>, <code>$4.81</code> billed cutoff): <code>17/25</code> complete paired tasks (<code>9 js, 8 py</code>; <code>11/17</code> Pro vs <code>4/17</code> RAW non-truncated; <code>54.5%</code> vs <code>50.0%</code> conditional). <code>RTK</code> S3 Python DS repaired with raw <code>unittest</code> fallback (<code>1/42 -&gt; 11/42</code>, <code>20/125</code> total); <code>8</code> Python Claude <code>RTK</code> rows excluded (JS-only <code>0/9</code>). Receipts: <code>v2_rtk_fair</code> <code>303098d6…</code>, report <code>79ca4e40…</code>, outcomes <code>883d5e58…</code>.
             </p>
           </div>
         </details>
