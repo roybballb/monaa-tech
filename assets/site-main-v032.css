@@ -87,7 +87,7 @@ h3{font-size:20px;margin-bottom:10px}
 .hero-audit-cmd code{font:600 11.5px var(--mono);white-space:nowrap;overflow:auto}
 .hero-audit-cmd .prompt{color:#8AB4F2}
 .verified-audit-wrap{margin:0 auto 28px}
-.verified-audit-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.verified-audit-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .verified-audit-pill{display:flex;flex-direction:column;gap:3px;padding:11px 13px;background:#FFFFFF;border:1px solid rgba(20,20,19,0.16);border-radius:8px;text-decoration:none;color:#141413;transition:transform var(--dur-micro) var(--ease-soothing),border-color var(--dur-micro) var(--ease-soothing),box-shadow var(--dur-micro) var(--ease-soothing)}
 .verified-audit-pill:hover{transform:translateY(-1px);border-color:#141413;box-shadow:0 6px 18px rgba(20,20,19,.06)}
 .verified-audit-pill strong{font:600 12px/1.35 var(--font-body);color:#141413}
