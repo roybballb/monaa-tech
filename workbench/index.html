@@ -27,7 +27,7 @@
         <div id="monaaDualTierMount" data-preview-url="https://monaa.tech/workbench/preview"></div>
         <details class="mt-3 rounded-xl border border-[#141413]/12 bg-white px-4 py-2.5 text-xs text-[#141413]">
           <summary class="cursor-pointer font-semibold tracking-tight select-none">
-            Blind 3&times;125 = 375 <code>$/Solved</code> Proof: Cloud Pro v2 <strong>330/375 (88.0%, #1)</strong> &middot; <strong>$0.01060</strong> $3/$15 (-59.4% vs RAW) vs RTK <strong>296/375</strong> &middot; Caveman <strong>295/375</strong> &middot; RAW <strong>321/375</strong>
+            Suite 1 Headline (<code>N=125</code> Real Uncapped OSS PRs): Cloud Pro <strong>125/125 (100%)</strong> &middot; <strong>-88.39%</strong> tok &middot; <strong>$0.00575</strong> $3/$15 (-83.0% vs RAW) vs RTK <strong>85/125</strong> &middot; Caveman <strong>108/125</strong> &middot; RAW <strong>107/125</strong>
           </summary>
           <div class="mt-2.5 overflow-x-auto">
             <table class="w-full min-w-[600px] border-collapse text-left tabular-nums text-[11px]">
@@ -43,7 +43,7 @@
               </thead>
               <tbody class="divide-y divide-[#141413]/8">
                 <tr>
-                  <td class="py-1.5 pr-3 font-medium">S1 Uncapped PRs (<code>$/Solved</code>)</td>
+                  <td class="py-1.5 pr-3 font-medium">S1 Real Uncapped PRs (<code>$/Solved</code>)</td>
                   <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">125/125 &middot; $0.00575</td>
                   <td class="py-1.5 px-2">125/125 &middot; $0.00673</td>
                   <td class="py-1.5 px-2">85/125 &middot; $0.01180</td>
@@ -51,23 +51,23 @@
                   <td class="py-1.5 pl-2">107/125 &middot; $0.03375</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 pr-3 font-medium">S2 Code Patch* (<code>$/Solved-Coding</code>)</td>
-                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">86/125 &middot; $0.02376</td>
-                  <td class="py-1.5 px-2">40/125 &middot; $0.02341</td>
-                  <td class="py-1.5 px-2">95/125 &middot; $0.02673</td>
-                  <td class="py-1.5 px-2">68/125 &middot; $0.03290</td>
-                  <td class="py-1.5 pl-2">94/125 &middot; $0.03148</td>
+                  <td class="py-1.5 pr-3 font-medium">S2 Real Bugfix PRs* (&ge;0.70 | 1.00 new)</td>
+                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">86 | 48 &middot; $0.02376</td>
+                  <td class="py-1.5 px-2">40 | 25 &middot; $0.02341</td>
+                  <td class="py-1.5 px-2">95 | 51 &middot; $0.02673</td>
+                  <td class="py-1.5 px-2">68 | 41 &middot; $0.03290</td>
+                  <td class="py-1.5 pl-2">94 | 51 &middot; $0.03148</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 pr-3 font-medium">S3 E2E Bugfix (<code>$/Solved-E2E-Fix</code>)</td>
+                  <td class="py-1.5 pr-3 font-medium">S3 Synthetic Stress&dagger; (136-test noise)</td>
                   <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">119/125 &middot; $0.00619</td>
                   <td class="py-1.5 px-2">101/125 &middot; $0.01136</td>
                   <td class="py-1.5 px-2">116/125 &middot; $0.00824</td>
                   <td class="py-1.5 px-2">119/125 &middot; $0.01311</td>
                   <td class="py-1.5 pl-2">120/125 &middot; $0.01503</td>
                 </tr>
-                <tr class="font-semibold">
-                  <td class="py-1.5 pr-3">Combined (<code>N=375</code> &middot; $3/$15)</td>
+                <tr class="font-medium text-[#4A4945]">
+                  <td class="py-1.5 pr-3">Appendix (250 real + 125 synthetic)</td>
                   <td class="py-1.5 px-2 bg-[#8AB4F2]/15">330/375 &middot; $0.01060</td>
                   <td class="py-1.5 px-2">266/375 &middot; $0.01099</td>
                   <td class="py-1.5 px-2">296/375 &middot; $0.01520</td>
@@ -77,7 +77,7 @@
               </tbody>
             </table>
             <p class="mt-2 text-[10.5px] leading-relaxed text-[#4A4945]" style="overflow-wrap:anywhere">
-              Frontier <code>$3/$15</code> per 1M shown (uncached DS <code>$0.15/$0.60</code> Combined: Pro v2 <code>$0.000495/solved</code>, <code>-67.2%</code> API tok, <code>1.06 ms</code> avg). *On Suite 2, single-shot <code>RTK read -l minimal</code> solved <code>95/125</code> at <code>14.1%</code> cut vs Pro v2 <code>86/125</code> at <code>36.6%</code> cut &amp; lower <code>$0.02376</code> <code>$/Solved-Coding</code>. Receipt SHA-256 <code>61686a55…</code> (<code>PRE</code> <code>e3f7e6e4…</code>, <code>POST_V2</code> <code>caa19ffb…</code>). Standalone offline CLI modes tested.
+              Frontier <code>$3/$15</code> per 1M shown (uncached DS <code>$0.15/$0.60</code> S1: Pro <code>$0.000260</code>, <code>-88.39%</code> API tok, <code>1.01 ms</code> avg). *S2 (<code>46</code> real OSS repos): <code>RTK read -l minimal</code> solved <code>95/125</code> (<code>51</code> new-only) at <code>14.1%</code> cut vs Pro v2 <code>86/125</code> (<code>48</code> new-only; <code>Pro+Rec</code> <code>50/125</code>) at <code>36.6%</code> cut &amp; lower <code>$0.02376</code> <code>$/Solved-Coding</code>. &dagger;S3 is a <strong>synthetic</strong> noisy-runner stress suite (distinct from Tier 3 <code>closed_loop_15</code> real organic repos). Receipt SHA-256 <code>61686a55…</code> (<code>PRE</code> <code>e3f7e6e4…</code>, <code>POST_V2</code> <code>caa19ffb…</code>). Standalone offline CLI modes tested.
             </p>
           </div>
         </details>
