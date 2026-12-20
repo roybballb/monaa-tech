@@ -374,8 +374,10 @@
     var ctaBar = el("div", { className: "dtp-cta-bar" });
     var ctaCopy = el("div");
     ctaCopy.appendChild(
-      document.createTextNode("Start 7-Day Cloud Pro Trial ($0, no card) or Unlock Pro BYOK (₹9 India Manual · $3.90 Global MoR) → Works immediately at ")
+      document.createTextNode("Start 7-Day Cloud Pro Trial ($0, no card) or Unlock Pro BYOK (₹9 India Manual · $3.90 Global MoR) → Run ")
     );
+    ctaCopy.appendChild(el("code", null, "npx -y monaa-guard activate --key YOUR_KEY"));
+    ctaCopy.appendChild(document.createTextNode(" or connect "));
     ctaCopy.appendChild(el("code", null, "https://monaa.tech/mcp?key=YOUR_KEY"));
     ctaBar.appendChild(ctaCopy);
     ctaBar.appendChild(
@@ -389,7 +391,7 @@
         { className: "dtp-note" },
         state.customResult
           ? "Showing live server-side preview output."
-          : p.contextNote + " Local CLI v0.3.3: run `monaa-guard trial <email> --github <id>` or send `Authorization: Bearer <KEY>`."
+          : p.contextNote + " Local CLI v0.3.4: run `npx -y monaa-guard activate --key YOUR_KEY` or `monaa-guard trial <email> --github <id>`."
       )
     );
 
