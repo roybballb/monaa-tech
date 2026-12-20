@@ -27,13 +27,13 @@
         <div id="monaaDualTierMount" data-preview-url="https://monaa.tech/workbench/preview"></div>
         <details class="mt-3 rounded-xl border border-[#141413]/12 bg-white px-4 py-2.5 text-xs text-[#141413]">
           <summary class="cursor-pointer font-semibold tracking-tight select-none">
-            Suite 1 Headline (<code>N=125</code> Real Uncapped OSS PRs): Cloud Pro <strong>125/125 (100%)</strong> &middot; <strong>-88.39%</strong> tok &middot; <strong>$0.00575</strong> $3/$15 (-83.0% vs RAW) vs RTK <strong>85/125</strong> &middot; Caveman <strong>108/125</strong> &middot; RAW <strong>107/125</strong>
+            <code>100%</code> Real-OSS <code>3&times;125 = 375</code> + Claude Sonnet 4.6: Cloud Pro <strong>236/375 (#1)</strong> &middot; <strong>-41.2%</strong> $3/$15 <code>$/Solved</code> &middot; <strong>6/17 (3.0&times; RAW)</strong> on Claude (<strong>-76.9%</strong>)
           </summary>
           <div class="mt-2.5 overflow-x-auto">
-            <table class="w-full min-w-[600px] border-collapse text-left tabular-nums text-[11px]">
+            <table class="w-full min-w-[620px] border-collapse text-left tabular-nums text-[11px]">
               <thead>
                 <tr class="border-b border-[#141413]/15 text-[#4A4945]">
-                  <th class="py-1.5 pr-3 font-semibold">Suite / Metric</th>
+                  <th class="py-1.5 pr-3 font-semibold">Suite (0 Synthetic)</th>
                   <th class="py-1.5 px-2 font-semibold">Cloud Pro v2</th>
                   <th class="py-1.5 px-2 font-semibold">Free v0.3.3</th>
                   <th class="py-1.5 px-2 font-semibold">RTK v1.4.0</th>
@@ -51,7 +51,7 @@
                   <td class="py-1.5 pl-2">107/125 &middot; $0.03375</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 pr-3 font-medium">S2 Real Bugfix PRs* (&ge;0.70 | 1.00 new)</td>
+                  <td class="py-1.5 pr-3 font-medium">S2 Real Bugfix PRs* (&ge;0.70 | new)</td>
                   <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">86 | 48 &middot; $0.02376</td>
                   <td class="py-1.5 px-2">40 | 25 &middot; $0.02341</td>
                   <td class="py-1.5 px-2">95 | 51 &middot; $0.02673</td>
@@ -59,25 +59,33 @@
                   <td class="py-1.5 pl-2">94 | 51 &middot; $0.03148</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 pr-3 font-medium">S3 Synthetic Stress&dagger; (136-test noise)</td>
-                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">119/125 &middot; $0.00619</td>
-                  <td class="py-1.5 px-2">101/125 &middot; $0.01136</td>
-                  <td class="py-1.5 px-2">116/125 &middot; $0.00824</td>
-                  <td class="py-1.5 px-2">119/125 &middot; $0.01311</td>
-                  <td class="py-1.5 pl-2">120/125 &middot; $0.01503</td>
+                  <td class="py-1.5 pr-3 font-medium">S3 Real Commits &middot; DS (<code>N=125</code>)</td>
+                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">25/125 &middot; $0.30119</td>
+                  <td class="py-1.5 px-2">0/125 &middot; n/a</td>
+                  <td class="py-1.5 px-2">10/125 &middot; $0.87649</td>
+                  <td class="py-1.5 px-2">21/125 &middot; $0.46833</td>
+                  <td class="py-1.5 pl-2">22/125 &middot; $0.45320</td>
                 </tr>
-                <tr class="font-medium text-[#4A4945]">
-                  <td class="py-1.5 pr-3">Appendix (250 real + 125 synthetic)</td>
-                  <td class="py-1.5 px-2 bg-[#8AB4F2]/15">330/375 &middot; $0.01060</td>
-                  <td class="py-1.5 px-2">266/375 &middot; $0.01099</td>
-                  <td class="py-1.5 px-2">296/375 &middot; $0.01520</td>
-                  <td class="py-1.5 px-2">295/375 &middot; $0.02510</td>
-                  <td class="py-1.5 pl-2">321/375 &middot; $0.02609</td>
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">S3 Claude Sonnet 4.6 (<code>N=17</code>&ddagger;)</td>
+                  <td class="py-1.5 px-2 font-semibold bg-[#8AB4F2]/12">6/17 &middot; $0.1757</td>
+                  <td class="py-1.5 px-2">1/17 &middot; $0.9453</td>
+                  <td class="py-1.5 px-2">0/17 &middot; n/a</td>
+                  <td class="py-1.5 px-2">2/17 &middot; $0.7623</td>
+                  <td class="py-1.5 pl-2">2/17 &middot; $0.7623</td>
+                </tr>
+                <tr class="font-semibold">
+                  <td class="py-1.5 pr-3">Real-375 Combined (DS &middot; $3/$15)</td>
+                  <td class="py-1.5 px-2 bg-[#8AB4F2]/15">236/375 &middot; $0.04361</td>
+                  <td class="py-1.5 px-2">165/375 &middot; $0.04727</td>
+                  <td class="py-1.5 px-2">190/375 &middot; $0.06478</td>
+                  <td class="py-1.5 px-2">197/375 &middot; $0.07960</td>
+                  <td class="py-1.5 pl-2">223/375 &middot; $0.07417</td>
                 </tr>
               </tbody>
             </table>
             <p class="mt-2 text-[10.5px] leading-relaxed text-[#4A4945]" style="overflow-wrap:anywhere">
-              Frontier <code>$3/$15</code> per 1M shown (uncached DS <code>$0.15/$0.60</code> S1: Pro <code>$0.000260</code>, <code>-88.39%</code> API tok, <code>1.01 ms</code> avg). *S2 (<code>46</code> real OSS repos): <code>RTK read -l minimal</code> solved <code>95/125</code> (<code>51</code> new-only) at <code>14.1%</code> cut vs Pro v2 <code>86/125</code> (<code>48</code> new-only; <code>Pro+Rec</code> <code>50/125</code>) at <code>36.6%</code> cut &amp; lower <code>$0.02376</code> <code>$/Solved-Coding</code>. &dagger;S3 is a <strong>synthetic</strong> noisy-runner stress suite (distinct from Tier 3 <code>closed_loop_15</code> real organic repos). Receipt SHA-256 <code>61686a55…</code> (<code>PRE</code> <code>e3f7e6e4…</code>, <code>POST_V2</code> <code>caa19ffb…</code>). Standalone offline CLI modes tested.
+              Frontier <code>$3/$15</code> per 1M shown (uncached DS Real-375: Pro <code>$0.001914</code>, <code>-43.8%</code> vs RAW, <code>-59.1%</code> API tok, <code>1.50 ms</code> avg). *S2 (<code>46</code> repos): <code>RTK</code> <code>95/125</code> (<code>51</code> new-only) at <code>14.1%</code> cut vs Pro <code>86/125</code> (<code>48</code> new-only) at <code>36.6%</code> cut &amp; lower <code>$0.02376</code>. &ddagger;S3 Claude Sonnet 4.6 (<code>max_tokens=4096</code>, <code>$4.81</code> billed cutoff): <code>17/25</code> complete paired tasks (<code>9 js, 8 py</code>; <code>11/17</code> Pro vs <code>4/17</code> RAW non-truncated; <code>54.5%</code> vs <code>50.0%</code> conditional). Receipts: Organic S3 <code>PRE</code> <code>ac42b7d9…</code>, <code>POST</code> <code>874aefe2…</code>, report <code>20133f7f…</code>, outcomes <code>dbb8efe8…</code>.
             </p>
           </div>
         </details>
