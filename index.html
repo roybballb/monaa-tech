@@ -907,6 +907,28 @@ Run: monaa-guard savings</pre>
                 </tbody>
               </table>
             </div>
+            <div id="marketShowdown" class="section-head" style="margin-top:8px">
+              <div class="eyebrow">Blind Market Competitor Showdown &middot; N=100 Uncapped OSS PRs</div>
+              <h3>MONAA vs. Caveman (<code>bin-v5.1.0</code>) vs. RTK (<code>v1.4.0</code>) vs. 16K Cap.</h3>
+              <p class="lede">Same sealed 100 zero-overlap uncapped GitHub PR diffs (<code>34</code> PRs &gt;16 KB, max <code>264 KB</code>, <code>0</code> truncation), identical solver (<code>deepseek-flash</code>, <code>temp=0</code>, JSON mode, off-peak), and real published standalone offline CLI binaries. All <code>RAW</code>/<code>Caveman</code> triple misses were mental file-counting errors across large raw diffs (<code>fileset=100/100</code>).</p>
+            </div>
+            <div class="data-table-wrap" style="margin-bottom:14px">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Arm (Standalone Mode)</th><th><code>Pass@1</code> Triple</th><th>File-Set</th><th>&gt;16 KB (<code>n=34</code>)</th><th>Real API In Tok (&Delta; RAW)</th><th>Tool Avg</th><th>DS Billed $/Solved</th><th>Frontier $2/$10 $/Solved</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>MONAA Cloud Pro</strong> (<code>0.3.3</code>)</td><td><strong>100/100</strong></td><td><strong>100/100</strong></td><td><strong>34/34</strong></td><td><strong>92,967</strong> (-88.62%)</td><td><strong>0.93 ms</strong></td><td><strong>$0.000195</strong> (-87.2%)</td><td><strong>$0.00373</strong> (-82.0%)</td></tr>
+                  <tr><td><strong>MONAA-Guard Free v0.3.3</strong></td><td><strong>100/100</strong></td><td><strong>100/100</strong></td><td><strong>34/34</strong></td><td>134,953 (-83.49%)</td><td>1.16 ms</td><td>$0.000315 (-79.3%)</td><td>$0.00458 (-77.9%)</td></tr>
+                  <tr><td>16K Agent Head Cap</td><td>72/100</td><td>73/100</td><td>7/34</td><td>293,960 (-64.03%)</td><td>0.00 ms</td><td>$0.000364*</td><td>$0.00951 (-54.2%)</td></tr>
+                  <tr><td>RTK <code>v1.4.0</code> (<code>rtk pipe -f git-diff</code>)</td><td>69/100</td><td>70/100</td><td>7/34</td><td>227,503 (-72.16%)</td><td>5.44 ms</td><td>$0.000578 (-62.1%)</td><td>$0.00798 (-61.5%)</td></tr>
+                  <tr><td>Caveman <code>bin-v5.1.0</code> (<code>caveman-engine compress</code>)</td><td>89/100</td><td>100/100</td><td>24/34</td><td>816,645 (-0.06%)</td><td>21.85 ms</td><td>$0.001471 (-3.5%)</td><td>$0.02051 (-1.2%)</td></tr>
+                  <tr><td><code>RAW</code> (uncapped baseline)</td><td>88/100</td><td>100/100</td><td>23/34</td><td>817,158 (0.00%)</td><td>0.00 ms</td><td>$0.001524 (0.0%)</td><td>$0.02075 (0.0%)</td></tr>
+                  <tr><td>Caveman Prompt Mode (<code>+SKILL.md</code>)</td><td>84/100</td><td>100/100</td><td>18/34</td><td>933,545 (+14.24%)</td><td>21.85 ms</td><td>$0.001604 (+5.2%)</td><td>$0.02450 (+18.1%)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="micro" style="margin:0 0 44px;line-height:1.55;overflow-wrap:anywhere">Report SHA-256: <code>890fa268931b35013c4b6b2a5c6a37194f792e2d44b07721d008ce3aae768989</code> (<code>tasks_solver</code> <code>d5751b86…</code>, <code>ground_truth</code> <code>bcbfbf9a…</code>, locked predictions <code>f6bfa83a…</code>). *16K Cap hit 161,152 server-side prefix-cache tokens from <code>RAW</code>; uncached it is <code>$0.000693/solved</code> vs Free <code>$0.000315</code> and Pro <code>$0.000252</code>. Measured strictly on the standalone offline CLI modes shown above (<code>caveman-engine</code> <code>diff.go</code> elides &gt;4-line unchanged runs only; proxy-side <code>trim-2</code> and optional <code>rtk-proxy</code> daemon are outside those CLI paths). <code>prisma#31490</code> (86 files, 66,210 raw API tok): Pro 1,982 tok (86/86), Free 12,891 tok (86/86), RTK 10,566 tok (16/86), 16K Cap 4,167 tok (5/86). Caveman and RTK belong to their respective upstream authors (<code>JuliusBrussee/caveman</code>, Apache-2.0; <code>rtk-ai/rtk</code>, Apache-2.0 + BUSL-1.1).</p>
             <div id="homePerTaskMount" style="margin-bottom:44px"></div>
             <div class="section-head"><div class="eyebrow">Pinned corpus</div><h2>Clean fixtures are reported separately from noisy logs.</h2></div>
             <div class="data-table-wrap">
@@ -922,7 +944,7 @@ Run: monaa-guard savings</pre>
                 </tbody>
               </table>
             </div>
-            <p class="micro" style="margin-top:14px">Manifest SHA-256: 105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</p>
+            <p class="micro" style="margin-top:14px;overflow-wrap:anywhere">Manifest SHA-256: 105b97f60de7635c2b0e5f12384071798fffaff5b7a74182066b3ce750a82a39</p>
           </div>
         </section>
 

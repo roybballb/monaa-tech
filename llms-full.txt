@@ -1,6 +1,6 @@
 # MONAA Systems & Research — Extended Public Specification
 # Canonical URI: https://monaa.tech/llms-full.txt
-# Last Updated: 2026-12-19
+# Last Updated: 2026-12-20
 
 ## Executive Summary
 MONAA Systems & Research publishes deterministic Pure Safe Native Rust (`#![forbid(unsafe_code)]`) software systems spanning everyday frontier chat to deep-tech coding (**MONAA-Guard** at `https://monaa.tech/guard` & live browser testbench `https://monaa.tech/workbench/`, `Apache-2.0 core · RLVR-verified test suite`) and sovereign consumer-hardware reasoning research + multi-region MCP infrastructure (`https://monaa.dev`). So AI accessibility and adoption become cheaper and a reality for everyone.
@@ -36,6 +36,17 @@ Anchor thesis: "There is NO Secret in Prompts. The Power is in YOU. MONAA simply
 - Privacy & Consent: Unbundled DPDP Act 2023 § 6 and GDPR Art. 7 Zero-Retention Volatile RAM execution.
 - IP Protection: Strictly No Reverse Engineering of closed cloud endpoints, Open Reproducible Benchmarks (`Apache-2.0 ./bench.sh`), and No Model Distillation (`>30/min` throttled `429`).
 - SEC Rule 506(b): Public pages do not solicit securities offers. Inquiries: `contact@monaa.tech`.
+
+## 100 Uncapped OSS PRs · Blind `Pass@1` Market Competitor Showdown (MONAA vs. Caveman vs. RTK)
+- Scope: `N=100` fresh zero-overlap uncapped OSS PR diffs (`34` PRs `>16 KB`, max `264,239` B), solver `deepseek-flash` (`temp=0`, `thinking=disabled`, JSON mode, off-peak `$0.003/$0.15/$0.60` per 1M), report SHA-256 `890fa268931b35013c4b6b2a5c6a37194f792e2d44b07721d008ce3aae768989` (`tasks_solver` `d5751b86…`, `ground_truth` `bcbfbf9a…`, locked predictions `f6bfa83a…`).
+- `MONAA Cloud Pro` (`0.3.3` local Ed25519 entitlement): `100/100` `Pass@1` triple (`100/100` file-set, `34/34` `>16 KB`), `92,967` real API in tok (`-88.62%` vs RAW), `18,745` out, `0.93 ms` avg, `$0.000195/solved` DS billed (`$0.000252` uncached, `$0.00373` Frontier `$2/$10` `-82.0%`), `prisma#31490` (86f): `1,982` tok (`86/86`).
+- `MONAA-Guard Free v0.3.3` (`be51873`, Apache-2.0): `100/100` triple (`100/100` file-set, `34/34` `>16 KB`), `134,953` API in tok (`-83.49%`), `18,760` out, `1.16 ms` avg, `$0.000315/solved` DS billed (`$0.00458` Frontier `$2/$10` `-77.9%`), `prisma#31490`: `12,891` tok (`86/86`).
+- `16K Agent Cap`: `72/100` triple (`73/100` file-set, `7/34` `>16 KB`), `43.7%` recall, `293,960` API in tok (`-64.03%`), `$0.000364/solved` DS billed (`$0.000693` uncached; `161,152` `RAW` cache hits), `prisma#31490`: `4,167` tok (`5/86`).
+- `RTK v1.4.0` (`rtk pipe -f git-diff` standalone CLI): `69/100` triple (`70/100` file-set, `7/34` `>16 KB`), `42.4%` recall, `227,503` API in tok (`-72.16%`), `5.44 ms` avg, `$0.000578/solved` DS billed (`$0.00798` Frontier `$2/$10`), `prisma#31490`: `10,566` tok (`16/86`).
+- `Caveman bin-v5.1.0` (`caveman-engine compress` standalone CLI): `89/100` triple (`100/100` file-set, `24/34` `>16 KB`), `816,645` API in tok (`-0.06%`), `21.85 ms` avg, `$0.001471/solved` DS billed (`$0.02051` Frontier `$2/$10`), `90/100` unchanged on `-U3` diffs (`diff.go` `keepContext: 2`).
+- `RAW` (uncapped baseline): `88/100` triple (`100/100` file-set, `23/34` `>16 KB`), `817,158` API in tok, `$0.001524/solved` DS billed (`$0.02075` Frontier `$2/$10`), `prisma#31490`: `66,210` tok (`68/86` count).
+- `Caveman Prompt Mode` (`+skills/caveman/SKILL.md` `4,678` B): `84/100` triple (`100/100` file-set, `18/34` `>16 KB`), `933,545` API in tok (`+14.24%`), `21.85 ms` avg, `$0.001604/solved` DS billed (`$0.02450` Frontier `$2/$10`).
+- Upstream attribution: Caveman (`JuliusBrussee/caveman`, Apache-2.0) and RTK (`rtk-ai/rtk`, Apache-2.0 + BUSL-1.1) belong to their respective upstream authors; proxy-side `trim-2` and optional `rtk-proxy` daemon are outside the standalone CLI paths tested.
 
 ## Independent Third-Party Audits & Registry Verification
 - **Official MCP Registry (`Claimed · Multi-Region MCP`):** `https://registry.modelcontextprotocol.io/?search=monaa-guard` (`v0.1` API: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.monaa-research%2Fmonaa-guard/versions/latest`).

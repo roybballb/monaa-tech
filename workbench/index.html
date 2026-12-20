@@ -25,6 +25,86 @@
     <section class="lg:pl-68 px-4 sm:px-8 pt-4" aria-label="Cloud Pro vs Free Local Live Comparison">
       <div class="mx-auto w-full max-w-[1160px]">
         <div id="monaaDualTierMount" data-preview-url="https://monaa.tech/workbench/preview"></div>
+        <details class="mt-3 rounded-xl border border-[#141413]/12 bg-white px-4 py-2.5 text-xs text-[#141413]">
+          <summary class="cursor-pointer font-semibold tracking-tight select-none">
+            Market Proof (100 Uncapped OSS PRs · Blind <code>Pass@1</code>): Cloud Pro <strong>100/100</strong> (-88.6% tok) · Free v0.3.3 <strong>100/100</strong> (-83.5%) vs Caveman v5.1.0 <strong>89/100</strong> · RTK v1.4.0 <strong>69/100</strong> · RAW <strong>88/100</strong>
+          </summary>
+          <div class="mt-2.5 overflow-x-auto">
+            <table class="w-full min-w-[600px] border-collapse text-left tabular-nums text-[11px]">
+              <thead>
+                <tr class="border-b border-[#141413]/15 text-[#4A4945]">
+                  <th class="py-1.5 pr-3 font-semibold">Arm (Standalone CLI Mode)</th>
+                  <th class="py-1.5 px-2 font-semibold">Pass@1</th>
+                  <th class="py-1.5 px-2 font-semibold">&gt;16KB (34)</th>
+                  <th class="py-1.5 px-2 font-semibold">Real API In Tok</th>
+                  <th class="py-1.5 px-2 font-semibold">DS $/Solved</th>
+                  <th class="py-1.5 pl-2 font-semibold">prisma#31490 (86f)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#141413]/8">
+                <tr class="bg-[#8AB4F2]/12 font-semibold">
+                  <td class="py-1.5 pr-3">MONAA Cloud Pro</td>
+                  <td class="py-1.5 px-2">100/100</td>
+                  <td class="py-1.5 px-2">34/34</td>
+                  <td class="py-1.5 px-2">92,967 (-88.6%)</td>
+                  <td class="py-1.5 px-2">$0.000195</td>
+                  <td class="py-1.5 pl-2">1,982 tok (86/86)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">MONAA-Guard Free v0.3.3</td>
+                  <td class="py-1.5 px-2">100/100</td>
+                  <td class="py-1.5 px-2">34/34</td>
+                  <td class="py-1.5 px-2">134,953 (-83.5%)</td>
+                  <td class="py-1.5 px-2">$0.000315</td>
+                  <td class="py-1.5 pl-2">12,891 tok (86/86)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3">Caveman bin-v5.1.0 (<code>caveman-engine compress</code>)</td>
+                  <td class="py-1.5 px-2">89/100</td>
+                  <td class="py-1.5 px-2">24/34</td>
+                  <td class="py-1.5 px-2">816,645 (-0.1%)</td>
+                  <td class="py-1.5 px-2">$0.001471</td>
+                  <td class="py-1.5 pl-2">66,210 tok (68/86 cnt)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3">RAW (uncapped)</td>
+                  <td class="py-1.5 px-2">88/100</td>
+                  <td class="py-1.5 px-2">23/34</td>
+                  <td class="py-1.5 px-2">817,158 (0.0%)</td>
+                  <td class="py-1.5 px-2">$0.001524</td>
+                  <td class="py-1.5 pl-2">66,210 tok (68/86 cnt)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3">Caveman Prompt Mode (+<code>SKILL.md</code>)</td>
+                  <td class="py-1.5 px-2">84/100</td>
+                  <td class="py-1.5 px-2">18/34</td>
+                  <td class="py-1.5 px-2">933,545 (+14.2%)</td>
+                  <td class="py-1.5 px-2">$0.001604</td>
+                  <td class="py-1.5 pl-2">67,379 tok (76/86 cnt)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3">16K Agent Cap</td>
+                  <td class="py-1.5 px-2">72/100</td>
+                  <td class="py-1.5 px-2">7/34</td>
+                  <td class="py-1.5 px-2">293,960 (-64.0%)</td>
+                  <td class="py-1.5 px-2">$0.000364*</td>
+                  <td class="py-1.5 pl-2">4,167 tok (5/86)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3">RTK v1.4.0 (<code>rtk pipe -f git-diff</code>)</td>
+                  <td class="py-1.5 px-2">69/100</td>
+                  <td class="py-1.5 px-2">7/34</td>
+                  <td class="py-1.5 px-2">227,503 (-72.2%)</td>
+                  <td class="py-1.5 px-2">$0.000578</td>
+                  <td class="py-1.5 pl-2">10,566 tok (16/86)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="mt-2 text-[10.5px] leading-relaxed text-[#4A4945]">
+              <code>deepseek-flash</code> (<code>temp=0</code>, JSON, off-peak), N=100 uncapped OSS PR diffs (max 264 KB). Report SHA-256 <code>890fa268…</code>. *Uncached 16K Cap is <code>$0.000693/solved</code> vs Free <code>$0.000315</code> and Pro <code>$0.000252</code>. Standalone offline CLI modes tested; upstream trademarks belong to their authors.
+            </p>
+          </div>
+        </details>
       </div>
     </section>
     <div id="root" class="min-h-screen"></div>
