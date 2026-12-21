@@ -1,0 +1,80 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Aniruddha Roy",
+    "email": "contact@monaa.tech",
+    "description": "Maintainer of MONAA-Guard, an open-source context firewall for MCP agents. LL.M. candidate in data protection law in India, building at the law and AI-security intersection. Sole tech owner of MONAA; a small team works on legal outreach, data-privacy policy and enterprise sales.",
+    "webpageUrl": {
+      "url": "https://monaa.tech"
+    }
+  },
+  "projects": [
+    {
+      "guid": "monaa-guard",
+      "name": "MONAA-Guard",
+      "description": "Apache-2.0 Rust context firewall for MCP agents: blocks secret-leaking tool calls at the wire and compacts payloads before they burn context. For everyday frontier AI (Claude, Gemini, ChatGPT) and coding agents alike; anyone can connect zero-install via hosted MCP endpoints, or run the local core with no outbound LLM calls and no phone-home in local mode. Listed in the Official MCP Registry; v0.3.4 shipped across GitHub, npm and crates.io with all hosted endpoints live (Dec 2026). Traction Dec 2026: about 445 unique cloners over 14 days (includes automated/registry traffic) and 5.65k site visitors over 30 days. On 200 real PR diffs, MONAA-compacted context matched raw comprehension (199/200) at 65% fewer input tokens in an MCQ comprehension test, not a fix-the-issue coding test; verifiable fix-the-issue benchmarks are in progress.",
+      "webpageUrl": {
+        "url": "https://monaa.tech/guard"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/monaa-research/monaa-guard",
+        "wellKnown": "https://github.com/monaa-research/monaa-guard/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "security",
+        "developer-tools",
+        "rust",
+        "privacy"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank transfer to the maintainer's Indian bank account. Details shared by email on request."
+      },
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/monaa-research",
+        "description": "GitHub Sponsors on the monaa-research organization for card and corporate invoice payments."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintainer-year",
+        "status": "active",
+        "name": "MONAA-Guard maintenance and security hardening, one year",
+        "description": "Maintainer time for wire-level policy hardening, coordinated-disclosure and scanner-hygiene fixes, reproducible multi-node benchmark/test lab hardware (4x Mac mini), security review, and documentation/governance so the project survives its maintainer. Funds the public-good layer - security rules, benchmarks, protocol safety - that no single customer will pay for.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bank",
+          "github-sponsors"
+        ]
+      },
+      {
+        "guid": "test-lab",
+        "status": "active",
+        "name": "Benchmark and test lab",
+        "description": "One-time: 4x Mac mini plus peripherals/networking for a reproducible multi-node MCP security and benchmark harness, so results are independently re-runnable instead of laptop claims.",
+        "amount": 4500,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "bank",
+          "github-sponsors"
+        ]
+      }
+    ]
+  }
+}
