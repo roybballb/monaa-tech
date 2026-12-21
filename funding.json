@@ -52,9 +52,9 @@
       {
         "guid": "maintainer-year",
         "status": "active",
-        "name": "MONAA-Guard maintenance and security hardening, one year",
-        "description": "Maintainer time for wire-level policy hardening, coordinated-disclosure and scanner-hygiene fixes, reproducible multi-node benchmark/test lab hardware (4x Mac mini), security review, and documentation/governance so the project survives its maintainer. Funds the public-good layer - security rules, benchmarks, protocol safety - that no single customer will pay for.",
-        "amount": 10000,
+        "name": "MONAA-Guard full-time security engineering and maintenance (12 months)",
+        "description": "12 months of full-time core maintainer runway (~INR 28L / $30,500 USD) for zero-unsafe Rust MCP wire-level policy hardening, 3-hop ToxicSkill supply-chain DAG scanning, coordinated vulnerability disclosure (SECURITY.md) triage, continuous open fix-the-issue security/compaction benchmarks, and governance documentation.",
+        "amount": 30500,
         "currency": "USD",
         "frequency": "yearly",
         "channels": [
@@ -63,11 +63,11 @@
         ]
       },
       {
-        "guid": "test-lab",
+        "guid": "mac-studio-lab",
         "status": "active",
-        "name": "Benchmark and test lab",
-        "description": "One-time: 4x Mac mini plus peripherals/networking for a reproducible multi-node MCP security and benchmark harness, so results are independently re-runnable instead of laptop claims.",
-        "amount": 4500,
+        "name": "Apple Mac Studio local air-gapped MCP security and benchmark workstation",
+        "description": "One-time (~INR 7L / $7,500 USD): Apple Mac Studio Ultra (high-bandwidth unified memory, 96GB+) plus UPS and networking to replace a swap-bound 16GB M2 laptop, enabling offline air-gapped open-weight coding agent fuzzing, multi-container MCP wire-shield stress tests, and independently reproducible benchmark packs with zero cloud key/data leakage.",
+        "amount": 7500,
         "currency": "USD",
         "frequency": "one-time",
         "channels": [
