@@ -52,9 +52,9 @@
       {
         "guid": "maintainer-year",
         "status": "active",
-        "name": "MONAA-Guard full-time security engineering and maintenance (12 months)",
-        "description": "12 months of full-time core maintainer runway (~INR 28L / $30,500 USD) for zero-unsafe Rust MCP wire-level policy hardening, 3-hop ToxicSkill supply-chain DAG scanning, coordinated vulnerability disclosure (SECURITY.md) triage, continuous open fix-the-issue security/compaction benchmarks, and governance documentation.",
-        "amount": 30500,
+        "name": "MONAA-Guard 12-month core security engineering and early team runway",
+        "description": "12 months of full-time core Rust security engineering plus stipends/ops for 3 early team members (~INR 26.55L / $28,800 USD total across 4 people in Kolkata) covering MCP wire-level policy hardening, 3-hop ToxicSkill supply-chain DAG scanning, 48-hour SLA coordinated vulnerability disclosure (SECURITY.md) triage, DPDP/GDPR compliance docs, and reproducible open security/compaction benchmarks.",
+        "amount": 28800,
         "currency": "USD",
         "frequency": "yearly",
         "channels": [
@@ -65,9 +65,9 @@
       {
         "guid": "mac-studio-lab",
         "status": "active",
-        "name": "Apple Mac Studio local air-gapped MCP security and benchmark workstation",
-        "description": "One-time (~INR 7L / $7,500 USD): Apple Mac Studio Ultra (high-bandwidth unified memory, 96GB+) plus UPS and networking to replace a swap-bound 16GB M2 laptop, enabling offline air-gapped open-weight coding agent fuzzing, multi-container MCP wire-shield stress tests, and independently reproducible benchmark packs with zero cloud key/data leakage.",
-        "amount": 7500,
+        "name": "Apple Mac Studio M5 Ultra (96GB unified memory, 2TB SSD) MCP security and benchmark lab",
+        "description": "One-time (Apple India MRP INR 8,45,900 + UPS/networking, ~$9,200 USD): Mac Studio M5 Ultra (36-core CPU, 80-core GPU, 96GB unified memory, 2TB SSD) replacing a swap-bound 16GB M2 laptop to run air-gapped local open-weight coding agents, cargo-fuzz wire harnesses, and multi-container MCP servers with zero cloud key or data leakage.",
+        "amount": 9200,
         "currency": "USD",
         "frequency": "one-time",
         "channels": [
